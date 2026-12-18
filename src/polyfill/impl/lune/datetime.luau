@@ -12,7 +12,7 @@ type TimeDictionary = {
     Millisecond: number,
 }
 
-local lune_datetime = require("@lune/datetime") :: any;
+local lune_datetime = require("@lune/datetime") :: any
 
 local DateTime = {
     UnixTimestamp = (nil :: any) :: number,
@@ -22,22 +22,22 @@ local DateTime = {
 
 DateTime.__type = "DateTime"
 DateTime.__index = function(self: RobloxDateTime, key: string): any
-    if (key == "UnixTimestamp") then
-        return self.__internal.unixTimestamp;
-    elseif (key == "UnixTimestampMillis") then
-        return self.__internal.unixTimestampMillis;
+    if key == "UnixTimestamp" then
+        return self.__internal.unixTimestamp
+    elseif key == "UnixTimestampMillis" then
+        return self.__internal.unixTimestampMillis
     end
-    return DateTime[key];
+    return DateTime[key]
 end
 DateTime.__newindex = function(self: RobloxDateTime, key: string, value: any): ()
-    error(`DateTime is read-only`);
+    error(`DateTime is read-only`)
 end
 DateTime.__tostring = function(self: RobloxDateTime): string
-    return tostring(self.__internal.unixTimestampMillis);
+    return tostring(self.__internal.unixTimestampMillis)
 end
 
 DateTime.__eq = function(left: RobloxDateTime, right: RobloxDateTime): boolean
-    return left.__internal.unixTimestampMillis == right.__internal.unixTimestampMillis;
+    return left.__internal.unixTimestampMillis == right.__internal.unixTimestampMillis
 end
 
 function DateTime.toUniversalTime(self: RobloxDateTime): TimeDictionary
@@ -67,18 +67,18 @@ function DateTime.ToLocalTime(self: RobloxDateTime): TimeDictionary
 end
 
 function DateTime.FormatLocalTime(self: RobloxDateTime, formatString: string?, locale: string?): string
-    return self.__internal:formatLocalTime(formatString or "%Y-%m-%d %H:%M:%S");
+    return self.__internal:formatLocalTime(formatString or "%Y-%m-%d %H:%M:%S")
 end
 
 function DateTime.FormatUniversalTime(self: RobloxDateTime, formatString: string?, locale: string?): string
-    return self.__internal:formatUniversalTime(formatString or "%Y-%m-%d %H:%M:%S");
+    return self.__internal:formatUniversalTime(formatString or "%Y-%m-%d %H:%M:%S")
 end
 
 function DateTime.ToIsoDate(self: RobloxDateTime): string
     return self.__internal:toIsoDate()
 end
 
-type RobloxDateTime = typeof(DateTime);
+type RobloxDateTime = typeof(DateTime)
 
 local function newDateTime(internal: any): RobloxDateTime
     return setmetatable({
@@ -86,18 +86,18 @@ local function newDateTime(internal: any): RobloxDateTime
     }, DateTime) :: any
 end
 
-local datetime = {};
+local datetime = {}
 
 function datetime.now(): RobloxDateTime
-    return newDateTime(lune_datetime.now());
+    return newDateTime(lune_datetime.now())
 end
 
 function datetime.fromUnixTimestamp(unixTimestamp: number): RobloxDateTime
-	return newDateTime(lune_datetime.fromUnixTimestamp(unixTimestamp));
+    return newDateTime(lune_datetime.fromUnixTimestamp(unixTimestamp))
 end
 
 function datetime.fromUnixTimestampMillis(unixTimestampMillis: number): RobloxDateTime
-   return newDateTime(lune_datetime.fromUnixTimestampMillis(unixTimestampMillis));
+    return newDateTime(lune_datetime.fromUnixTimestampMillis(unixTimestampMillis))
 end
 
 function datetime.fromUniversalTime(
@@ -116,8 +116,8 @@ function datetime.fromUniversalTime(
         hour = hour or 0,
         minute = minute or 0,
         second = second or 0,
-        millisecond = millisecond or 0
-    }));
+        millisecond = millisecond or 0,
+    }))
 end
 
 function datetime.fromLocalTime(
@@ -136,12 +136,12 @@ function datetime.fromLocalTime(
         hour = hour or 0,
         minute = minute or 0,
         second = second or 0,
-        millisecond = millisecond or 0
-    }));
+        millisecond = millisecond or 0,
+    }))
 end
 
 function datetime.fromIsoDate(isoDate: string): RobloxDateTime
-    return newDateTime(lune_datetime.fromIsoDate(isoDate));
+    return newDateTime(lune_datetime.fromIsoDate(isoDate))
 end
 
-return datetime;
+return datetime

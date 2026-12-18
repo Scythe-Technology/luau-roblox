@@ -1,11 +1,11 @@
 --!strict
-local Helper = require("./Helper");
-local Enums = require("./Enums");
+local Helper = require("./Helper")
+local Enums = require("./Enums")
 
-local Faces = {};
-Faces.__type = "Faces";
+local Faces = {}
+Faces.__type = "Faces"
 
-local isFn = Helper.DataTypeIsFn(Faces);
+local isFn = Helper.DataTypeIsFn(Faces)
 
 local FaceFlags = {
     RIGHT = 1,
@@ -17,33 +17,33 @@ local FaceFlags = {
 }
 
 Faces.__newindex = function()
-    error("Cannot change");
+    error("Cannot change")
 end
 
 local function Serialize(value: Faces): number
-    local flags = 0;
-    if (value.Top) then
-        flags = bit32.bor(flags, FaceFlags.TOP);
+    local flags = 0
+    if value.Top then
+        flags = bit32.bor(flags, FaceFlags.TOP)
     end
-    if (value.Bottom) then
-        flags = bit32.bor(flags, FaceFlags.BOTTOM);
+    if value.Bottom then
+        flags = bit32.bor(flags, FaceFlags.BOTTOM)
     end
-    if (value.Left) then
-        flags = bit32.bor(flags, FaceFlags.LEFT);
+    if value.Left then
+        flags = bit32.bor(flags, FaceFlags.LEFT)
     end
-    if (value.Right) then
-        flags = bit32.bor(flags, FaceFlags.RIGHT);
+    if value.Right then
+        flags = bit32.bor(flags, FaceFlags.RIGHT)
     end
-    if (value.Back) then
-        flags = bit32.bor(flags, FaceFlags.BACK);
+    if value.Back then
+        flags = bit32.bor(flags, FaceFlags.BACK)
     end
-    if (value.Front) then
-        flags = bit32.bor(flags, FaceFlags.FRONT);
+    if value.Front then
+        flags = bit32.bor(flags, FaceFlags.FRONT)
     end
-    return flags;
+    return flags
 end
 
-local CACHE = setmetatable({}, {__mode = "v"});
+local CACHE = setmetatable({}, { __mode = "v" })
 
 local function newFaces(
     Top: boolean?,
@@ -60,19 +60,19 @@ local function newFaces(
         Right = Right or false,
         Back = Back or false,
         Front = Front or false,
-    };
+    }
     local id = Serialize(input)
-    local cached = CACHE[id];
-    if (cached) then
-        return cached;
+    local cached = CACHE[id]
+    if cached then
+        return cached
     end
-    local self = setmetatable(input, Faces);
-    CACHE[id] = self;
-    return self::any;
+    local self = setmetatable(input, Faces)
+    CACHE[id] = self
+    return self :: any
 end
 
 function Faces.new(...): Faces
-    local normals = {...};
+    local normals = { ... }
     return newFaces(
         table.find(normals, Enums.DataType.NormalId.Top) ~= nil,
         table.find(normals, Enums.DataType.NormalId.Bottom) ~= nil,
@@ -80,12 +80,10 @@ function Faces.new(...): Faces
         table.find(normals, Enums.DataType.NormalId.Right) ~= nil,
         table.find(normals, Enums.DataType.NormalId.Back) ~= nil,
         table.find(normals, Enums.DataType.NormalId.Front) ~= nil
-    );
+    )
 end
 
-export type Faces = typeof(
-    newFaces()
-);
+export type Faces = typeof(newFaces())
 
 local function Deserialize(flags: number): Faces
     return newFaces(
@@ -103,4 +101,4 @@ return {
     Serialize = Serialize,
     Deserialize = Deserialize,
     Is = isFn,
-};
+}

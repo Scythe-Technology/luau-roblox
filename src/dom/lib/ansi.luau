@@ -24,23 +24,23 @@ local STYLES = {
 }
 
 for name, code in COLORS do
-    COLORS[name] = `\x1b[{code}m`;
+    COLORS[name] = `\x1b[{code}m`
 end
 
 for name, code in STYLES do
-    STYLES[name] = `\x1b[{code}m`;
+    STYLES[name] = `\x1b[{code}m`
 end
 
 return {
     color = function(name: string)
-        assert(COLORS[name], "Unknown color");
-        return COLORS[name];
+        assert(COLORS[name], "Unknown color")
+        return COLORS[name]
     end,
     style = function(kind: string)
-        assert(STYLES[kind], "Unknown style");
-        return STYLES[kind];
+        assert(STYLES[kind], "Unknown style")
+        return STYLES[kind]
     end,
     reset = function(kind: string?)
-        return `\x1b[0m`;
+        return `\x1b[0m`
     end,
-};
+}

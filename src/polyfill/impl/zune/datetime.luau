@@ -20,22 +20,22 @@ local DateTime = {
 
 DateTime.__type = "DateTime"
 DateTime.__index = function(self: RobloxDateTime, key: string): any
-    if (key == "UnixTimestamp") then
-        return self.__internal.timestamp;
-    elseif (key == "UnixTimestampMillis") then
-        return self.__internal.timestamp_millis;
+    if key == "UnixTimestamp" then
+        return self.__internal.timestamp
+    elseif key == "UnixTimestampMillis" then
+        return self.__internal.timestamp_millis
     end
-    return DateTime[key];
+    return DateTime[key]
 end
 DateTime.__newindex = function(self: RobloxDateTime, key: string, value: any): ()
-    error(`DateTime is read-only`);
+    error(`DateTime is read-only`)
 end
 DateTime.__tostring = function(self: RobloxDateTime): string
-    return tostring(self.__internal.timestamp_millis);
+    return tostring(self.__internal.timestamp_millis)
 end
 
 DateTime.__eq = function(left: RobloxDateTime, right: RobloxDateTime): boolean
-    return left.__internal.timestamp_millis == right.__internal.timestamp_millis;
+    return left.__internal.timestamp_millis == right.__internal.timestamp_millis
 end
 
 function DateTime.toUniversalTime(self: RobloxDateTime): TimeDictionary
@@ -65,18 +65,18 @@ function DateTime.ToLocalTime(self: RobloxDateTime): TimeDictionary
 end
 
 function DateTime.FormatLocalTime(self: RobloxDateTime, formatString: string?, locale: string?): string
-    return self.__internal:formatLocalTime(formatString or "%Y-%m-%d %H:%M:%S");
+    return self.__internal:formatLocalTime(formatString or "%Y-%m-%d %H:%M:%S")
 end
 
 function DateTime.FormatUniversalTime(self: RobloxDateTime, formatString: string?, locale: string?): string
-    return self.__internal:formatUniversalTime(formatString or "%Y-%m-%d %H:%M:%S");
+    return self.__internal:formatUniversalTime(formatString or "%Y-%m-%d %H:%M:%S")
 end
 
 function DateTime.ToIsoDate(self: RobloxDateTime): string
     return self.__internal:toIsoDate()
 end
 
-type RobloxDateTime = typeof(DateTime);
+type RobloxDateTime = typeof(DateTime)
 
 local function newDateTime(internal: any): RobloxDateTime
     return setmetatable({
@@ -84,18 +84,18 @@ local function newDateTime(internal: any): RobloxDateTime
     }, DateTime) :: any
 end
 
-local datetime = {};
+local datetime = {}
 
 function datetime.now(): RobloxDateTime
-    return newDateTime(zune.time.date.now());
+    return newDateTime(zune.time.date.now())
 end
 
 function datetime.fromUnixTimestamp(unixTimestamp: number): RobloxDateTime
-	return newDateTime(zune.time.date.fromUnixTimestamp(unixTimestamp));
+    return newDateTime(zune.time.date.fromUnixTimestamp(unixTimestamp))
 end
 
 function datetime.fromUnixTimestampMillis(unixTimestampMillis: number): RobloxDateTime
-   return newDateTime(zune.time.date.fromUnixTimestampMillis(unixTimestampMillis));
+    return newDateTime(zune.time.date.fromUnixTimestampMillis(unixTimestampMillis))
 end
 
 function datetime.fromUniversalTime(
@@ -107,15 +107,17 @@ function datetime.fromUniversalTime(
     second: number?,
     millisecond: number?
 ): RobloxDateTime
-    return newDateTime(zune.time.date.fromUniversalTime(
-        year or 1970,
-        month or 1,
-        day or 1,
-        hour or 0,
-        minute or 0,
-        second or 0,
-        millisecond or 0
-    ));
+    return newDateTime(
+        zune.time.date.fromUniversalTime(
+            year or 1970,
+            month or 1,
+            day or 1,
+            hour or 0,
+            minute or 0,
+            second or 0,
+            millisecond or 0
+        )
+    )
 end
 
 function datetime.fromLocalTime(
@@ -127,19 +129,21 @@ function datetime.fromLocalTime(
     second: number?,
     millisecond: number?
 ): RobloxDateTime
-    return newDateTime(zune.time.date.fromLocalTime(
-        year or 1970,
-        month or 1,
-        day or 1,
-        hour or 0,
-        minute or 0,
-        second or 0,
-        millisecond or 0
-    ));
+    return newDateTime(
+        zune.time.date.fromLocalTime(
+            year or 1970,
+            month or 1,
+            day or 1,
+            hour or 0,
+            minute or 0,
+            second or 0,
+            millisecond or 0
+        )
+    )
 end
 
 function datetime.fromIsoDate(isoDate: string): RobloxDateTime
-    return newDateTime(zune.time.date.fromIsoDate(isoDate));
+    return newDateTime(zune.time.date.fromIsoDate(isoDate))
 end
 
-return datetime;
+return datetime

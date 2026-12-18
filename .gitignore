@@ -3,6 +3,8 @@
 
 # Generated
 **/.cache
+.zune/
+.config.luau
 
 # Vscode
 .vscode/

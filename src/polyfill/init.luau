@@ -15,8 +15,7 @@ export type IoWritable = {
 }
 
 export type IoReadable = {
-    read:
-        & ((self: IoReadable, amount: number?, bytes: true?) -> buffer)
+    read: & ((self: IoReadable, amount: number?, bytes: true?) -> buffer)
         & ((self: IoReadable, amount: number?, bytes: false) -> string),
     readi8: (self: IoReadable) -> number,
     readu8: (self: IoReadable) -> number,
@@ -28,7 +27,7 @@ export type IoReadable = {
     readf64: (self: IoReadable) -> number,
 }
 
-export type BufferStream = typeof(require("@self/impl/luau").stream.create(buffer.create(0)));
+export type BufferStream = typeof(require("@self/impl/luau").stream.create(buffer.create(0)))
 
 type Impl = {
     base64: typeof(require("@self/impl/luau/base64")),
@@ -45,13 +44,13 @@ type Impl = {
     zstd: typeof(require("@self/impl/luau/zstd")),
 }
 
-if (type(_VERSION) == "string") then
-    if (string.sub(_VERSION, 1, 4) == "zune") then
-        return require("@self/impl/zune") :: Impl;
-    elseif (string.sub(_VERSION, 1, 4) == "Lune") then
-        return require("@self/impl/lune") :: Impl;
+if type(_VERSION) == "string" then
+    if string.sub(_VERSION, 1, 4) == "zune" then
+        return require("@self/impl/zune") :: Impl
+    elseif string.sub(_VERSION, 1, 4) == "Lune" then
+        return require("@self/impl/lune") :: Impl
     end
 end
 
 -- other/unknown
-return require("@self/impl/luau") :: Impl;
+return require("@self/impl/luau") :: Impl

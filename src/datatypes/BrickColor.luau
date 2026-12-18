@@ -1,16 +1,16 @@
 --!strict
-local Helper = require("./Helper");
-local Color3 = require("./Color3");
+local Helper = require("./Helper")
+local Color3 = require("./Color3")
 
-type Color3 = Color3.Color3;
+type Color3 = Color3.Color3
 
-local BrickColor = {};
-BrickColor.__type = "BrickColor";
+local BrickColor = {}
+BrickColor.__type = "BrickColor"
 
-local isFn = Helper.DataTypeIsFn(BrickColor);
+local isFn = Helper.DataTypeIsFn(BrickColor)
 
 BrickColor.__newindex = function()
-    error("Cannot change");
+    error("Cannot change")
 end
 
 type PaletteColor = {
@@ -244,79 +244,80 @@ local Palette = {
     [1032] = palette("Hot pink", 1032, 1.000, 0.000, 0.750),
 }
 
-local IndexesArray = table.create(208); do
-    local index_count = 0;
+local IndexesArray = table.create(208)
+do
+    local index_count = 0
     for i, p in Palette do
-        index_count += 1;
-        table.insert(IndexesArray, i);
-        p.ArrayId = index_count;
+        index_count += 1
+        table.insert(IndexesArray, i)
+        p.ArrayId = index_count
     end
 end
 
 local function paletteSearch(r: number, g: number, b: number): number
-    local closest_palette: PaletteColor? = nil;
+    local closest_palette: PaletteColor? = nil
     local find_vector = vector.create(r, g, b)
     for _, palette in Palette do
-        if (not closest_palette) then
-            closest_palette = palette;
-            continue;
+        if not closest_palette then
+            closest_palette = palette
+            continue
         end
         -- TODO: Fix types
-        local palette_vector: any = vector.create(palette.r, palette.g, palette.b);
-        local closest_palette_vector: any = vector.create(closest_palette.r, closest_palette.g, closest_palette.b);
-        local diff_palette = vector.magnitude(find_vector - palette_vector);
-        local diff_closest = vector.magnitude(find_vector - closest_palette_vector);
-        if (diff_palette < diff_closest) then
-            closest_palette = palette;
+        local palette_vector: any = vector.create(palette.r, palette.g, palette.b)
+        local closest_palette_vector: any = vector.create(closest_palette.r, closest_palette.g, closest_palette.b)
+        local diff_palette = vector.magnitude(find_vector - palette_vector)
+        local diff_closest = vector.magnitude(find_vector - closest_palette_vector)
+        if diff_palette < diff_closest then
+            closest_palette = palette
         end
     end
-    assert(closest_palette, "Internal Palette Error");
-    return closest_palette.Number;
+    assert(closest_palette, "Internal Palette Error")
+    return closest_palette.Number
 end
 
 function BrickColor.new(...): BrickColor
-    local count = select("#", ...);
-    if (count == 0) then
-        return BrickColor.palette(1003);
-    elseif (count == 1) then
-        local value = ...;
-        if (Color3.Is(value)) then
-            return BrickColor.palette(paletteSearch(value.R, value.G, value.B));
-        elseif (type(value) == "number") then
-            return BrickColor.palette(value);
-        elseif (type(value) == "string") then
-            local palette = nil;
+    local count = select("#", ...)
+    if count == 0 then
+        return BrickColor.palette(1003)
+    elseif count == 1 then
+        local value = ...
+        if Color3.Is(value) then
+            return BrickColor.palette(paletteSearch(value.R, value.G, value.B))
+        elseif type(value) == "number" then
+            return BrickColor.palette(value)
+        elseif type(value) == "string" then
+            local palette = nil
             for _, p in Palette do
-                if (p.Name == value) then
-                    palette = p;
-                    break;
+                if p.Name == value then
+                    palette = p
+                    break
                 end
             end
-            assert(palette, `Unknown palette name: {value}`);
-            return BrickColor.palette(palette.Number);
+            assert(palette, `Unknown palette name: {value}`)
+            return BrickColor.palette(palette.Number)
         else
-            error("Invalid argument type: ".. type(value));
+            error("Invalid argument type: " .. type(value))
         end
-    elseif (count == 3) then
-        local r, g, b = ...;
-        assert(type(r) == "number", `Invalid argument type: {type(r)}`);
-        assert(type(g) == "number", `Invalid argument type: {type(g)}`);
-        assert(type(b) == "number", `Invalid argument type: {type(b)}`);
-        return BrickColor.palette(paletteSearch(r, g, b));
+    elseif count == 3 then
+        local r, g, b = ...
+        assert(type(r) == "number", `Invalid argument type: {type(r)}`)
+        assert(type(g) == "number", `Invalid argument type: {type(g)}`)
+        assert(type(b) == "number", `Invalid argument type: {type(b)}`)
+        return BrickColor.palette(paletteSearch(r, g, b))
     end
-    error("No matching 'BrickColor' constructor");
+    error("No matching 'BrickColor' constructor")
 end
 
-local CACHE = setmetatable({}, {__mode = "k"});
+local CACHE = setmetatable({}, { __mode = "k" })
 
 function BrickColor.palette(paletteValue: number): BrickColor
-    local cached = CACHE[paletteValue];
-    if (cached) then
-        return cached;
+    local cached = CACHE[paletteValue]
+    if cached then
+        return cached
     end
-    local palette = Palette[paletteValue];
-    if (not palette) then
-        return BrickColor.palette(194);
+    local palette = Palette[paletteValue]
+    if not palette then
+        return BrickColor.palette(194)
     end
     local self = setmetatable({
         Name = palette.Name,
@@ -326,53 +327,53 @@ function BrickColor.palette(paletteValue: number): BrickColor
         b = palette.b,
         Color = Color3.DataType.new(palette.r, palette.g, palette.b),
         _ArrayId = palette.ArrayId,
-    }, BrickColor);
-    CACHE[paletteValue] = self;
-    return self;
+    }, BrickColor)
+    CACHE[paletteValue] = self
+    return self
 end
 
 function BrickColor.random(): BrickColor
-    local index = math.random(1, #IndexesArray);
-    return BrickColor.palette(IndexesArray[index]);
+    local index = math.random(1, #IndexesArray)
+    return BrickColor.palette(IndexesArray[index])
 end
 
 function BrickColor.White(): BrickColor
-    return BrickColor.palette(1);
+    return BrickColor.palette(1)
 end
 function BrickColor.Gray(): BrickColor
-    return BrickColor.palette(194);
+    return BrickColor.palette(194)
 end
 function BrickColor.DarkGray(): BrickColor
-    return BrickColor.palette(199);
+    return BrickColor.palette(199)
 end
 function BrickColor.Black(): BrickColor
-    return BrickColor.palette(26);
+    return BrickColor.palette(26)
 end
 function BrickColor.Red(): BrickColor
-    return BrickColor.palette(21);
+    return BrickColor.palette(21)
 end
 function BrickColor.Yellow(): BrickColor
-    return BrickColor.palette(24);
+    return BrickColor.palette(24)
 end
 function BrickColor.Green(): BrickColor
-    return BrickColor.palette(37);
+    return BrickColor.palette(37)
 end
 function BrickColor.Blue(): BrickColor
-    return BrickColor.palette(23);
+    return BrickColor.palette(23)
 end
 
-export type BrickColor = typeof(BrickColor.new());
+export type BrickColor = typeof(BrickColor.new())
 
 BrickColor.__tostring = function(self: BrickColor): string
-    return self.Name;
+    return self.Name
 end
 
 local function Serialize(value: BrickColor): number
-    return value.Number;
+    return value.Number
 end
 
 local function Deserialize(index: number): BrickColor
-    return BrickColor.palette(index);
+    return BrickColor.palette(index)
 end
 
 return {
@@ -380,4 +381,4 @@ return {
     Serialize = Serialize,
     Deserialize = Deserialize,
     Is = isFn,
-};
+}

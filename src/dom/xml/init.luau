@@ -1,50 +1,50 @@
 --!strict
 --!native
 --!optimize 2
-local polyfill = require("@polyfill");
-local base64 = polyfill.base64;
-local blake2 = polyfill.blake2;
-local json = polyfill.json;
+local polyfill = require("../polyfill")
+local base64 = polyfill.base64
+local blake2 = polyfill.blake2
+local json = polyfill.json
 
-local ansi = require("./lib/ansi");
-local int64 = require("./lib/int64");
+local ansi = require("./lib/ansi")
+local int64 = require("./lib/int64")
 
-local roblox = require("./roblox");
-local datatypes = require("../datatypes");
-local reflection = require("../reflection");
+local roblox = require("./roblox")
+local datatypes = require("../datatypes")
+local reflection = require("../reflection")
 
-local xml = require("@self/xml");
+local xml = require("@self/xml")
 
-local style = ansi.style;
-local reset = ansi.reset;
+local style = ansi.style
+local reset = ansi.reset
 
-local SER_TAG = `[dom{style("dim")}::{ansi.color("yellow")}serialize{reset()}]`;
-local DES_TAG = `[dom{style("dim")}::{ansi.color("green")}deserialize{reset()}]`;
+local SER_TAG = `[dom{style("dim")}::{ansi.color("yellow")}serialize{reset()}]`
+local DES_TAG = `[dom{style("dim")}::{ansi.color("green")}deserialize{reset()}]`
 
 local log = function(...)
     print(...)
-end;
+end
 
-type Instance = roblox.Instance;
-type Document = roblox.Document;
-type Signature = roblox.Signature;
-type Property = roblox.Property;
-type DocumentInfo = roblox.DocumentInfo;
+type Instance = roblox.Instance
+type Document = roblox.Document
+type Signature = roblox.Signature
+type Property = roblox.Property
+type DocumentInfo = roblox.DocumentInfo
 
 local function findPropertyFromClass(class: reflection.ClassInfo, propertyName: string): reflection.PropertyMemberInfo?
     for _, member in class.Members do
-        if (member.MemberType == "Property" and member.Name == propertyName) then
-            return member :: reflection.PropertyMemberInfo;
+        if member.MemberType == "Property" and member.Name == propertyName then
+            return member :: reflection.PropertyMemberInfo
         end
     end
-    if (class.Superclass ~= "<<<ROOT>>>") then
-        local super = assert(reflection:GetClass(class.Superclass), `Missing superclass`);
-        return findPropertyFromClass(super, propertyName);
+    if class.Superclass ~= "<<<ROOT>>>" then
+        local super = assert(reflection:GetClass(class.Superclass), `Missing superclass`)
+        return findPropertyFromClass(super, propertyName)
     end
-    return nil;
+    return nil
 end
 
-local function newStringNode(tag: string, value: string, attributes: {[string]: string}?): xml.Node
+local function newStringNode(tag: string, value: string, attributes: { [string]: string }?): xml.Node
     return {
         tag = tag,
         attributes = attributes or {},
@@ -52,7 +52,7 @@ local function newStringNode(tag: string, value: string, attributes: {[string]: 
     }
 end
 
-local function newRawStringNode(tag: string, value: string, attributes: {[string]: string}?): xml.Node
+local function newRawStringNode(tag: string, value: string, attributes: { [string]: string }?): xml.Node
     return {
         tag = tag,
         attributes = attributes or {},
@@ -61,14 +61,14 @@ local function newRawStringNode(tag: string, value: string, attributes: {[string
     }
 end
 
-local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
+local PropertySerializerMap: { [string]: (Property) -> xml.Node } = {
     ["string"] = function(value: Property): xml.Node
-        return newStringNode("string", value.value);
+        return newStringNode("string", value.value)
     end,
     ["BinaryString"] = function(value: Property): xml.Node
         local base64 = base64.encode(value.value):gsub(("."):rep(72), function(s)
-            return `{s}\n`;
-        end);
+            return `{s}\n`
+        end)
         return {
             tag = "BinaryString",
             attributes = {},
@@ -77,43 +77,43 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
         }
     end,
     ["bool"] = function(value: Property): xml.Node
-        return newStringNode("bool", tostring(value.value));
+        return newStringNode("bool", tostring(value.value))
     end,
     ["int"] = function(value: Property): xml.Node
-        return newStringNode("int", tostring(value.value // 1));
+        return newStringNode("int", tostring(value.value // 1))
     end,
     ["float"] = function(value: Property): xml.Node
-        return newStringNode("float", tostring(value.value));
+        return newStringNode("float", tostring(value.value))
     end,
     ["double"] = function(value: Property): xml.Node
-        return newStringNode("double", tostring(value.value));
+        return newStringNode("double", tostring(value.value))
     end,
     ["UDim"] = function(value: Property): xml.Node
-        local S, O = datatypes.UDim.Serialize(value.value);
+        local S, O = datatypes.UDim.Serialize(value.value)
         return {
             tag = "UDim",
             attributes = {},
             children = {
-                newStringNode("S", tostring(S));
-                newStringNode("O", tostring(O));
-            }
+                newStringNode("S", tostring(S)),
+                newStringNode("O", tostring(O)),
+            },
         }
     end,
     ["UDim2"] = function(value: Property): xml.Node
-        local XS, XO, YS, YO = datatypes.UDim2.Serialize(value.value);
+        local XS, XO, YS, YO = datatypes.UDim2.Serialize(value.value)
         return {
             tag = "UDim2",
             attributes = {},
             children = {
-                newStringNode("XS", tostring(XS));
-                newStringNode("XO", tostring(XO));
-                newStringNode("YS", tostring(YS));
-                newStringNode("YO", tostring(YO));
-            }
+                newStringNode("XS", tostring(XS)),
+                newStringNode("XO", tostring(XO)),
+                newStringNode("YS", tostring(YS)),
+                newStringNode("YO", tostring(YO)),
+            },
         }
     end,
     ["Ray"] = function(value: Property): xml.Node
-        local OX, OY, OZ, DX, DY, DZ = datatypes.Ray.Serialize(value.value);
+        local OX, OY, OZ, DX, DY, DZ = datatypes.Ray.Serialize(value.value)
         return {
             tag = "Ray",
             attributes = {},
@@ -122,142 +122,142 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
                     tag = "origin",
                     attributes = {},
                     children = {
-                        newStringNode("X", tostring(OX));
-                        newStringNode("Y", tostring(OY));
-                        newStringNode("Z", tostring(OZ));
+                        newStringNode("X", tostring(OX)),
+                        newStringNode("Y", tostring(OY)),
+                        newStringNode("Z", tostring(OZ)),
                     },
-                };
+                },
                 {
                     tag = "direction",
                     attributes = {},
                     children = {
-                        newStringNode("X", tostring(DX));
-                        newStringNode("Y", tostring(DY));
-                        newStringNode("Z", tostring(DZ));
+                        newStringNode("X", tostring(DX)),
+                        newStringNode("Y", tostring(DY)),
+                        newStringNode("Z", tostring(DZ)),
                     },
-                }
+                },
             },
         }
     end,
     ["Faces"] = function(value: Property): xml.Node
-        local flag = datatypes.Faces.Serialize(value.value);
+        local flag = datatypes.Faces.Serialize(value.value)
         return {
             tag = "Faces",
             attributes = {},
             children = {
-                newStringNode("faces", tostring(flag));
+                newStringNode("faces", tostring(flag)),
             },
         }
     end,
     ["Axes"] = function(value: Property): xml.Node
-        local flag = datatypes.Axes.Serialize(value.value);
+        local flag = datatypes.Axes.Serialize(value.value)
         return {
             tag = "Axes",
             attributes = {},
             children = {
-                newStringNode("axes", tostring(flag));
+                newStringNode("axes", tostring(flag)),
             },
         }
     end,
     ["BrickColor"] = function(value: Property): xml.Node
-        local number = datatypes.BrickColor.Serialize(value.value);
-        return newStringNode("int", tostring(number));
+        local number = datatypes.BrickColor.Serialize(value.value)
+        return newStringNode("int", tostring(number))
     end,
     ["Color3"] = function(value: Property): xml.Node
-        local R, G, B = datatypes.Color3.Serialize(value.value, false);
+        local R, G, B = datatypes.Color3.Serialize(value.value, false)
         return {
             tag = "Color3",
             attributes = {},
             children = {
-                newStringNode("R", tostring(R));
-                newStringNode("G", tostring(G));
-                newStringNode("B", tostring(B));
+                newStringNode("R", tostring(R)),
+                newStringNode("G", tostring(G)),
+                newStringNode("B", tostring(B)),
             },
         }
     end,
     ["Vector2"] = function(value: Property): xml.Node
-        local X, Y = datatypes.Vector2.Serialize(value.value);
+        local X, Y = datatypes.Vector2.Serialize(value.value)
         return {
             tag = "Vector2",
             attributes = {},
             children = {
-                newStringNode("X", tostring(X));
-                newStringNode("Y", tostring(Y));
+                newStringNode("X", tostring(X)),
+                newStringNode("Y", tostring(Y)),
             },
         }
     end,
     ["Vector3"] = function(value: Property): xml.Node
-        local X, Y, Z = datatypes.Vector3.Serialize(value.value);
+        local X, Y, Z = datatypes.Vector3.Serialize(value.value)
         return {
             tag = "Vector3",
             attributes = {},
             children = {
-                newStringNode("X", tostring(X));
-                newStringNode("Y", tostring(Y));
-                newStringNode("Z", tostring(Z));
+                newStringNode("X", tostring(X)),
+                newStringNode("Y", tostring(Y)),
+                newStringNode("Z", tostring(Z)),
             },
         }
     end,
     ["CFrame"] = function(value: Property): xml.Node
-        local X, Y, Z, R00, R01, R02, R10, R11, R12, R20, R21, R22 = datatypes.CFrame.Serialize(value.value);
+        local X, Y, Z, R00, R01, R02, R10, R11, R12, R20, R21, R22 = datatypes.CFrame.Serialize(value.value)
         return {
             tag = "CoordinateFrame",
             attributes = {},
             children = {
-                newStringNode("X", tostring(X):upper());
-                newStringNode("Y", tostring(Y):upper());
-                newStringNode("Z", tostring(Z):upper());
-                newStringNode("R00", tostring(R00):upper());
-                newStringNode("R01", tostring(R01):upper());
-                newStringNode("R02", tostring(R02):upper());
-                newStringNode("R10", tostring(R10):upper());
-                newStringNode("R11", tostring(R11):upper());
-                newStringNode("R12", tostring(R12):upper());
-                newStringNode("R20", tostring(R20):upper());
-                newStringNode("R21", tostring(R21):upper());
-                newStringNode("R22", tostring(R22):upper());
+                newStringNode("X", tostring(X):upper()),
+                newStringNode("Y", tostring(Y):upper()),
+                newStringNode("Z", tostring(Z):upper()),
+                newStringNode("R00", tostring(R00):upper()),
+                newStringNode("R01", tostring(R01):upper()),
+                newStringNode("R02", tostring(R02):upper()),
+                newStringNode("R10", tostring(R10):upper()),
+                newStringNode("R11", tostring(R11):upper()),
+                newStringNode("R12", tostring(R12):upper()),
+                newStringNode("R20", tostring(R20):upper()),
+                newStringNode("R21", tostring(R21):upper()),
+                newStringNode("R22", tostring(R22):upper()),
             },
         }
     end,
     ["Vector3int16"] = function(value: Property): xml.Node
-        local X, Y, Z = datatypes.Vector3int16.Serialize(value.value);
+        local X, Y, Z = datatypes.Vector3int16.Serialize(value.value)
         return {
             tag = "Vector3int16",
             attributes = {},
             children = {
-                newStringNode("X", tostring(X // 1));
-                newStringNode("Y", tostring(Y // 1));
-                newStringNode("Z", tostring(Z // 1));
+                newStringNode("X", tostring(X // 1)),
+                newStringNode("Y", tostring(Y // 1)),
+                newStringNode("Z", tostring(Z // 1)),
             },
         }
     end,
     ["NumberSequence"] = function(value: Property): xml.Node
         local content = {}
         for i, keypoint in datatypes.NumberSequence.Serialize(value.value) do
-            local time, v, envelope = datatypes.NumberSequenceKeypoint.Serialize(keypoint);
-            table.insert(content, tostring(time));
-            table.insert(content, tostring(v));
-            table.insert(content, tostring(envelope));
+            local time, v, envelope = datatypes.NumberSequenceKeypoint.Serialize(keypoint)
+            table.insert(content, tostring(time))
+            table.insert(content, tostring(v))
+            table.insert(content, tostring(envelope))
         end
-        table.insert(content, ""); -- trailing space
-        return newStringNode("NumberSequence", table.concat(content, " "));
+        table.insert(content, "") -- trailing space
+        return newStringNode("NumberSequence", table.concat(content, " "))
     end,
     ["ColorSequence"] = function(value: Property): xml.Node
         local content = {}
         for i, keypoint in datatypes.ColorSequence.Serialize(value.value) do
-            local time, color, envelope = datatypes.ColorSequenceKeypoint.Serialize(keypoint);
-            local R, G, B = datatypes.Color3.Serialize(color, false);
-            table.insert(content, tostring(time));
-            table.insert(content, tostring(R));
-            table.insert(content, tostring(G));
-            table.insert(content, tostring(B));
-            table.insert(content, tostring(envelope));
+            local time, color, envelope = datatypes.ColorSequenceKeypoint.Serialize(keypoint)
+            local R, G, B = datatypes.Color3.Serialize(color, false)
+            table.insert(content, tostring(time))
+            table.insert(content, tostring(R))
+            table.insert(content, tostring(G))
+            table.insert(content, tostring(B))
+            table.insert(content, tostring(envelope))
         end
-        table.insert(content, ""); -- trailing space
-        return newStringNode("ColorSequence", table.concat(content, " "));
+        table.insert(content, "") -- trailing space
+        return newStringNode("ColorSequence", table.concat(content, " "))
     end,
     ["NumberRange"] = function(value: Property): xml.Node
-        local min, max = datatypes.NumberRange.Serialize(value.value);
+        local min, max = datatypes.NumberRange.Serialize(value.value)
         return {
             tag = "NumberRange",
             attributes = {},
@@ -265,7 +265,7 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
         }
     end,
     ["Rect"] = function(value: Property): xml.Node
-        local minX, minY, maxX, maxY = datatypes.Rect.Serialize(value.value);
+        local minX, minY, maxX, maxY = datatypes.Rect.Serialize(value.value)
         return {
             tag = "Rect2D",
             attributes = {},
@@ -274,35 +274,36 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
                     tag = "min",
                     attributes = {},
                     children = {
-                        newStringNode("X", tostring(minX));
-                        newStringNode("Y", tostring(minY));
+                        newStringNode("X", tostring(minX)),
+                        newStringNode("Y", tostring(minY)),
                     },
-                };
+                },
                 {
                     tag = "max",
                     attributes = {},
                     children = {
-                        newStringNode("X", tostring(maxX));
-                        newStringNode("Y", tostring(maxY));
+                        newStringNode("X", tostring(maxX)),
+                        newStringNode("Y", tostring(maxY)),
                     },
-                }
+                },
             },
         }
     end,
     ["PhysicalProperties"] = function(value: Property): xml.Node
-        if (value.value) then
-            local density, friction, elasticity, frictionWeight, elasticityWeight, acousticAbsorption = datatypes.PhysicalProperties.Serialize(value.value);
+        if value.value then
+            local density, friction, elasticity, frictionWeight, elasticityWeight, acousticAbsorption =
+                datatypes.PhysicalProperties.Serialize(value.value)
             return {
                 tag = "PhysicalProperties",
                 attributes = {},
                 children = {
                     newStringNode("CustomPhysics", "true"),
-                    newStringNode("Density", tostring(density));
-                    newStringNode("Friction", tostring(friction));
-                    newStringNode("Elasticity", tostring(elasticity));
-                    newStringNode("FrictionWeight", tostring(frictionWeight));
-                    newStringNode("ElasticityWeight", tostring(elasticityWeight));
-                    newStringNode("AcousticAbsorption", tostring(acousticAbsorption));
+                    newStringNode("Density", tostring(density)),
+                    newStringNode("Friction", tostring(friction)),
+                    newStringNode("Elasticity", tostring(elasticity)),
+                    newStringNode("FrictionWeight", tostring(frictionWeight)),
+                    newStringNode("ElasticityWeight", tostring(elasticityWeight)),
+                    newStringNode("AcousticAbsorption", tostring(acousticAbsorption)),
                 },
             }
         end
@@ -315,8 +316,8 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
         }
     end,
     ["Color3uint8"] = function(value: Property): xml.Node
-        local R, G, B = datatypes.Color3.Serialize(value.value, true);
-        local hex = string.format("FF%02X%02X%02X", R, G, B);
+        local R, G, B = datatypes.Color3.Serialize(value.value, true)
+        local hex = string.format("FF%02X%02X%02X", R, G, B)
         return {
             tag = "Color3uint8",
             attributes = {},
@@ -324,7 +325,7 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
         }
     end,
     ["int64"] = function(value: Property): xml.Node
-        return newStringNode("int64", int64.to_dec_string(int64.from_buffer(value.value)));
+        return newStringNode("int64", int64.to_dec_string(int64.from_buffer(value.value)))
     end,
     ["ProtectedString"] = function(value: Property): xml.Node
         return {
@@ -332,11 +333,11 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
             attributes = {},
             cdata = true,
             children = value.value,
-        };
+        }
     end,
     ["OptionalCoordinateFrame"] = function(value: Property): xml.Node
-        if (value.value) then
-            local X, Y, Z, R00, R01, R02, R10, R11, R12, R20, R21, R22 = datatypes.CFrame.Serialize(value.value);
+        if value.value then
+            local X, Y, Z, R00, R01, R02, R10, R11, R12, R20, R21, R22 = datatypes.CFrame.Serialize(value.value)
             return {
                 tag = "OptionalCoordinateFrame",
                 attributes = {},
@@ -345,27 +346,27 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
                         tag = "CFrame",
                         attributes = {},
                         children = {
-                            newStringNode("X", tostring(X):upper());
-                            newStringNode("Y", tostring(Y):upper());
-                            newStringNode("Z", tostring(Z):upper());
-                            newStringNode("R00", tostring(R00):upper());
-                            newStringNode("R01", tostring(R01):upper());
-                            newStringNode("R02", tostring(R02):upper());
-                            newStringNode("R10", tostring(R10):upper());
-                            newStringNode("R11", tostring(R11):upper());
-                            newStringNode("R12", tostring(R12):upper());
-                            newStringNode("R20", tostring(R20):upper());
-                            newStringNode("R21", tostring(R21):upper());
-                            newStringNode("R22", tostring(R22):upper());
+                            newStringNode("X", tostring(X):upper()),
+                            newStringNode("Y", tostring(Y):upper()),
+                            newStringNode("Z", tostring(Z):upper()),
+                            newStringNode("R00", tostring(R00):upper()),
+                            newStringNode("R01", tostring(R01):upper()),
+                            newStringNode("R02", tostring(R02):upper()),
+                            newStringNode("R10", tostring(R10):upper()),
+                            newStringNode("R11", tostring(R11):upper()),
+                            newStringNode("R12", tostring(R12):upper()),
+                            newStringNode("R20", tostring(R20):upper()),
+                            newStringNode("R21", tostring(R21):upper()),
+                            newStringNode("R22", tostring(R22):upper()),
                         },
                     },
                 },
             }
         end
-        return newStringNode("OptionalCoordinateFrame", "");
+        return newStringNode("OptionalCoordinateFrame", "")
     end,
     ["UniqueId"] = function(value: Property): xml.Node
-        local random, index, time = datatypes.UniqueId.Serialize(value.value);
+        local random, index, time = datatypes.UniqueId.Serialize(value.value)
         local hex = string.format(
             "%02x%02x%02x%02x%02x%02x%02x%02x%08x%08x",
             buffer.readu8(random, 0),
@@ -379,62 +380,61 @@ local PropertySerializerMap: {[string]: (Property) -> xml.Node} = {
             bit32.band(time, 0xFFFFFFFF),
             bit32.band(index, 0xFFFFFFFF)
         )
-        assert(#hex == 32, "invalid UniqueId hex length");
-        return newStringNode("UniqueId", hex);
+        assert(#hex == 32, "invalid UniqueId hex length")
+        return newStringNode("UniqueId", hex)
     end,
     ["Font"] = function(value: Property): xml.Node
-        local font = value.value;
+        local font = value.value
         local url, weight, style, cache_id = font.Family, font.Weight.Value, font.Style.Name, font.CacheId
         return {
             tag = "Font",
             attributes = {},
             children = {
-                newRawStringNode("Family", xml.stringify(newStringNode("url", url or error("missing url"))));
-                newStringNode("Weight", tostring(weight));
-                newStringNode("Style", style);
-                if (cache_id) then
-                    newRawStringNode("CachedFaceId", xml.stringify(newStringNode("url", cache_id)))
-                else
-                    nil :: any,
+                newRawStringNode("Family", xml.stringify(newStringNode("url", url or error("missing url")))),
+                newStringNode("Weight", tostring(weight)),
+                newStringNode("Style", style),
+                if cache_id
+                    then newRawStringNode("CachedFaceId", xml.stringify(newStringNode("url", cache_id)))
+                    else nil :: any,
             },
         }
     end,
     ["SecurityCapabilities"] = function(value: Property): xml.Node
-        return newStringNode("SecurityCapabilities", int64.to_dec_string(int64.from_buffer(value.value)));
+        return newStringNode("SecurityCapabilities", int64.to_dec_string(int64.from_buffer(value.value)))
     end,
     ["Content"] = function(value: Property): xml.Node
-        local type, url = datatypes.Content.Serialize(value.value);
-        if (type == 0) then
-            return newRawStringNode("Content", "<null></null>");
-        elseif (type == 1) then
-            return newRawStringNode("Content", xml.stringify(newStringNode("url", url or error("missing url"))));
+        local type, url = datatypes.Content.Serialize(value.value)
+        if type == 0 then
+            return newRawStringNode("Content", "<null></null>")
+        elseif type == 1 then
+            return newRawStringNode("Content", xml.stringify(newStringNode("url", url or error("missing url"))))
         else
-            error("Unsupported object source type");
+            error("Unsupported object source type")
         end
     end,
     ["ContentId"] = function(value: Property): xml.Node
-        local url = value.value;
-        if (url == "") then
-            return newRawStringNode("Content", "<null></null>");
+        local url = value.value
+        if url == "" then
+            return newRawStringNode("Content", "<null></null>")
         else
-            return newRawStringNode("Content", xml.stringify(newStringNode("url", url)));
+            return newRawStringNode("Content", xml.stringify(newStringNode("url", url)))
         end
     end,
     ["AssetContentMap"] = function(value: Property): xml.Node
-        local bundle_asset_id, entries = datatypes.AssetContentMap.Serialize(value.value);
-        if (bundle_asset_id ~= nil) then
-            error("AssetContentMap bundle asset id cannot be written as XML");
+        local bundle_asset_id, entries = datatypes.AssetContentMap.Serialize(value.value)
+        if bundle_asset_id ~= nil then
+            error("AssetContentMap bundle asset id cannot be written as XML")
         end
-        if (#entries == 0) then
-            return newStringNode("AssetContentMap", json.serialize({}));
+        if #entries == 0 then
+            return newStringNode("AssetContentMap", json.serialize({}))
         end
-        local parts = table.create(#entries);
+        local parts = table.create(#entries)
         for index, entry in entries do
-            local encoded = base64.encode(entry.Data);
-            local encoded_text = if (type(encoded) == "string") then encoded else buffer.tostring(encoded);
-            parts[index] = `\{"key":{json.serialize(entry.Key)},"data":{json.serialize(encoded_text)}\}`;
+            local encoded = base64.encode(entry.Data)
+            local encoded_text = if type(encoded) == "string" then encoded else buffer.tostring(encoded)
+            parts[index] = `\{"key":{json.serialize(entry.Key)},"data":{json.serialize(encoded_text)}\}`
         end
-        return newStringNode("AssetContentMap", `[{table.concat(parts, ",")}]`);
+        return newStringNode("AssetContentMap", `[{table.concat(parts, ",")}]`)
     end,
 }
 
@@ -454,10 +454,10 @@ local function serialize(doc: Document): buffer
     }
 
     for meta, value in doc.metadata do
-        table.insert(xml_doc.children :: any, newStringNode("Meta", value, {name = meta}));
+        table.insert(xml_doc.children :: any, newStringNode("Meta", value, { name = meta }))
     end
 
-    local xml_instances: {xml.Node} = {};
+    local xml_instances: { xml.Node } = {}
 
     local sharedstrings_registry = table.clone(doc.sharedstrings)
 
@@ -466,70 +466,72 @@ local function serialize(doc: Document): buffer
             tag = "Properties",
             attributes = {},
             children = {},
-        };
+        }
         for name, prop in instance.properties do
-            local class = assert(reflection:GetClass(instance.className), `Missing class {instance.className}`);
-            local member = assert(findPropertyFromClass(class, name), `Missing property {name} in class {instance.className}`);
-            if (not member.Serialization.CanSave) then
-                continue;
+            local class = assert(reflection:GetClass(instance.className), `Missing class {instance.className}`)
+            local member =
+                assert(findPropertyFromClass(class, name), `Missing property {name} in class {instance.className}`)
+            if not member.Serialization.CanSave then
+                continue
             end
-            if (member.ValueType.Category == "Class") then
-                if (prop.value and not doc.instances[prop.value]) then
-                    error(`Instance {i} has property '{name}' referencing missing instance '{prop.value}'`);
+            if member.ValueType.Category == "Class" then
+                if prop.value and not doc.instances[prop.value] then
+                    error(`Instance {i} has property '{name}' referencing missing instance '{prop.value}'`)
                 end
                 local node: xml.Node = {
                     tag = "Ref",
                     attributes = {
                         ["name"] = name,
                     },
-                    children = `{if (prop.value) then `RBX{blake2.b128(`{prop.value}`, "hex"):upper()}` else "null"}`,
-                };
-                table.insert(properties.children :: any, node);
-            elseif (member.ValueType.Category == "Enum") then
+                    children = `{if prop.value then `RBX{blake2.b128(`{prop.value}`, "hex"):upper()}` else "null"}`,
+                }
+                table.insert(properties.children :: any, node)
+            elseif member.ValueType.Category == "Enum" then
                 local node: xml.Node = {
                     tag = "token",
                     attributes = {
                         ["name"] = name,
                     },
                     children = `{prop.value.Value}`,
-                };
-                table.insert(properties.children :: any, node);
+                }
+                table.insert(properties.children :: any, node)
             else
-                if (member.ValueType.Name == "SharedString") then
+                if member.ValueType.Name == "SharedString" then
                     local node = {
                         tag = "SharedString",
                         attributes = {
                             name = name,
                         },
                         children = prop.value,
-                    };
-                    if (prop.type == 1) then
-                        local hash = blake2.b128(prop.value, "base64");
-                        if (not sharedstrings_registry[hash]) then
-                            sharedstrings_registry[hash] = prop.value;
+                    }
+                    if prop.type == 1 then
+                        local hash = blake2.b128(prop.value, "base64")
+                        if not sharedstrings_registry[hash] then
+                            sharedstrings_registry[hash] = prop.value
                         end
-                        node.children = hash;
+                        node.children = hash
                     end
-                    table.insert(properties.children :: any, node);
-                    continue;
-                elseif (member.ValueType.Name == "NetAssetRef") then
+                    table.insert(properties.children :: any, node)
+                    continue
+                elseif member.ValueType.Name == "NetAssetRef" then
                     local node = {
                         tag = "NetAssetRef",
                         attributes = {
                             name = name,
                         },
                         children = prop.value,
-                    };
-                    table.insert(properties.children :: any, node);
-                    continue;
+                    }
+                    table.insert(properties.children :: any, node)
+                    continue
                 end
-                if (member.ValueType.Name == "Content") then
-                    continue; -- ContentId is serialized instead
+                if member.ValueType.Name == "Content" then
+                    continue -- ContentId is serialized instead
                 end
-                local serializer = PropertySerializerMap[member.ValueType.Name] or error(`No serializer for property type {member.ValueType.Name}`);
-                local node = serializer(prop);
-                node.attributes.name = name;
-                table.insert(properties.children :: any, node);
+                local serializer = PropertySerializerMap[member.ValueType.Name]
+                    or error(`No serializer for property type {member.ValueType.Name}`)
+                local node = serializer(prop)
+                node.attributes.name = name
+                table.insert(properties.children :: any, node)
             end
         end
         xml_instances[i] = {
@@ -539,19 +541,19 @@ local function serialize(doc: Document): buffer
                 ["referent"] = `RBX{blake2.b128(`{i}`, "hex"):upper()}`,
             },
             children = {
-                properties
+                properties,
             },
-        };
+        }
     end
 
     for i, instance in doc.instances do
-        if (instance.parent) then
-            local parent = xml_instances[instance.parent];
-            assert(parent, "Parent instance not found");
-            local child = xml_instances[i];
-            table.insert(parent.children :: any, child);
+        if instance.parent then
+            local parent = xml_instances[instance.parent]
+            assert(parent, "Parent instance not found")
+            local child = xml_instances[i]
+            table.insert(parent.children :: any, child)
         else
-            table.insert(xml_doc.children :: any, xml_instances[i]);
+            table.insert(xml_doc.children :: any, xml_instances[i])
         end
     end
 
@@ -562,115 +564,115 @@ local function serialize(doc: Document): buffer
     }
     for md5, value in sharedstrings_registry do
         local base64 = base64.encode(value):gsub(("."):rep(72), function(s)
-            return `{s}\n`;
-        end);
-        table.insert(sharedstrings.children :: any, newStringNode("SharedString", base64, {md5 = md5}));
+            return `{s}\n`
+        end)
+        table.insert(sharedstrings.children :: any, newStringNode("SharedString", base64, { md5 = md5 }))
     end
     if (sharedstrings.children :: any)[1] then
-        table.insert(xml_doc.children :: any, sharedstrings);
+        table.insert(xml_doc.children :: any, sharedstrings)
     end
 
-    return buffer.fromstring(xml.stringify(xml_doc));
+    return buffer.fromstring(xml.stringify(xml_doc))
 end
 
 local function walk(node: xml.Node, action: (xml.Node) -> boolean, exit: (xml.Node) -> ()): ()
-    if (not action(node)) then
-        return;
+    if not action(node) then
+        return
     end
-    if (type(node.children) == "table") then
+    if type(node.children) == "table" then
         for _, child in node.children do
-            walk(child, action, exit);
+            walk(child, action, exit)
         end
     end
-    exit(node);
+    exit(node)
 end
 
 local function getDefaultEnum(enum: datatypes.Enum, member: any): datatypes.EnumItem?
-    local default = member.Default;
-    if (not default) then
-        return nil;
+    local default = member.Default
+    if not default then
+        return nil
     end
-    return enum[default];
+    return enum[default]
 end
 
 local TRANSLATE_CLASS_PROP = {
-    ["CFrame"] = {"CoordinateFrame"};
-    ["OptionalCFrame"] = {"OptionalCoordinateFrame"};
-    ["Rect"] = {"Rect2D"};
-    ["BrickColor"] = {"BrickColor", "int"};
-    ["ContentId"] = {"Content"};
-    ["SharedString"] = {"SharedString", "BinaryString"};
+    ["CFrame"] = { "CoordinateFrame" },
+    ["OptionalCFrame"] = { "OptionalCoordinateFrame" },
+    ["Rect"] = { "Rect2D" },
+    ["BrickColor"] = { "BrickColor", "int" },
+    ["ContentId"] = { "Content" },
+    ["SharedString"] = { "SharedString", "BinaryString" },
 }
 
 local function findNode(prop: xml.Node, search: string): xml.Node?
-    if (type(prop.children) ~= "table") then
-        return nil;
+    if type(prop.children) ~= "table" then
+        return nil
     end
     for _, node in prop.children do
-        if (node.tag == search) then
-           return node;
+        if node.tag == search then
+            return node
         end
     end
-    return;
+    return
 end
 
 local function readNode(prop: xml.Node, search: string): string
-    local node = findNode(prop, search);
-    assert(node, `{search} not found`);
-    assert(type(node.children) == "string", `{search} without text`);
-    return node.children;
+    local node = findNode(prop, search)
+    assert(node, `{search} not found`)
+    assert(type(node.children) == "string", `{search} without text`)
+    return node.children
 end
 
 local function readAnyNode(prop: xml.Node, search: string): string?
-    local node = findNode(prop, search);
-    if (not node) then
-        return nil;
+    local node = findNode(prop, search)
+    if not node then
+        return nil
     end
-    assert(type(node.children) == "string", `{search} without text`);
-    return node.children;
+    assert(type(node.children) == "string", `{search} without text`)
+    return node.children
 end
 
-local function readFloatList(prop: xml.Node, list: {string}): {[string]: number}
-    local scan_list = table.clone(list);
-    local results = {};
-    assert(type(prop.children) == "table", "node without children");
+local function readFloatList(prop: xml.Node, list: { string }): { [string]: number }
+    local scan_list = table.clone(list)
+    local results = {}
+    assert(type(prop.children) == "table", "node without children")
     for _, node in prop.children do
         if #scan_list == 0 then
-            break;
+            break
         end
         for i, scan in scan_list do
-            if (node.tag == scan) then
-                assert(type(node.children) == "string", `{scan} without text`);
-                local value = tonumber(node.children) or error("failed to parse float");
-                results[scan] = value;
-                table.remove(scan_list, i);
-                break;
+            if node.tag == scan then
+                assert(type(node.children) == "string", `{scan} without text`)
+                local value = tonumber(node.children) or error("failed to parse float")
+                results[scan] = value
+                table.remove(scan_list, i)
+                break
             end
         end
     end
-    assert(#scan_list == 0, "incomplete list");
-    return results;
+    assert(#scan_list == 0, "incomplete list")
+    return results
 end
 
 local PropertyDeserializerMap = {
     ["string"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
+        assert(type(prop.children) == "string", "property without text")
         return {
             type = roblox.PropertyTypes.String,
             value = prop.children,
         }
     end,
     ["BinaryString"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        local base64 = prop.children;
-        local decoded = polyfill.base64.decode(base64:gsub("\n", ""));
+        assert(type(prop.children) == "string", "property without text")
+        local base64 = prop.children
+        local decoded = polyfill.base64.decode(base64:gsub("\n", ""))
         return {
             type = roblox.PropertyTypes.String,
             value = decoded,
         }
     end,
     ["bool"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
+        assert(type(prop.children) == "string", "property without text")
         local value = string.lower(prop.children) == "true"
         return {
             type = roblox.PropertyTypes.Bool,
@@ -678,52 +680,52 @@ local PropertyDeserializerMap = {
         }
     end,
     ["int"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse int");
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse int")
         return {
             type = roblox.PropertyTypes.Int,
             value = value,
         }
     end,
     ["float"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse float");
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse float")
         return {
             type = roblox.PropertyTypes.Float,
             value = value,
         }
     end,
     ["double"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse double");
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse double")
         return {
             type = roblox.PropertyTypes.Double,
             value = value,
         }
     end,
     ["UDim"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "table", "property without children");
-        local res = readFloatList(prop, {"S", "O"});
+        assert(type(prop.children) == "table", "property without children")
+        local res = readFloatList(prop, { "S", "O" })
         return {
             type = roblox.PropertyTypes.UDim,
             value = datatypes.UDim.Deserialize(res.S, res.O),
         }
     end,
     ["UDim2"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "table", "property without children");
-        local res = readFloatList(prop, {"XS", "XO", "YS", "YO"});
+        assert(type(prop.children) == "table", "property without children")
+        local res = readFloatList(prop, { "XS", "XO", "YS", "YO" })
         return {
             type = roblox.PropertyTypes.UDim2,
             value = datatypes.UDim2.Deserialize(res.XS, res.XO, res.YS, res.YO),
         }
     end,
     ["Ray"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local origin = findNode(prop, "origin");
-        local direction = findNode(prop, "direction");
-        assert(origin, "Ray without Origin");
-        assert(direction, "Ray without Direction");
-        local pos = readFloatList(origin, {"X", "Y", "Z"});
-        local dir = readFloatList(direction, {"X", "Y", "Z"});
+        local origin = findNode(prop, "origin")
+        local direction = findNode(prop, "direction")
+        assert(origin, "Ray without Origin")
+        assert(direction, "Ray without Direction")
+        local pos = readFloatList(origin, { "X", "Y", "Z" })
+        local dir = readFloatList(direction, { "X", "Y", "Z" })
         return {
             type = roblox.PropertyTypes.Ray,
             value = datatypes.Ray.Deserialize(pos.X, pos.Y, pos.Z, dir.X, dir.Y, dir.Z),
@@ -731,10 +733,10 @@ local PropertyDeserializerMap = {
     end,
     ["Faces"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
         local flags_node = findNode(prop, "faces")
-        assert(flags_node, "Faces without faces");
-        assert(type(flags_node.children) == "string", "property without text");
-        local flags = tonumber(flags_node.children) or error("failed to parse int");
-        flags = math.floor(flags);
+        assert(flags_node, "Faces without faces")
+        assert(type(flags_node.children) == "string", "property without text")
+        local flags = tonumber(flags_node.children) or error("failed to parse int")
+        flags = math.floor(flags)
         return {
             type = roblox.PropertyTypes.Faces,
             value = datatypes.Faces.Deserialize(flags),
@@ -742,75 +744,84 @@ local PropertyDeserializerMap = {
     end,
     ["Axes"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
         local flags_node = findNode(prop, "axes")
-        assert(flags_node, "Axes without axes");
-        assert(type(flags_node.children) == "string", "property without text");
-        local flags = tonumber(flags_node.children) or error("failed to parse int");
-        flags = math.floor(flags);
+        assert(flags_node, "Axes without axes")
+        assert(type(flags_node.children) == "string", "property without text")
+        local flags = tonumber(flags_node.children) or error("failed to parse int")
+        flags = math.floor(flags)
         return {
             type = roblox.PropertyTypes.Axes,
             value = datatypes.Axes.Deserialize(flags),
         }
     end,
     ["BrickColor"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse int");
-        value = math.floor(value);
-        local color = datatypes.BrickColor.Deserialize(value);
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse int")
+        value = math.floor(value)
+        local color = datatypes.BrickColor.Deserialize(value)
         return {
             type = roblox.PropertyTypes.BrickColor,
             value = color,
         }
     end,
     ["Color3"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "table", "node without children");
-        local res = readFloatList(prop, {"R", "G", "B"});
+        assert(type(prop.children) == "table", "node without children")
+        local res = readFloatList(prop, { "R", "G", "B" })
         return {
             type = roblox.PropertyTypes.Color3,
             value = datatypes.Color3.Deserialize(res.R, res.G, res.B, false),
         }
     end,
     ["Vector2"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local res = readFloatList(prop, {"X", "Y"});
+        local res = readFloatList(prop, { "X", "Y" })
         return {
             type = roblox.PropertyTypes.Vector2,
             value = datatypes.Vector2.Deserialize(res.X, res.Y),
         }
     end,
     ["Vector3"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local res = readFloatList(prop, {"X", "Y", "Z"});
+        local res = readFloatList(prop, { "X", "Y", "Z" })
         return {
             type = roblox.PropertyTypes.Vector3,
             value = datatypes.Vector3.Deserialize(res.X, res.Y, res.Z),
         }
     end,
     ["CFrame"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local res = readFloatList(prop, {"X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22"});
+        local res =
+            readFloatList(prop, { "X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22" })
         return {
             type = roblox.PropertyTypes.CFrame,
             value = datatypes.CFrame.Deserialize(
-                res.X, res.Y, res.Z,
-                res.R00, res.R01, res.R02,
-                res.R10, res.R11, res.R12,
-                res.R20, res.R21, res.R22
+                res.X,
+                res.Y,
+                res.Z,
+                res.R00,
+                res.R01,
+                res.R02,
+                res.R10,
+                res.R11,
+                res.R12,
+                res.R20,
+                res.R21,
+                res.R22
             ),
         }
     end,
     ["Vector3int16"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local res = readFloatList(prop, {"X", "Y", "Z"});
+        local res = readFloatList(prop, { "X", "Y", "Z" })
         return {
             type = roblox.PropertyTypes.Vector3int16,
             value = datatypes.Vector3int16.Deserialize(math.floor(res.X), math.floor(res.Y), math.floor(res.Z)),
         }
     end,
     ["NumberSequence"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "node without text");
-        local points = {};
-        local seq = prop.children:split(" ");
+        assert(type(prop.children) == "string", "node without text")
+        local points = {}
+        local seq = prop.children:split(" ")
         for i = 1, #seq // 3 do
-            local index = ((i - 1) * 3) + 1;
-            local time = tonumber(seq[index]) or error("failed to parse float");
-            local value = tonumber(seq[index + 1]) or error("failed to parse float");
-            local envelope = tonumber(seq[index + 2]) or error("failed to parse float");
+            local index = ((i - 1) * 3) + 1
+            local time = tonumber(seq[index]) or error("failed to parse float")
+            local value = tonumber(seq[index + 1]) or error("failed to parse float")
+            local envelope = tonumber(seq[index + 2]) or error("failed to parse float")
             points[i] = datatypes.NumberSequenceKeypoint.Deserialize(time, value, envelope)
         end
         return {
@@ -819,17 +830,21 @@ local PropertyDeserializerMap = {
         }
     end,
     ["ColorSequence"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "node without text");
-        local points = {};
-        local seq = prop.children:split(" ");
+        assert(type(prop.children) == "string", "node without text")
+        local points = {}
+        local seq = prop.children:split(" ")
         for i = 1, #seq // 5 do
-            local index = ((i - 1) * 5) + 1;
-            local time = tonumber(seq[index]) or error("failed to parse float");
-            local r = tonumber(seq[index + 1]) or error("failed to parse float");
-            local g = tonumber(seq[index + 2]) or error("failed to parse float");
-            local b = tonumber(seq[index + 3]) or error("failed to parse float");
-            local envelope = tonumber(seq[index + 4]) or error("failed to parse float");
-            points[i] = datatypes.ColorSequenceKeypoint.Deserialize(time, datatypes.Color3.Deserialize(r, g, b, false), envelope)
+            local index = ((i - 1) * 5) + 1
+            local time = tonumber(seq[index]) or error("failed to parse float")
+            local r = tonumber(seq[index + 1]) or error("failed to parse float")
+            local g = tonumber(seq[index + 2]) or error("failed to parse float")
+            local b = tonumber(seq[index + 3]) or error("failed to parse float")
+            local envelope = tonumber(seq[index + 4]) or error("failed to parse float")
+            points[i] = datatypes.ColorSequenceKeypoint.Deserialize(
+                time,
+                datatypes.Color3.Deserialize(r, g, b, false),
+                envelope
+            )
         end
         return {
             type = roblox.PropertyTypes.ColorSequence,
@@ -837,41 +852,49 @@ local PropertyDeserializerMap = {
         }
     end,
     ["NumberRange"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "node without text");
-        local res = prop.children:split(" ");
-        local min = tonumber(res[1]) or error("failed to parse float");
-        local max = tonumber(res[2]) or error("failed to parse float");
+        assert(type(prop.children) == "string", "node without text")
+        local res = prop.children:split(" ")
+        local min = tonumber(res[1]) or error("failed to parse float")
+        local max = tonumber(res[2]) or error("failed to parse float")
         return {
             type = roblox.PropertyTypes.NumberRange,
             value = datatypes.NumberRange.Deserialize(min, max),
         }
     end,
     ["Rect"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local min_node = findNode(prop, "min");
-        local max_node = findNode(prop, "max");
-        assert(min_node, "Rect without min");
-        assert(max_node, "Rect without max");
-        local min = readFloatList(min_node, {"X", "Y"});
-        local max = readFloatList(max_node, {"X", "Y"});
+        local min_node = findNode(prop, "min")
+        local max_node = findNode(prop, "max")
+        assert(min_node, "Rect without min")
+        assert(max_node, "Rect without max")
+        local min = readFloatList(min_node, { "X", "Y" })
+        local max = readFloatList(max_node, { "X", "Y" })
         return {
             type = roblox.PropertyTypes.Rect,
             value = datatypes.Rect.Deserialize(min.X, min.Y, max.X, max.Y),
         }
     end,
     ["PhysicalProperties"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local CustomPhysics_node = findNode(prop, "CustomPhysics");
-        assert(CustomPhysics_node, "PhysicalProperties without CustomPhysics");
-        assert(type(CustomPhysics_node.children) == "string", "CustomPhysics without text");
-        local is_custom = string.lower(CustomPhysics_node.children) == "true";
-        local value = nil;
-        if (is_custom) then
-            local density = tonumber(readNode(prop, "Density")) or error("failed to parse float");
-            local friction = tonumber(readNode(prop, "Friction")) or error("failed to parse float");
-            local elasticity = tonumber(readNode(prop, "Elasticity")) or error("failed to parse float");
-            local frictionWeight = tonumber(readNode(prop, "FrictionWeight")) or error("failed to parse float");
-            local elasticityWeight = tonumber(readNode(prop, "ElasticityWeight")) or error("failed to parse float");
-            local acousticAbsorption = tonumber(readAnyNode(prop, "AcousticAbsorption") or 1) or error("failed to parse float");
-            value = datatypes.PhysicalProperties.Deserialize(density, friction, elasticity, frictionWeight, elasticityWeight, acousticAbsorption);
+        local CustomPhysics_node = findNode(prop, "CustomPhysics")
+        assert(CustomPhysics_node, "PhysicalProperties without CustomPhysics")
+        assert(type(CustomPhysics_node.children) == "string", "CustomPhysics without text")
+        local is_custom = string.lower(CustomPhysics_node.children) == "true"
+        local value = nil
+        if is_custom then
+            local density = tonumber(readNode(prop, "Density")) or error("failed to parse float")
+            local friction = tonumber(readNode(prop, "Friction")) or error("failed to parse float")
+            local elasticity = tonumber(readNode(prop, "Elasticity")) or error("failed to parse float")
+            local frictionWeight = tonumber(readNode(prop, "FrictionWeight")) or error("failed to parse float")
+            local elasticityWeight = tonumber(readNode(prop, "ElasticityWeight")) or error("failed to parse float")
+            local acousticAbsorption = tonumber(readAnyNode(prop, "AcousticAbsorption") or 1)
+                or error("failed to parse float")
+            value = datatypes.PhysicalProperties.Deserialize(
+                density,
+                friction,
+                elasticity,
+                frictionWeight,
+                elasticityWeight,
+                acousticAbsorption
+            )
         end
         return {
             type = roblox.PropertyTypes.PhysicalProperties,
@@ -879,12 +902,12 @@ local PropertyDeserializerMap = {
         }
     end,
     ["Color3uint8"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "node without text");
-        local value = tonumber(prop.children) or error("failed to parse int");
-        value = math.floor(value);
-        local R = bit32.rshift(bit32.band(value, 0xFF0000), 16);
-        local G = bit32.rshift(bit32.band(value, 0x00FF00), 8);
-        local B = bit32.band(value, 0x0000FF);
+        assert(type(prop.children) == "string", "node without text")
+        local value = tonumber(prop.children) or error("failed to parse int")
+        value = math.floor(value)
+        local R = bit32.rshift(bit32.band(value, 0xFF0000), 16)
+        local G = bit32.rshift(bit32.band(value, 0x00FF00), 8)
+        local B = bit32.band(value, 0x0000FF)
         return {
             type = roblox.PropertyTypes.Color3uint8,
             value = datatypes.Color3.Deserialize(R, G, B, true),
@@ -892,9 +915,9 @@ local PropertyDeserializerMap = {
     end,
     ["int64"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
         -- WARNING: precision loss
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse int64");
-        value = math.floor(value);
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse int64")
+        value = math.floor(value)
         return {
             type = roblox.PropertyTypes.Int64,
             value = int64.to_buffer(int64.from_f64(value)),
@@ -909,23 +932,34 @@ local PropertyDeserializerMap = {
     --     }
     -- end,
     ["ProtectedString"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
+        assert(type(prop.children) == "string", "property without text")
         return {
             type = roblox.PropertyTypes.String,
             value = prop.children,
         }
     end,
     ["OptionalCoordinateFrame"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local cframe_node = findNode(prop, "CFrame");
-        if (cframe_node) then
-            local res = readFloatList(cframe_node, {"X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22"});
+        local cframe_node = findNode(prop, "CFrame")
+        if cframe_node then
+            local res = readFloatList(
+                cframe_node,
+                { "X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22" }
+            )
             return {
                 type = roblox.PropertyTypes.OptionalCFrame,
                 value = datatypes.CFrame.Deserialize(
-                    res.X, res.Y, res.Z,
-                    res.R00, res.R01, res.R02,
-                    res.R10, res.R11, res.R12,
-                    res.R20, res.R21, res.R22
+                    res.X,
+                    res.Y,
+                    res.Z,
+                    res.R00,
+                    res.R01,
+                    res.R02,
+                    res.R10,
+                    res.R11,
+                    res.R12,
+                    res.R20,
+                    res.R21,
+                    res.R22
                 ),
             }
         end
@@ -935,46 +969,47 @@ local PropertyDeserializerMap = {
         }
     end,
     ["UniqueId"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "string", "property without text");
-        assert(#prop.children == 32, "invalid UniqueId");
-        assert(prop.children:match("^[0-9a-fA-F]+$"), "invalid UniqueId hex value");
-        local random = prop.children:sub(1, 16);
-        local time = tonumber(prop.children:sub(16, 24), 16) or error("failed to parse hex");
-        local index = tonumber(prop.children:sub(24, 32), 16) or error("failed to parse hex");
+        assert(type(prop.children) == "string", "property without text")
+        assert(#prop.children == 32, "invalid UniqueId")
+        assert(prop.children:match("^[0-9a-fA-F]+$"), "invalid UniqueId hex value")
+        local random = prop.children:sub(1, 16)
+        local time = tonumber(prop.children:sub(16, 24), 16) or error("failed to parse hex")
+        local index = tonumber(prop.children:sub(24, 32), 16) or error("failed to parse hex")
         local pos = 0
-        local random_buf = buffer.create(8);
+        local random_buf = buffer.create(8)
         random:gsub("..", function(hex)
-            buffer.writeu8(random_buf, pos, tonumber(hex, 16) or error("unreachable"));
-            pos += 1;
-            return "";
-        end);
+            buffer.writeu8(random_buf, pos, tonumber(hex, 16) or error("unreachable"))
+            pos += 1
+            return ""
+        end)
         return {
             type = roblox.PropertyTypes.UniqueId,
             value = datatypes.UniqueId.Deserialize(random_buf, index, time),
         }
     end,
     ["Font"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        local family_node = findNode(prop, "Family") or {
-            children = {
-                {
-                    tag = "url",
-                    children = "rbxasset://fonts/families/SourceSansPro.json",
-                }
-            },
-        };
-        local weight_text = readAnyNode(prop, "Weight") or "400";
-        local style_text = readAnyNode(prop, "Style") or "Normal";
-        assert(family_node, "Font missing Family");
-        assert(type(family_node.children) == "table", "Family without children");
-        local family = readNode(family_node :: any, "url");
-        local weight = tonumber(weight_text) or error("failed to parse int");
-        local cacheId_node = findNode(prop, "CachedFaceId");
-        local cacheId = "";
-        if (cacheId_node) then
-            assert(type(cacheId_node.children) == "table", "CachedFaceId without children");
-            cacheId = readNode(cacheId_node, "url");
+        local family_node = findNode(prop, "Family")
+            or {
+                children = {
+                    {
+                        tag = "url",
+                        children = "rbxasset://fonts/families/SourceSansPro.json",
+                    },
+                },
+            }
+        local weight_text = readAnyNode(prop, "Weight") or "400"
+        local style_text = readAnyNode(prop, "Style") or "Normal"
+        assert(family_node, "Font missing Family")
+        assert(type(family_node.children) == "table", "Family without children")
+        local family = readNode(family_node :: any, "url")
+        local weight = tonumber(weight_text) or error("failed to parse int")
+        local cacheId_node = findNode(prop, "CachedFaceId")
+        local cacheId = ""
+        if cacheId_node then
+            assert(type(cacheId_node.children) == "table", "CachedFaceId without children")
+            cacheId = readNode(cacheId_node, "url")
         end
-        local font = datatypes.Enums.DataType.FontStyle[style_text] or error("invalid Font Style");
+        local font = datatypes.Enums.DataType.FontStyle[style_text] or error("invalid Font Style")
         return {
             type = roblox.PropertyTypes.Font,
             value = datatypes.Font.Deserialize(family, weight, font.Value, cacheId),
@@ -982,37 +1017,33 @@ local PropertyDeserializerMap = {
     end,
     ["SecurityCapabilities"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
         -- WARNING: precision loss
-        assert(type(prop.children) == "string", "property without text");
-        local value = tonumber(prop.children) or error("failed to parse int64");
+        assert(type(prop.children) == "string", "property without text")
+        local value = tonumber(prop.children) or error("failed to parse int64")
         return {
             type = roblox.PropertyTypes.SecurityCapabilities,
             value = int64.to_buffer(int64.from_f64(value)),
         }
     end,
     ["Content"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "table", "property without children");
-        local url_node = findNode(prop, "url");
-        local url: string? = nil;
-        if (url_node) then
-            assert(type(url_node.children) == "string", "url without text");
-            url = url_node.children;
+        assert(type(prop.children) == "table", "property without children")
+        local url_node = findNode(prop, "url")
+        local url: string? = nil
+        if url_node then
+            assert(type(url_node.children) == "string", "url without text")
+            url = url_node.children
         end
         return {
             type = roblox.PropertyTypes.Content,
-            value = datatypes.Content.Deserialize(
-                if (url) then 1 else 0,
-                url,
-                nil
-            ),
+            value = datatypes.Content.Deserialize(if url then 1 else 0, url, nil),
         }
     end,
     ["ContentId"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
-        assert(type(prop.children) == "table", "property without children");
-        local url_node = findNode(prop, "url");
-        local url: string = "";
-        if (url_node) then
-            assert(type(url_node.children) == "string", "url without text");
-            url = url_node.children;
+        assert(type(prop.children) == "table", "property without children")
+        local url_node = findNode(prop, "url")
+        local url: string = ""
+        if url_node then
+            assert(type(url_node.children) == "string", "url without text")
+            url = url_node.children
         end
         return {
             type = roblox.PropertyTypes.String,
@@ -1021,55 +1052,55 @@ local PropertyDeserializerMap = {
     end,
     ["AssetContentMap"] = function(inst: roblox.Instance, prop: xml.Node): roblox.Property
         local function parseEntries(text: string): { { Key: string, Data: string } }
-            local parsed = json.deserialize(text);
-            local array = json.asArray(parsed);
-            if (array == nil) then
-                error("AssetContentMap property must be a JSON array");
+            local parsed = json.deserialize(text)
+            local array = json.asArray(parsed)
+            if array == nil then
+                error("AssetContentMap property must be a JSON array")
             end
-            local entries: { { Key: string, Data: string } } = {};
-            local existing: { [string]: boolean } = {};
+            local entries: { { Key: string, Data: string } } = {}
+            local existing: { [string]: boolean } = {}
             for _, item in array do
-                local obj = json.asObject(item);
-                if (obj == nil) then
-                    error("AssetContentMap entry must be a JSON object");
+                local obj = json.asObject(item)
+                if obj == nil then
+                    error("AssetContentMap entry must be a JSON object")
                 end
-                local key = obj.key;
-                local data = obj.data;
-                if (type(key) ~= "string" or type(data) ~= "string") then
-                    error("AssetContentMap entry must have string 'key' and 'data' fields");
+                local key = obj.key
+                local data = obj.data
+                if type(key) ~= "string" or type(data) ~= "string" then
+                    error("AssetContentMap entry must have string 'key' and 'data' fields")
                 end
                 for field in obj do
-                    if (type(field) == "string" and field ~= "key" and field ~= "data") then
-                        error(`AssetContentMap entry has an unknown field '{field}'`);
+                    if type(field) == "string" and field ~= "key" and field ~= "data" then
+                        error(`AssetContentMap entry has an unknown field '{field}'`)
                     end
                 end
-                if (existing[key]) then
-                    error(`AssetContentMap has a duplicate key '{key}'`);
+                if existing[key] then
+                    error(`AssetContentMap has a duplicate key '{key}'`)
                 end
-                existing[key] = true;
+                existing[key] = true
 
-                local stripped = string.gsub(data, "%s+", "");
-                if (#stripped > 0) then
-                    if (#stripped % 4 ~= 0 or string.match(stripped, "^[A-Za-z0-9+/]+=?=?$") == nil) then
-                        error("AssetContentMap data is not valid base64");
+                local stripped = string.gsub(data, "%s+", "")
+                if #stripped > 0 then
+                    if #stripped % 4 ~= 0 or string.match(stripped, "^[A-Za-z0-9+/]+=?=?$") == nil then
+                        error("AssetContentMap data is not valid base64")
                     end
-                    data = base64.decode(stripped);
+                    data = base64.decode(stripped)
                 else
-                    data = "";
+                    data = ""
                 end
                 table.insert(entries, {
                     Key = key,
                     Data = data,
-                });
+                })
             end
-            return entries;
+            return entries
         end
 
-        if (type(prop.children) ~= "string") then
-            error("AssetContentMap property must be a JSON array");
+        if type(prop.children) ~= "string" then
+            error("AssetContentMap property must be a JSON array")
         end
-        local text = prop.children;
-        local entries = if (string.match(text, "^%s*$") ~= nil) then {} else parseEntries(text);
+        local text = prop.children
+        local entries = if string.match(text, "^%s*$") ~= nil then {} else parseEntries(text)
         return {
             type = roblox.PropertyTypes.AssetContentMap,
             value = datatypes.AssetContentMap.Deserialize(nil, entries),
@@ -1078,106 +1109,107 @@ local PropertyDeserializerMap = {
 }
 
 local function deserialize(slice: buffer): Document
-    if (buffer.len(slice) < 5) then
-        error("Bad slice length");
+    if buffer.len(slice) < 5 then
+        error("Bad slice length")
     end
-    local xml_doc = xml.parse(slice);
-    assert(xml_doc, "failed to parse XML");
-    assert(xml_doc.tag == "roblox", "invalid XML format");
-    assert(type(xml_doc.children) == "table", "invalid roblox XML format");
+    local xml_doc = xml.parse(slice)
+    assert(xml_doc, "failed to parse XML")
+    assert(xml_doc.tag == "roblox", "invalid XML format")
+    assert(type(xml_doc.children) == "table", "invalid roblox XML format")
 
-    local ref_counter = 0;
-    local instances: {roblox.Instance} = {};
-    local class_map: {[string]: roblox.Class} = {};
-    local ref_map: {[string]: {ref: number, instance: roblox.Instance}} = {};
-    local metadata: {[string]: string} = {};
-    local sharedstrings: {[string]: roblox.SharedString} = {};
+    local ref_counter = 0
+    local instances: { roblox.Instance } = {}
+    local class_map: { [string]: roblox.Class } = {}
+    local ref_map: { [string]: { ref: number, instance: roblox.Instance } } = {}
+    local metadata: { [string]: string } = {}
+    local sharedstrings: { [string]: roblox.SharedString } = {}
 
-    local post_ref: {roblox.Property} = {};
+    local post_ref: { roblox.Property } = {}
 
     for i = #xml_doc.children, 1, -1 do
-        local child = xml_doc.children[i];
-        if (child.tag == "SharedStrings") then
-            assert(type(child.children) == "table", "SharedStrings without children");
+        local child = xml_doc.children[i]
+        if child.tag == "SharedStrings" then
+            assert(type(child.children) == "table", "SharedStrings without children")
             for _, str_node in child.children do
-                if (str_node.tag ~= "SharedString") then
-                    continue;
+                if str_node.tag ~= "SharedString" then
+                    continue
                 end
-                local md5 = str_node.attributes.md5;
-                assert(md5, "SharedString without md5");
-                assert(type(str_node.children) == "string", "SharedString without text");
-                sharedstrings[md5] = base64.decode(str_node.children:gsub("\n", ""));
+                local md5 = str_node.attributes.md5
+                assert(md5, "SharedString without md5")
+                assert(type(str_node.children) == "string", "SharedString without text")
+                sharedstrings[md5] = base64.decode(str_node.children:gsub("\n", ""))
             end
-            break;
+            break
         end
     end
 
     for _, child in xml_doc.children do
-        local parent_stack: {{node: xml.Node, ref: number}} = {};
+        local parent_stack: { { node: xml.Node, ref: number } } = {}
         walk(child, function(node: xml.Node)
-            if (node.tag == "Meta") then
-                assert(#parent_stack == 0, "Meta cannot have parent");
-                local name = node.attributes.name;
-                assert(name, "Meta without name");
-                assert(type(node.children) == "string", "Meta without text");
-                metadata[name] = node.children;
-            elseif (node.tag == "External") then
-                assert(#parent_stack == 0, "External cannot have parent");
-            elseif (node.tag == "SharedStrings") then
-                return false; -- already processed
-            elseif (node.tag == "Properties") then
-                local item = parent_stack[#parent_stack];
-                assert(item, "Properties without parent");
-                assert(type(node.children) == "table", "Properties without children");
-                local instance = instances[item.ref];
-                assert(instance, "unreachable");
-                local class_api = reflection:GetClass(instance.className);
-                assert(class_api, `Unknown class '{instance.className}'`);
-                
+            if node.tag == "Meta" then
+                assert(#parent_stack == 0, "Meta cannot have parent")
+                local name = node.attributes.name
+                assert(name, "Meta without name")
+                assert(type(node.children) == "string", "Meta without text")
+                metadata[name] = node.children
+            elseif node.tag == "External" then
+                assert(#parent_stack == 0, "External cannot have parent")
+            elseif node.tag == "SharedStrings" then
+                return false -- already processed
+            elseif node.tag == "Properties" then
+                local item = parent_stack[#parent_stack]
+                assert(item, "Properties without parent")
+                assert(type(node.children) == "table", "Properties without children")
+                local instance = instances[item.ref]
+                assert(instance, "unreachable")
+                local class_api = reflection:GetClass(instance.className)
+                assert(class_api, `Unknown class '{instance.className}'`)
+
                 for _, prop_node in node.children do
-                    local prop_name = prop_node.attributes.name;
-                    assert(prop_name, "Property without name");
-                    local prop_api = findPropertyFromClass(class_api, prop_name);
-                    if (not prop_api) then
-                        log(`{DES_TAG} Unknown property '{instance.className}.{prop_name}', skipping property (outdated?)`);
-                        continue;
+                    local prop_name = prop_node.attributes.name
+                    assert(prop_name, "Property without name")
+                    local prop_api = findPropertyFromClass(class_api, prop_name)
+                    if not prop_api then
+                        log(
+                            `{DES_TAG} Unknown property '{instance.className}.{prop_name}', skipping property (outdated?)`
+                        )
+                        continue
                     end
-                    if (prop_api.ValueType.Category == "Class") then
-                        assert(type(prop_node.children) == "string", "Ref property without text");
-                        local is_null = prop_node.children:lower() == "null";
-                        local existing = ref_map[prop_node.children];
+                    if prop_api.ValueType.Category == "Class" then
+                        assert(type(prop_node.children) == "string", "Ref property without text")
+                        local is_null = prop_node.children:lower() == "null"
+                        local existing = ref_map[prop_node.children]
                         instance.properties[prop_name] = {
                             type = roblox.PropertyTypes.Ref,
-                            value = if (existing) then
-                                    existing.ref
-                                elseif (is_null) then
-                                    nil
-                                else
-                                    prop_node.children,
+                            value = if existing then existing.ref elseif is_null then nil else prop_node.children,
                         }
-                        if (not existing and not is_null) then
-                            table.insert(post_ref, instance.properties[prop_name]);
+                        if not existing and not is_null then
+                            table.insert(post_ref, instance.properties[prop_name])
                         end
-                        continue;
-                    elseif (prop_api.ValueType.Category == "Enum") then
-                        if (prop_node.tag ~= "token") then
-                            error(`Property type mismatch for '{instance.className}.{prop_name}' (expected 'token', got '{prop_node.tag}')`);
+                        continue
+                    elseif prop_api.ValueType.Category == "Enum" then
+                        if prop_node.tag ~= "token" then
+                            error(
+                                `Property type mismatch for '{instance.className}.{prop_name}' (expected 'token', got '{prop_node.tag}')`
+                            )
                         end
-                        local enum = datatypes.Enums.DataType[prop_api.ValueType.Name];
-                        if (enum) then
-                            assert(type(prop_node.children) == "string", "Enum property without text");
-                            local default = getDefaultEnum(enum, prop_api);
-                            local items = enum:GetEnumItems();
-                            local value = tonumber(prop_node.children);
-                            local store = default;
+                        local enum = datatypes.Enums.DataType[prop_api.ValueType.Name]
+                        if enum then
+                            assert(type(prop_node.children) == "string", "Enum property without text")
+                            local default = getDefaultEnum(enum, prop_api)
+                            local items = enum:GetEnumItems()
+                            local value = tonumber(prop_node.children)
+                            local store = default
                             for _, e in items do
-                                if (e.Value == value) then
-                                    store = e;
-                                    break;
+                                if e.Value == value then
+                                    store = e
+                                    break
                                 end
                             end
-                            if (not store) then
-                                error(`Invalid EnumArrayId: {value or "<none>"} ({enum.Name}) for {instance.className}.{prop_name} [{enum.Default}]`);
+                            if not store then
+                                error(
+                                    `Invalid EnumArrayId: {value or "<none>"} ({enum.Name}) for {instance.className}.{prop_name} [{enum.Default}]`
+                                )
                             end
                             instance.properties[prop_name] = {
                                 type = roblox.PropertyTypes.Enum,
@@ -1185,124 +1217,135 @@ local function deserialize(slice: buffer): Document
                             }
                         end
                     else
-                        local names = TRANSLATE_CLASS_PROP[prop_api.ValueType.Name] or prop_api.ValueType.Name;
-                        if (prop_node.tag ~= names and (typeof(names) ~= "table" or not table.find(names, prop_node.tag))) then
-                            error(`Property type mismatch for '{instance.className}.{prop_name}' (expected '{prop_api.ValueType.Name}', got '{prop_node.tag}')`);
-                        end;
-                        local decoder_name = prop_api.ValueType.Name;
-                        if (decoder_name == "SharedString") then
-                            assert(type(prop_node.children) == "string", "SharedString property without text");
+                        local names = TRANSLATE_CLASS_PROP[prop_api.ValueType.Name] or prop_api.ValueType.Name
+                        if
+                            prop_node.tag ~= names
+                            and (typeof(names) ~= "table" or not table.find(names, prop_node.tag))
+                        then
+                            error(
+                                `Property type mismatch for '{instance.className}.{prop_name}' (expected '{prop_api.ValueType.Name}', got '{prop_node.tag}')`
+                            )
+                        end
+                        local decoder_name = prop_api.ValueType.Name
+                        if decoder_name == "SharedString" then
+                            assert(type(prop_node.children) == "string", "SharedString property without text")
                             local inst_prop = {
                                 type = roblox.PropertyTypes.SharedString,
                                 value = prop_node.children,
                             }
-                            instance.properties[prop_name] = inst_prop;
+                            instance.properties[prop_name] = inst_prop
 
                             local shared_index = prop_node.children
 
-                            if (prop_node.tag == "BinaryString") then
-                                local value = PropertyDeserializerMap["BinaryString"](instance, prop_node);
+                            if prop_node.tag == "BinaryString" then
+                                local value = PropertyDeserializerMap["BinaryString"](instance, prop_node)
                                 local hash = blake2.b128(value.value, "base64")
                                 shared_index = hash
-                                if (not sharedstrings[hash]) then
-                                    sharedstrings[hash] = value.value;
+                                if not sharedstrings[hash] then
+                                    sharedstrings[hash] = value.value
                                 end
                             end
 
                             inst_prop.value = shared_index
 
-                            if (not sharedstrings[shared_index]) then
-                                error(`{DES_TAG} Missing SharedString '{prop_node.children}' ('{instance.className}.{prop_name}')`);
+                            if not sharedstrings[shared_index] then
+                                error(
+                                    `{DES_TAG} Missing SharedString '{prop_node.children}' ('{instance.className}.{prop_name}')`
+                                )
                             end
                             continue
-                        elseif (decoder_name == "NetAssetRef") then
-                            assert(type(prop_node.children) == "string", "NetAssetRef property without text");
+                        elseif decoder_name == "NetAssetRef" then
+                            assert(type(prop_node.children) == "string", "NetAssetRef property without text")
                             instance.properties[prop_name] = {
                                 type = roblox.PropertyTypes.SharedString,
                                 value = prop_node.children,
                             }
-                            if (not sharedstrings[prop_node.children]) then
-                                error(`{DES_TAG} Missing NetAssetRef '{prop_node.children}' ('{instance.className}.{prop_name}')`);
+                            if not sharedstrings[prop_node.children] then
+                                error(
+                                    `{DES_TAG} Missing NetAssetRef '{prop_node.children}' ('{instance.className}.{prop_name}')`
+                                )
                             end
                             continue
                         end
-                        local decoder = PropertyDeserializerMap[decoder_name];
-                        if (not decoder) then
-                            error(`No decoder for property type '{decoder_name}' ('{instance.className}.{prop_name}')`);
+                        local decoder = PropertyDeserializerMap[decoder_name]
+                        if not decoder then
+                            error(`No decoder for property type '{decoder_name}' ('{instance.className}.{prop_name}')`)
                         end
-                        instance.properties[prop_name] = decoder(instance, prop_node, prop_api);
+                        instance.properties[prop_name] = decoder(instance, prop_node, prop_api)
                     end
                 end
-                return false;
-            elseif (node.tag == "Item") then
-                local class_name = node.attributes.class;
-                local referent = node.attributes.referent;
-                assert(class_name, "Item without class");
-                assert(referent, "Item without ref");
+                return false
+            elseif node.tag == "Item" then
+                local class_name = node.attributes.class
+                local referent = node.attributes.referent
+                assert(class_name, "Item without class")
+                assert(referent, "Item without ref")
 
-                local class_doc = class_map[class_name];
-                if (not class_doc) then
-                    local class_api = reflection:GetClass(class_name);
-                    if (not class_api) then
-                        log(`{DES_TAG} Unknown class '{class_name}', skipping instance`);
-                        return false;
+                local class_doc = class_map[class_name]
+                if not class_doc then
+                    local class_api = reflection:GetClass(class_name)
+                    if not class_api then
+                        log(`{DES_TAG} Unknown class '{class_name}', skipping instance`)
+                        return false
                     end
                     class_doc = {
                         index = 0,
                         name = node.attributes.class,
-                        isService = if (class_api and class_api.Tags and table.find(class_api.Tags, "Service")) then true else false,
+                        isService = if (class_api and class_api.Tags and table.find(class_api.Tags, "Service"))
+                            then true
+                            else false,
                         instances = {},
-                    };
-                    class_map[node.attributes.class] = class_doc;
+                    }
+                    class_map[node.attributes.class] = class_doc
                 end
 
-                ref_counter += 1;
-                local parent = parent_stack[#parent_stack];
+                ref_counter += 1
+                local parent = parent_stack[#parent_stack]
                 local instance: roblox.Instance = {
                     className = class_name,
                     referent = ref_counter,
-                    parent = if (parent) then parent.ref else nil,
+                    parent = if parent then parent.ref else nil,
                     properties = {},
-                };
+                }
 
-                ref_map[referent] = {instance = instance, ref = ref_counter};
-                instances[ref_counter] = instance;
-                table.insert(class_doc.instances, ref_counter);
-                table.insert(parent_stack, {node = node, ref = ref_counter});
+                ref_map[referent] = { instance = instance, ref = ref_counter }
+                instances[ref_counter] = instance
+                table.insert(class_doc.instances, ref_counter)
+                table.insert(parent_stack, { node = node, ref = ref_counter })
 
-                return true;
+                return true
             end
-            return false;
+            return false
         end, function(node: xml.Node)
-            if (node.tag == "Item") then
-                assert(#parent_stack > 0, "unreachable");
-                table.remove(parent_stack);
+            if node.tag == "Item" then
+                assert(#parent_stack > 0, "unreachable")
+                table.remove(parent_stack)
             end
-        end);
+        end)
     end
 
-    local sharedstring_array: {roblox.SharedString} = {};
+    local sharedstring_array: { roblox.SharedString } = {}
     for key, sstr in sharedstrings do
-        table.insert(sharedstring_array, sstr);
+        table.insert(sharedstring_array, sstr)
     end
 
     for _, prop in post_ref do
-        assert(type(prop.value) == "string", "unreachable");
-        local existing = ref_map[prop.value];
-        if (existing) then
-            prop.value = existing.ref;
+        assert(type(prop.value) == "string", "unreachable")
+        local existing = ref_map[prop.value]
+        if existing then
+            prop.value = existing.ref
         else
-            log(`{DES_TAG} Missing ref '{prop.value}'`);
-            prop.value = nil;
+            log(`{DES_TAG} Missing ref '{prop.value}'`)
+            prop.value = nil
         end
     end
 
-    local array_classes: {roblox.Class} = {};
-    local class_counter = 0;
+    local array_classes: { roblox.Class } = {}
+    local class_counter = 0
     for _, class in class_map do
-        class_counter += 1;
-        table.insert(array_classes, class);
-        class.index = class_counter;
+        class_counter += 1
+        table.insert(array_classes, class)
+        class.index = class_counter
     end
 
     return {
@@ -1321,9 +1364,9 @@ local function deserialize(slice: buffer): Document
 end
 
 return {
-    serialize = serialize;
-    deserialize = deserialize;
+    serialize = serialize,
+    deserialize = deserialize,
     debug = function(callback: (...any) -> ())
-        log = callback::any;
-    end
-};
+        log = callback :: any
+    end,
+}

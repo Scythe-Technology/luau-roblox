@@ -34,11 +34,11 @@ local MAX_F32 = vector.create(0, 4, 0)
 	the library's functionality.
 ]=]
 local function normalize(u64: vector): vector
-	return vector.create(
-		bit32.band(u64.x, 0b1111_1111_1111_1111_1111_11),
-		bit32.band(u64.y, 0b1111_1111_1111_1111_1111),
-		bit32.band(u64.z, 0b1111_1111_1111_1111_1111_11)
-	)
+    return vector.create(
+        bit32.band(u64.x, 0b1111_1111_1111_1111_1111_11),
+        bit32.band(u64.y, 0b1111_1111_1111_1111_1111),
+        bit32.band(u64.z, 0b1111_1111_1111_1111_1111_11)
+    )
 end
 
 --[=[
@@ -48,15 +48,15 @@ end
 	and the provided `least` value fills the lower 32-bits.
 ]=]
 local function from_pair(most: number, least: number): vector
-	-- 32 - 22 = 10
-	-- x = upper 22 of most
-	-- y = lower 10 of most and upper 10 of least
-	-- z = lower 22 of least
-	return vector.create(
-		bit32.rshift(most, 10),
-		bit32.bor(bit32.extract(least, 22, 10), bit32.lshift(bit32.band(most, 0b1111_1111_11), 10)),
-		bit32.band(least, 0b1111_1111_1111_1111_1111_11)
-	)
+    -- 32 - 22 = 10
+    -- x = upper 22 of most
+    -- y = lower 10 of most and upper 10 of least
+    -- z = lower 22 of least
+    return vector.create(
+        bit32.rshift(most, 10),
+        bit32.bor(bit32.extract(least, 22, 10), bit32.lshift(bit32.band(most, 0b1111_1111_11), 10)),
+        bit32.band(least, 0b1111_1111_1111_1111_1111_11)
+    )
 end
 
 --[=[
@@ -66,7 +66,7 @@ end
 	the max value.
 ]=]
 local function from_u32(u32: number): vector
-	return vector.create(0, bit32.rshift(u32, 22), bit32.band(u32, 0b1111_1111_1111_1111_1111_11))
+    return vector.create(0, bit32.rshift(u32, 22), bit32.band(u32, 0b1111_1111_1111_1111_1111_11))
 end
 
 --[=[
@@ -77,7 +77,7 @@ end
 	cannot accurately represent integers past `2 ^ 53`.
 ]=]
 local function from_f64(f64: number): vector
-	return from_pair(bit32.bor(f64 // 2 ^ 32), bit32.bor(f64 % 2 ^ 32))
+    return from_pair(bit32.bor(f64 // 2 ^ 32), bit32.bor(f64 % 2 ^ 32))
 end
 
 --[=[
@@ -86,13 +86,13 @@ end
 	This returns the most significant portion of the number first.
 ]=]
 local function to_pair(u64: vector): (number, number)
-	-- x = upper 22 of most
-	-- y = lower 10 of most and upper 10 of least
-	-- z = lower 22 of least
-	local most = bit32.bor(bit32.lshift(u64.x, 10), bit32.rshift(u64.y, 10))
-	local least = bit32.bor(bit32.lshift(u64.y, 22), u64.z)
+    -- x = upper 22 of most
+    -- y = lower 10 of most and upper 10 of least
+    -- z = lower 22 of least
+    local most = bit32.bor(bit32.lshift(u64.x, 10), bit32.rshift(u64.y, 10))
+    local least = bit32.bor(bit32.lshift(u64.y, 22), u64.z)
 
-	return most, least
+    return most, least
 end
 
 --[=[
@@ -101,17 +101,17 @@ end
 	This returns the most significant portion of the number first.
 ]=]
 local function to_quartet(u64: vector): (number, number, number, number)
-	-- 0000000000000000000000 00000000000000000000 0000000000000000000000
-	-- 0000000000000000 000000 0000000000 0000000000 000000 0000000000000000
-	-- 1111000111100010 1101001111000100 1000000010011010 1011110011011110
-	local most, least = to_pair(u64)
-	local q1, q2 = bit32.rshift(most, 16), bit32.band(most, 0xffff)
-	local q3, q4 = bit32.rshift(least, 16), bit32.band(least, 0xffff)
-	-- local q1 = bit32.rshift(u64.x, 6)
-	-- local q2 = bit32.bor(bit32.lshift(u64.y, 16), bit32.rshift(u64.y, 10))
-	-- local q3 = bit32.bor(bit32.band(u64.y, 0b1111_1111_11), bit32.rshift(u64.z, 16))
-	-- local q4 = bit32.band(0b1111_1111_1111_1111)
-	return q1, q2, q3, q4
+    -- 0000000000000000000000 00000000000000000000 0000000000000000000000
+    -- 0000000000000000 000000 0000000000 0000000000 000000 0000000000000000
+    -- 1111000111100010 1101001111000100 1000000010011010 1011110011011110
+    local most, least = to_pair(u64)
+    local q1, q2 = bit32.rshift(most, 16), bit32.band(most, 0xffff)
+    local q3, q4 = bit32.rshift(least, 16), bit32.band(least, 0xffff)
+    -- local q1 = bit32.rshift(u64.x, 6)
+    -- local q2 = bit32.bor(bit32.lshift(u64.y, 16), bit32.rshift(u64.y, 10))
+    -- local q3 = bit32.bor(bit32.band(u64.y, 0b1111_1111_11), bit32.rshift(u64.z, 16))
+    -- local q4 = bit32.band(0b1111_1111_1111_1111)
+    return q1, q2, q3, q4
 end
 
 --[=[
@@ -122,8 +122,8 @@ end
 	past `2 ^ 53`.
 ]=]
 local function to_f64(u64: vector): number
-	local most, least = to_pair(u64)
-	return most * 2 ^ 32 + least
+    local most, least = to_pair(u64)
+    return most * 2 ^ 32 + least
 end
 
 --[=[
@@ -132,7 +132,7 @@ end
 	Equivalent to `u64 == from_u32(0)`.
 ]=]
 local function is_zero(u64: vector): boolean
-	return u64 == ZERO
+    return u64 == ZERO
 end
 
 --[=[
@@ -142,7 +142,7 @@ end
 	reasons.
 ]=]
 local function band(lhs: vector, rhs: vector): vector
-	return vector.create(bit32.band(lhs.x, rhs.x), bit32.band(lhs.y, rhs.y), bit32.band(lhs.z, rhs.z))
+    return vector.create(bit32.band(lhs.x, rhs.x), bit32.band(lhs.y, rhs.y), bit32.band(lhs.z, rhs.z))
 end
 
 --[=[
@@ -152,7 +152,7 @@ end
 	reasons.
 ]=]
 local function bor(lhs: vector, rhs: vector): vector
-	return vector.create(bit32.bor(lhs.x, rhs.x), bit32.bor(lhs.y, rhs.y), bit32.bor(lhs.z, rhs.z))
+    return vector.create(bit32.bor(lhs.x, rhs.x), bit32.bor(lhs.y, rhs.y), bit32.bor(lhs.z, rhs.z))
 end
 
 --[=[
@@ -162,18 +162,18 @@ end
 	reasons.
 ]=]
 local function bxor(lhs: vector, rhs: vector): vector
-	return vector.create(bit32.bxor(lhs.x, rhs.x), bit32.bxor(lhs.y, rhs.y), bit32.bxor(lhs.z, rhs.z))
+    return vector.create(bit32.bxor(lhs.x, rhs.x), bit32.bxor(lhs.y, rhs.y), bit32.bxor(lhs.z, rhs.z))
 end
 
 --[=[
 	Computes the bitwise negation of the provided value.
 ]=]
 local function bnot(u64: vector): vector
-	return vector.create(
-		bit32.band(bit32.bnot(u64.x), 0b1111_1111_1111_1111_1111_11),
-		bit32.band(bit32.bnot(u64.y), 0b1111_1111_1111_1111_1111),
-		bit32.band(bit32.bnot(u64.z), 0b1111_1111_1111_1111_1111_11)
-	)
+    return vector.create(
+        bit32.band(bit32.bnot(u64.x), 0b1111_1111_1111_1111_1111_11),
+        bit32.band(bit32.bnot(u64.y), 0b1111_1111_1111_1111_1111),
+        bit32.band(bit32.bnot(u64.z), 0b1111_1111_1111_1111_1111_11)
+    )
 end
 
 --[=[
@@ -182,20 +182,20 @@ end
 	This function will error if `n` is negative.
 ]=]
 local function lshift(u64: vector, n: number): vector
-	if n >= 64 then
-		return vector.zero
-	elseif n == 0 then
-		return u64
-	end
-	local most, least = to_pair(u64)
-	if n < 32 then
-		local remainder = 32 - n
-		local ret = from_pair(bit32.replace(bit32.rshift(least, remainder), most, n, remainder), bit32.lshift(least, n))
-		return ret
-	else
-		local ret = from_pair(bit32.lshift(least, n - 32), 0)
-		return ret
-	end
+    if n >= 64 then
+        return vector.zero
+    elseif n == 0 then
+        return u64
+    end
+    local most, least = to_pair(u64)
+    if n < 32 then
+        local remainder = 32 - n
+        local ret = from_pair(bit32.replace(bit32.rshift(least, remainder), most, n, remainder), bit32.lshift(least, n))
+        return ret
+    else
+        local ret = from_pair(bit32.lshift(least, n - 32), 0)
+        return ret
+    end
 end
 
 --[=[
@@ -204,17 +204,17 @@ end
 	This function will error if `n` is negative.
 ]=]
 local function rshift(u64: vector, n: number): vector
-	if n == 0 then
-		return u64
-	end
-	local most, least = to_pair(u64)
-	if n < 32 then
-		local ret = from_pair(bit32.rshift(most, n), bit32.replace(bit32.rshift(least, n), most, 32 - n, n))
-		return ret
-	else
-		local ret = from_pair(0, bit32.rshift(most, n - 32))
-		return ret
-	end
+    if n == 0 then
+        return u64
+    end
+    local most, least = to_pair(u64)
+    if n < 32 then
+        local ret = from_pair(bit32.rshift(most, n), bit32.replace(bit32.rshift(least, n), most, 32 - n, n))
+        return ret
+    else
+        local ret = from_pair(0, bit32.rshift(most, n - 32))
+        return ret
+    end
 end
 
 --[=[
@@ -225,17 +225,17 @@ end
 	This function will error if `n` is negative.
 ]=]
 local function arshift(u64: vector, n: number): vector
-	-- If the sign bit is set, we do arshift
-	if bit32.btest(u64.x, 0x20_0000) then
-		if n >= 64 then
-			return MAX
-		else
-			return bor(rshift(u64, n), bnot(rshift(MAX, n)))
-		end
-	else
-		-- Otherwise it's just an rshift
-		return rshift(u64, n)
-	end
+    -- If the sign bit is set, we do arshift
+    if bit32.btest(u64.x, 0x20_0000) then
+        if n >= 64 then
+            return MAX
+        else
+            return bor(rshift(u64, n), bnot(rshift(MAX, n)))
+        end
+    else
+        -- Otherwise it's just an rshift
+        return rshift(u64, n)
+    end
 end
 
 --[=[
@@ -245,10 +245,10 @@ end
 	greater than 64-bits, it will wrap around.
 ]=]
 local function lrotate(u64: vector, n: number): vector
-	n = bit32.band(n, 63)
-	local lshifted = lshift(u64, n)
-	local rshifted = rshift(u64, 64 - n)
-	return bor(lshifted, rshifted)
+    n = bit32.band(n, 63)
+    local lshifted = lshift(u64, n)
+    local rshifted = rshift(u64, 64 - n)
+    return bor(lshifted, rshifted)
 end
 
 --[=[
@@ -258,10 +258,10 @@ end
 	greater than 64-bits, it will wrap around.
 ]=]
 local function rrotate(u64: vector, n: number): vector
-	n = bit32.band(n, 63)
-	local lshifted = lshift(u64, 64 - n)
-	local rshifted = rshift(u64, n)
-	return bor(lshifted, rshifted)
+    n = bit32.band(n, 63)
+    local lshifted = lshift(u64, 64 - n)
+    local rshifted = rshift(u64, n)
+    return bor(lshifted, rshifted)
 end
 
 --[=[
@@ -269,12 +269,12 @@ end
 	from the left-most (most significant) bit.
 ]=]
 local function countlz(u64: vector): number
-	local most, least = to_pair(u64)
-	if most == 0 then
-		return bit32.countlz(least) + 32
-	else
-		return bit32.countlz(most)
-	end
+    local most, least = to_pair(u64)
+    if most == 0 then
+        return bit32.countlz(least) + 32
+    else
+        return bit32.countlz(most)
+    end
 end
 
 --[=[
@@ -282,12 +282,12 @@ end
 	from the right-most (least significant) bit.
 ]=]
 local function countrz(u64: vector): number
-	local most, least = to_pair(u64)
-	if least == 0 then
-		return bit32.countrz(most) + 32
-	else
-		return bit32.countrz(least)
-	end
+    local most, least = to_pair(u64)
+    if least == 0 then
+        return bit32.countrz(most) + 32
+    else
+        return bit32.countrz(least)
+    end
 end
 
 --[=[
@@ -298,57 +298,57 @@ end
 	reasons.
 ]=]
 local function btest(lhs: vector, rhs: vector): boolean
-	return band(lhs, rhs) ~= ZERO
+    return band(lhs, rhs) ~= ZERO
 end
 
 --[=[
 	Returns the provided `u64` with the order of bytes swapped.
 ]=]
 local function byteswap(u64: vector): vector
-	local most, least = to_pair(u64)
-	return from_pair(bit32.byteswap(least), bit32.byteswap(most))
+    local most, least = to_pair(u64)
+    return from_pair(bit32.byteswap(least), bit32.byteswap(most))
 end
 
 --[=[
 	Returns whether `lhs` is greater than `rhs`.
 ]=]
 local function gt(lhs: vector, rhs: vector): boolean
-	local l_most, l_least = to_pair(lhs)
-	local r_most, r_least = to_pair(rhs)
+    local l_most, l_least = to_pair(lhs)
+    local r_most, r_least = to_pair(rhs)
 
-	if l_most == r_most then
-		return l_least > r_least
-	else
-		return l_most > r_most
-	end
+    if l_most == r_most then
+        return l_least > r_least
+    else
+        return l_most > r_most
+    end
 end
 
 --[=[
 	Returns whether `lhs` is greater than or equal to `rhs`.
 ]=]
 local function gt_equal(lhs: vector, rhs: vector): boolean
-	return lhs == rhs or gt(lhs, rhs)
+    return lhs == rhs or gt(lhs, rhs)
 end
 
 --[=[
 	Returns whether `lhs` is less than `rhs`.
 ]=]
 local function lt(lhs: vector, rhs: vector): boolean
-	local l_most, l_least = to_pair(lhs)
-	local r_most, r_least = to_pair(rhs)
+    local l_most, l_least = to_pair(lhs)
+    local r_most, r_least = to_pair(rhs)
 
-	if l_most == r_most then
-		return l_least < r_least
-	else
-		return l_most < r_most
-	end
+    if l_most == r_most then
+        return l_least < r_least
+    else
+        return l_most < r_most
+    end
 end
 
 --[=[
 	Returns whether `lhs` is less than or equal to `rhs`.
 ]=]
 local function lt_equal(lhs: vector, rhs: vector): boolean
-	return lhs == rhs or lt(lhs, rhs)
+    return lhs == rhs or lt(lhs, rhs)
 end
 
 --[=[
@@ -362,31 +362,31 @@ end
 	This function will error if `divisor` is 0.
 ]=]
 local function div_32(dividend: vector, divisor: number): (vector, number)
-	if divisor == 0 then
-		error("cannot divide integers by zero")
-	end
-	local hi, lo = to_pair(dividend)
-	local q_hi, q_lo = 0, 0
-	local rem = 0
+    if divisor == 0 then
+        error("cannot divide integers by zero")
+    end
+    local hi, lo = to_pair(dividend)
+    local q_hi, q_lo = 0, 0
+    local rem = 0
 
-	for i = 31, 0, -1 do
-		rem = bit32.bor(bit32.lshift(rem, 1), bit32.band(bit32.rshift(hi, i), 1))
+    for i = 31, 0, -1 do
+        rem = bit32.bor(bit32.lshift(rem, 1), bit32.band(bit32.rshift(hi, i), 1))
 
-		if rem >= divisor then
-			rem -= divisor
-			q_hi = bit32.bor(q_hi, bit32.lshift(1, i))
-		end
-	end
-	for i = 31, 0, -1 do
-		rem = bit32.bor(bit32.lshift(rem, 1), bit32.band(bit32.rshift(lo, i), 1))
+        if rem >= divisor then
+            rem -= divisor
+            q_hi = bit32.bor(q_hi, bit32.lshift(1, i))
+        end
+    end
+    for i = 31, 0, -1 do
+        rem = bit32.bor(bit32.lshift(rem, 1), bit32.band(bit32.rshift(lo, i), 1))
 
-		if rem >= divisor then
-			rem -= divisor
-			q_lo = bit32.bor(q_lo, bit32.lshift(1, i))
-		end
-	end
+        if rem >= divisor then
+            rem -= divisor
+            q_lo = bit32.bor(q_lo, bit32.lshift(1, i))
+        end
+    end
 
-	return from_pair(q_hi, q_lo), rem
+    return from_pair(q_hi, q_lo), rem
 end
 
 --[=[
@@ -397,12 +397,12 @@ end
 	overflow rather than expanding beyond 64 bits.
 ]=]
 local function add(augend: vector, addend: vector): vector
-	local prime = augend + addend
+    local prime = augend + addend
 
-	prime += vector.create(0, if prime.z > (2 ^ 22 - 1) then 1 else 0, 0)
-	prime += vector.create(if prime.y > (2 ^ 20 - 1) then 1 else 0, 0, 0)
+    prime += vector.create(0, if prime.z > (2 ^ 22 - 1) then 1 else 0, 0)
+    prime += vector.create(if prime.y > (2 ^ 20 - 1) then 1 else 0, 0, 0)
 
-	return normalize(prime)
+    return normalize(prime)
 end
 
 --[=[
@@ -413,34 +413,34 @@ end
 	than going negative.
 ]=]
 local function sub(minuend: vector, subtrahend: vector): vector
-	local prime = minuend - subtrahend
+    local prime = minuend - subtrahend
 
-	local adjust_z = prime.z
-	local adjust_y = prime.y
-	local adjust_x = prime.x
+    local adjust_z = prime.z
+    local adjust_y = prime.y
+    local adjust_x = prime.x
 
-	local borrow_z = prime.z < 0
-	if borrow_z then
-		adjust_z += 2 ^ 22
-	end
+    local borrow_z = prime.z < 0
+    if borrow_z then
+        adjust_z += 2 ^ 22
+    end
 
-	if borrow_z then
-		adjust_y -= 1
-	end
-	local borrow_y = adjust_y < 0
-	if borrow_y then
-		adjust_y += 2 ^ 20
-	end
+    if borrow_z then
+        adjust_y -= 1
+    end
+    local borrow_y = adjust_y < 0
+    if borrow_y then
+        adjust_y += 2 ^ 20
+    end
 
-	if borrow_y then
-		adjust_x -= 1
-	end
-	local borrow_x = adjust_x < 0
-	if borrow_x then
-		adjust_x += 2 ^ 22
-	end
+    if borrow_y then
+        adjust_x -= 1
+    end
+    local borrow_x = adjust_x < 0
+    if borrow_x then
+        adjust_x += 2 ^ 22
+    end
 
-	return vector.create(adjust_x, adjust_y, adjust_z)
+    return vector.create(adjust_x, adjust_y, adjust_z)
 end
 
 --[=[
@@ -451,44 +451,44 @@ end
 	overflow rather than expanding beyond 64 bits.
 ]=]
 local function mult(multiplier: vector, multiplicand: vector): vector
-	-- We represent 64-bit numbers as two 32-bit ones.
-	-- Multiplying them is:
-	-- (A + B) * (C + D) = (A * C) + (A * D) + (B * C) + (B * D)
-	--
-	-- However, multiplying two 32-bit numbers might overflow. So, we need to
-	-- use 16-bit numbers. This turns our math into this:
-	-- (A + B + C + D) * (E + F + G + H) =
-	-- 		(A * E) + (A * F) + (A * G) + (A * H) +
-	-- 		(B * E) + (B * F) + (B * G) + (B * H) +
-	-- 		(C * E) + (C * F) + (C * G) + (C * H) +
-	-- 		(D * E) + (D * F) + (D * G) + (D * H)
-	--
-	-- We can skip (A * E), (A * F), (A * G), (B * E), (B * F), and (C * F)
-	-- because they don't exist within the bounds of the final product.
-	-- Since the numbers are built as A * 2 ^ 48 + B * 2 ^ 32 + C * 2 ^ 16 + D
-	-- you end up with e.g. (A * 2 ^ 48 * E * 2 ^ 48) which is A * E * 2^96.
-	-- Otherwise... Here we go.
+    -- We represent 64-bit numbers as two 32-bit ones.
+    -- Multiplying them is:
+    -- (A + B) * (C + D) = (A * C) + (A * D) + (B * C) + (B * D)
+    --
+    -- However, multiplying two 32-bit numbers might overflow. So, we need to
+    -- use 16-bit numbers. This turns our math into this:
+    -- (A + B + C + D) * (E + F + G + H) =
+    -- 		(A * E) + (A * F) + (A * G) + (A * H) +
+    -- 		(B * E) + (B * F) + (B * G) + (B * H) +
+    -- 		(C * E) + (C * F) + (C * G) + (C * H) +
+    -- 		(D * E) + (D * F) + (D * G) + (D * H)
+    --
+    -- We can skip (A * E), (A * F), (A * G), (B * E), (B * F), and (C * F)
+    -- because they don't exist within the bounds of the final product.
+    -- Since the numbers are built as A * 2 ^ 48 + B * 2 ^ 32 + C * 2 ^ 16 + D
+    -- you end up with e.g. (A * 2 ^ 48 * E * 2 ^ 48) which is A * E * 2^96.
+    -- Otherwise... Here we go.
 
-	local a, b, c, d = to_quartet(multiplier)
-	local e, f, g, h = to_quartet(multiplicand)
+    local a, b, c, d = to_quartet(multiplier)
+    local e, f, g, h = to_quartet(multiplicand)
 
-	local product_4 = d * h
-	local product_3 = bit32.rshift(product_4, 16) + c * h
-	local product_2 = bit32.rshift(product_3, 16)
-	product_3 = bit32.band(product_3, 0xFFFF) + d * g
+    local product_4 = d * h
+    local product_3 = bit32.rshift(product_4, 16) + c * h
+    local product_2 = bit32.rshift(product_3, 16)
+    product_3 = bit32.band(product_3, 0xFFFF) + d * g
 
-	product_2 += bit32.rshift(product_3, 16) + b * h
-	local product_1 = bit32.rshift(product_2, 16)
+    product_2 += bit32.rshift(product_3, 16) + b * h
+    local product_1 = bit32.rshift(product_2, 16)
 
-	product_2 = bit32.band(product_2, 0xFFFF) + c * g
-	product_1 += bit32.rshift(product_2, 16)
-	product_2 = bit32.band(product_2, 0xFFFF) + d * f
-	product_1 += bit32.rshift(product_2, 16) + a * h + b * g + c * f + d * e
+    product_2 = bit32.band(product_2, 0xFFFF) + c * g
+    product_1 += bit32.rshift(product_2, 16)
+    product_2 = bit32.band(product_2, 0xFFFF) + d * f
+    product_1 += bit32.rshift(product_2, 16) + a * h + b * g + c * f + d * e
 
-	-- We skip truncating any of the products the last time since they'll never
-	-- overflow and bit32 will truncate them for us.
+    -- We skip truncating any of the products the last time since they'll never
+    -- overflow and bit32 will truncate them for us.
 
-	return from_pair(bit32.replace(product_2, product_1, 16, 16), bit32.replace(product_4, product_3, 16, 16))
+    return from_pair(bit32.replace(product_2, product_1, 16, 16), bit32.replace(product_4, product_3, 16, 16))
 end
 
 --[=[
@@ -499,28 +499,28 @@ end
 	This function will error if `divisor` is `0`.
 ]=]
 local function div(dividend: vector, divisor: vector): (vector, vector)
-	if is_zero(divisor) then
-		error("cannot divide integers by zero")
-	elseif countlz(dividend) >= 11 and countlz(divisor) >= 11 then
-		local l_real = to_f64(dividend)
-		local r_real = to_f64(divisor)
-		return from_f64(l_real // r_real), from_f64(l_real % r_real)
-	end
+    if is_zero(divisor) then
+        error("cannot divide integers by zero")
+    elseif countlz(dividend) >= 11 and countlz(divisor) >= 11 then
+        local l_real = to_f64(dividend)
+        local r_real = to_f64(divisor)
+        return from_f64(l_real // r_real), from_f64(l_real % r_real)
+    end
 
-	local quotient = ZERO
-	local remainder = dividend
+    local quotient = ZERO
+    local remainder = dividend
 
-	-- Doing extra iterations of this is very bad!
-	for i = math.abs(countlz(dividend) - countlz(divisor)), 0, -1 do
-		local shifted_divisor = lshift(divisor, i)
+    -- Doing extra iterations of this is very bad!
+    for i = math.abs(countlz(dividend) - countlz(divisor)), 0, -1 do
+        local shifted_divisor = lshift(divisor, i)
 
-		if gt_equal(remainder, shifted_divisor) then
-			remainder = sub(remainder, shifted_divisor)
-			quotient = bor(quotient, lshift(ONE, i))
-		end
-	end
+        if gt_equal(remainder, shifted_divisor) then
+            remainder = sub(remainder, shifted_divisor)
+            quotient = bor(quotient, lshift(ONE, i))
+        end
+    end
 
-	return quotient, remainder
+    return quotient, remainder
 end
 
 --[=[
@@ -533,15 +533,15 @@ end
 	Additionally, `0 ^ 0` is treated as being `1`.
 ]=]
 local function pow(base: vector, power: number): vector
-	-- TODO: Is there an efficient solution that isn't recursion?
-	if power == 0 then
-		return ONE
-	elseif power % 2 == 1 then
-		return mult(base, pow(base, power - 1))
-	else
-		local temp = pow(base, power / 2)
-		return mult(temp, temp)
-	end
+    -- TODO: Is there an efficient solution that isn't recursion?
+    if power == 0 then
+        return ONE
+    elseif power % 2 == 1 then
+        return mult(base, pow(base, power - 1))
+    else
+        local temp = pow(base, power / 2)
+        return mult(temp, temp)
+    end
 end
 
 --[=[
@@ -551,11 +551,11 @@ end
 	This function reads a little-endian value from the buffer.
 ]=]
 local function from_buffer(buf: buffer, offset: number?): vector
-	offset = offset or 0
-	local least = buffer.readu32(buf, offset :: number)
-	local most = buffer.readu32(buf, offset :: number + 4)
+    offset = offset or 0
+    local least = buffer.readu32(buf, offset :: number)
+    local most = buffer.readu32(buf, offset :: number + 4)
 
-	return from_pair(most, least)
+    return from_pair(most, least)
 end
 
 --[=[
@@ -565,13 +565,13 @@ end
 	This function reads a little-endian value from the string.
 ]=]
 local function from_byte_string(str: string, offset: number?): vector
-	offset = offset or 1
-	-- This is deliberately backwards because we expect a little endian input
-	local d, c, b, a, h, g, f, e = string.byte(str, offset, offset :: number + 7)
-	local least = bit32.bor(bit32.lshift(bit32.replace(b, a, 8, 8), 16), bit32.replace(d, c, 8, 8))
-	local most = bit32.bor(bit32.lshift(bit32.replace(f, e, 8, 8), 16), bit32.replace(h, g, 8, 8))
+    offset = offset or 1
+    -- This is deliberately backwards because we expect a little endian input
+    local d, c, b, a, h, g, f, e = string.byte(str, offset, offset :: number + 7)
+    local least = bit32.bor(bit32.lshift(bit32.replace(b, a, 8, 8), 16), bit32.replace(d, c, 8, 8))
+    local most = bit32.bor(bit32.lshift(bit32.replace(f, e, 8, 8), 16), bit32.replace(h, g, 8, 8))
 
-	return from_pair(most, least)
+    return from_pair(most, least)
 end
 
 --[=[
@@ -580,13 +580,13 @@ end
 	The integer is written as a little-endian value.
 ]=]
 local function to_buffer(u64: vector): buffer
-	local most, least = to_pair(u64)
-	local buf = buffer.create(8)
-	-- We use a little endian format because it doesn't matter and most
-	-- systems we run on are little endian so it'll be nicer for them.
-	buffer.writeu32(buf, 0, least)
-	buffer.writeu32(buf, 4, most)
-	return buf
+    local most, least = to_pair(u64)
+    local buf = buffer.create(8)
+    -- We use a little endian format because it doesn't matter and most
+    -- systems we run on are little endian so it'll be nicer for them.
+    buffer.writeu32(buf, 0, least)
+    buffer.writeu32(buf, 4, most)
+    return buf
 end
 
 --[=[
@@ -596,9 +596,9 @@ end
 	The integer is written as a little-endian value.
 ]=]
 local function write_to_buffer(b: buffer, u64: vector, offset: number)
-	local most, least = to_pair(u64)
-	buffer.writeu32(b, offset, least)
-	buffer.writeu32(b, offset + 4, most)
+    local most, least = to_pair(u64)
+    buffer.writeu32(b, offset, least)
+    buffer.writeu32(b, offset + 4, most)
 end
 
 --[=[
@@ -607,19 +607,19 @@ end
 	The integer is written as if it were little-endian.
 ]=]
 local function to_byte_string(u64: vector): string
-	local most, least = to_pair(u64)
-	-- Previous implementation of this used `%c` but it turns out that
-	-- `string.format("%c", 0)` results in a zero length string!
-	return string.char(
-		bit32.band(least, 0xFF),
-		bit32.extract(least, 8, 8),
-		bit32.extract(least, 16, 8),
-		bit32.rshift(least, 24),
-		bit32.band(most, 0xFF),
-		bit32.extract(most, 8, 8),
-		bit32.extract(most, 16, 8),
-		bit32.rshift(most, 24)
-	)
+    local most, least = to_pair(u64)
+    -- Previous implementation of this used `%c` but it turns out that
+    -- `string.format("%c", 0)` results in a zero length string!
+    return string.char(
+        bit32.band(least, 0xFF),
+        bit32.extract(least, 8, 8),
+        bit32.extract(least, 16, 8),
+        bit32.rshift(least, 24),
+        bit32.band(most, 0xFF),
+        bit32.extract(most, 8, 8),
+        bit32.extract(most, 16, 8),
+        bit32.rshift(most, 24)
+    )
 end
 
 --[=[
@@ -629,8 +629,8 @@ end
 	if it were big-endian. It also always uses lowercase letters.
 ]=]
 local function to_hex_string(u64: vector): string
-	local most, least = to_pair(u64)
-	return string.format("%08x%08x", most, least)
+    local most, least = to_pair(u64)
+    return string.format("%08x%08x", most, least)
 end
 
 --[=[
@@ -640,9 +640,9 @@ end
 	if it were big-endian.
 ]=]
 local function to_bin_string(u64: vector): string
-	-- Manually implemtning a binary conversion is not any faster, and
-	-- this is a lot easier.
-	return (string.gsub(to_hex_string(u64), "(.)", HEX_TO_BINARY))
+    -- Manually implemtning a binary conversion is not any faster, and
+    -- this is a lot easier.
+    return (string.gsub(to_hex_string(u64), "(.)", HEX_TO_BINARY))
 end
 
 --[=[
@@ -655,27 +655,27 @@ end
 	too large to fit in a 64-bit integer rather than erroring.
 ]=]
 local function from_dec_string(str: string): vector
-	if string.find(str, "%D") then
-		local pos, digit = string.match(str, "()(%D)")
-		local hex = string.format("0x%02x", string.byte(digit :: any))
-		error(`unexpected character '{digit}' ({hex}) at position {pos} while parsing decimal string`)
-	end
-	local low, high = 0, 0
-	for i = 1, #str do
-		-- The ascii code for zero is `48`.
-		local digit = string.byte(str, i, i) - 48
+    if string.find(str, "%D") then
+        local pos, digit = string.match(str, "()(%D)")
+        local hex = string.format("0x%02x", string.byte(digit :: any))
+        error(`unexpected character '{digit}' ({hex}) at position {pos} while parsing decimal string`)
+    end
+    local low, high = 0, 0
+    for i = 1, #str do
+        -- The ascii code for zero is `48`.
+        local digit = string.byte(str, i, i) - 48
 
-		low *= 10
-		high = high * 10 + low // 2 ^ 32
-		low = bit32.bor(low, 0) + digit
+        low *= 10
+        high = high * 10 + low // 2 ^ 32
+        low = bit32.bor(low, 0) + digit
 
-		if low >= 2 ^ 32 then
-			low -= 2 ^ 32
-			high += 1
-		end
-	end
+        if low >= 2 ^ 32 then
+            low -= 2 ^ 32
+            high += 1
+        end
+    end
 
-	return from_pair(high, low)
+    return from_pair(high, low)
 end
 
 --[=[
@@ -685,88 +685,88 @@ end
 	calling `tostring` on them.
 ]=]
 local function to_dec_string(u64: vector): string
-	if countlz(u64) >= 11 then
-		return tostring(to_f64(u64))
-	else
-		local q, rem = div_32(u64, 1e9)
-		local q_hi, q_lo = to_pair(q)
-		if q_hi == 0 and q_lo < 1e9 then
-			return string.format("%u%09u", q_lo, rem)
-		else
-			return string.format("%s%09u", to_dec_string(q), rem)
-		end
-	end
+    if countlz(u64) >= 11 then
+        return tostring(to_f64(u64))
+    else
+        local q, rem = div_32(u64, 1e9)
+        local q_hi, q_lo = to_pair(q)
+        if q_hi == 0 and q_lo < 1e9 then
+            return string.format("%u%09u", q_lo, rem)
+        else
+            return string.format("%s%09u", to_dec_string(q), rem)
+        end
+    end
 end
 
 -- TODO: replace and extract
 -- TODO: vararg versions of band, bor, bxor
 
 return {
-	--- A constant representing the 64-bit representation of `0`.
-	ZERO = ZERO,
-	--- A constant representating the 64-bit representation of `1`.
-	ONE = ONE,
-	--- A constant representating the 64-bit representation of `2`.
-	TWO = TWO,
-	--- A constant representing the maximum possible 64-bit value
-	--- (`18446744073709551615`, or `2 ^ 64 - 1`)
-	MAX = MAX,
-	--- A constant representing the maximum possible 32-bit value
-	--- (`4294967295`, or `2 ^ 32 - 1`).
-	MAX_U32 = MAX_U32,
-	--- A constant representing the maximum integer that is exactly representable
-	--- by a normal Luau number (`9007199254740992` or `2 ^ 53`).
-	MAX_F64 = MAX_F64,
-	--- A constant representing the maximum integer that is exactly representable
-	--- by a 32-bit floating point value (`16777216`, or `2 ^ 24`).
-	MAX_F32 = MAX_F32,
+    --- A constant representing the 64-bit representation of `0`.
+    ZERO = ZERO,
+    --- A constant representating the 64-bit representation of `1`.
+    ONE = ONE,
+    --- A constant representating the 64-bit representation of `2`.
+    TWO = TWO,
+    --- A constant representing the maximum possible 64-bit value
+    --- (`18446744073709551615`, or `2 ^ 64 - 1`)
+    MAX = MAX,
+    --- A constant representing the maximum possible 32-bit value
+    --- (`4294967295`, or `2 ^ 32 - 1`).
+    MAX_U32 = MAX_U32,
+    --- A constant representing the maximum integer that is exactly representable
+    --- by a normal Luau number (`9007199254740992` or `2 ^ 53`).
+    MAX_F64 = MAX_F64,
+    --- A constant representing the maximum integer that is exactly representable
+    --- by a 32-bit floating point value (`16777216`, or `2 ^ 24`).
+    MAX_F32 = MAX_F32,
 
-	from_pair = from_pair,
-	from_u32 = from_u32,
-	from_f64 = from_f64,
+    from_pair = from_pair,
+    from_u32 = from_u32,
+    from_f64 = from_f64,
 
-	to_pair = to_pair,
-	to_quartet = to_quartet,
-	to_f64 = to_f64,
+    to_pair = to_pair,
+    to_quartet = to_quartet,
+    to_f64 = to_f64,
 
-	lt = lt,
-	lt_equal = lt_equal,
-	gt = gt,
-	gt_equal = gt_equal,
-	is_zero = is_zero,
+    lt = lt,
+    lt_equal = lt_equal,
+    gt = gt,
+    gt_equal = gt_equal,
+    is_zero = is_zero,
 
-	band = band,
-	bor = bor,
-	bxor = bxor,
-	btest = btest,
+    band = band,
+    bor = bor,
+    bxor = bxor,
+    btest = btest,
 
-	bnot = bnot,
-	byteswap = byteswap,
-	countlz = countlz,
-	countrz = countrz,
+    bnot = bnot,
+    byteswap = byteswap,
+    countlz = countlz,
+    countrz = countrz,
 
-	rshift = rshift,
-	arshift = arshift,
-	rrotate = rrotate,
-	lshift = lshift,
-	lrotate = lrotate,
+    rshift = rshift,
+    arshift = arshift,
+    rrotate = rrotate,
+    lshift = lshift,
+    lrotate = lrotate,
 
-	add = add,
-	sub = sub,
-	mult = mult,
-	div = div,
-	pow = pow,
+    add = add,
+    sub = sub,
+    mult = mult,
+    div = div,
+    pow = pow,
 
-	to_byte_string = to_byte_string,
-	from_byte_string = from_byte_string,
+    to_byte_string = to_byte_string,
+    from_byte_string = from_byte_string,
 
-	to_buffer = to_buffer,
-	write_to_buffer = write_to_buffer,
-	from_buffer = from_buffer,
+    to_buffer = to_buffer,
+    write_to_buffer = write_to_buffer,
+    from_buffer = from_buffer,
 
-	to_hex_string = to_hex_string,
-	to_bin_string = to_bin_string,
+    to_hex_string = to_hex_string,
+    to_bin_string = to_bin_string,
 
-	to_dec_string = to_dec_string,
-	from_dec_string = from_dec_string,
+    to_dec_string = to_dec_string,
+    from_dec_string = from_dec_string,
 }

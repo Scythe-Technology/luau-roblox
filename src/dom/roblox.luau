@@ -3,8 +3,8 @@ export type Class = {
     index: number,
     name: string,
     isService: boolean,
-    instances: {number},
-};
+    instances: { number },
+}
 
 export type Property = {
     type: number,
@@ -15,35 +15,35 @@ export type Instance = {
     className: string,
     referent: number,
     parent: number?,
-    properties: {[string]: Property},
-};
+    properties: { [string]: Property },
+}
 
 export type Signature = {
     Type: "Ed25519",
     PublicKey: buffer,
     Value: string,
-};
+}
 
-export type SharedString = string;
+export type SharedString = string
 
 export type DocumentInfo = {
     version: number,
     classes: number,
     instances: number,
     reserved: buffer,
-};
+}
 
 export type Document = {
     info: DocumentInfo,
-    instances: {Instance},
-    classes: {Class},
-    metadata: {[string]: string},
-    sharedstrings: {[string]: SharedString},
-    signatures: {Signature}?,
+    instances: { Instance },
+    classes: { Class },
+    metadata: { [string]: string },
+    sharedstrings: { [string]: SharedString },
+    signatures: { Signature }?,
     --- internal use only.
     --- would ideally be nil
-    __sharedstrings_id: {string}?,
-};
+    __sharedstrings_id: { string }?,
+}
 
 local PROPERTY_TYPES = {
     Unknown = 0,

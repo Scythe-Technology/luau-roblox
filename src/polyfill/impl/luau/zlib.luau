@@ -2,8 +2,8 @@
 return {
     compress = function(...)
         error("Not implemented")
-    end::any,
+    end :: any,
     decompress = function(...)
         error("Not implemented")
-    end::any,
-};
+    end :: any,
+}

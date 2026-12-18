@@ -4,7 +4,7 @@
 
 -- Based on https://github.com/Scythe-Technology/zune-lib/blob/f48c5343edfbed189ad92abc7af7616afd81e5c0/std/mem/init.luau
 
-local mem = {};
+local mem = {}
 
 function mem.reverse(target: buffer, offset: number, count: number?): ()
     local len = if count then count else buffer.len(target) - offset
@@ -21,8 +21,8 @@ end
 
 function mem.eqlSlice(a: string | buffer, offset1: number, b: string | buffer, offset2: number, count: number?): boolean
     local a_buf: buffer = if type(a) == "string" then buffer.fromstring(a) else a
-    local b_buf: buffer = if (type(b) == "string") then buffer.fromstring(b) else b
-    
+    local b_buf: buffer = if type(b) == "string" then buffer.fromstring(b) else b
+
     local len = 0
     if count then
         len = count
@@ -111,7 +111,7 @@ function mem.findAnyPos(haystack: buffer, offset: number, needle: string | buffe
         return nil
     end
     for i = offset, len - 1, 1 do
-        local byte = buffer.readu8(haystack, i);
+        local byte = buffer.readu8(haystack, i)
         for o = 0, needle_len - 1, 1 do
             if buffer.readu8(needle_buf, o) == byte then
                 return i
@@ -147,4 +147,4 @@ function mem.find(haystack: buffer, needle: string | buffer): number?
     return mem.findPos(haystack, 0, needle)
 end
 
-return mem;
+return mem

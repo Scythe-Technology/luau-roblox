@@ -1,23 +1,23 @@
 --!strict
-local fs = zune.fs;
-local net = zune.net;
-local serde = zune.serde;
-local crypto = zune.crypto;
+local fs = require("@zune/fs")
+local http = require("@zune/net/http/client")
+local serde = zune.serde
+local crypto = zune.crypto
 
-local REPO = "MaximumADHD/Roblox-Client-Tracker";
-local BRANCH = "roblox";
+local REPO = "MaximumADHD/Roblox-Client-Tracker"
+local BRANCH = "roblox"
 
-local TARGET_PATH = "src/reflection/generated";
+local TARGET_PATH = "src/reflection/generated"
 
-local URL = `https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/Mini-API-Dump.json`;
-local VERSION_URL = `https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/version.txt`;
+local URL = `https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/Mini-API-Dump.json`
+local VERSION_URL = `https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/version.txt`
 
-if (fs.stat("scripts/.cache").kind == "none") then
-    fs.makeDir("scripts/.cache");
+if fs.stat("scripts/.cache").kind == "none" then
+    fs.makeDir("scripts/.cache")
 end
 
-if (fs.stat(TARGET_PATH).kind == "none") then
-    fs.makeDir(TARGET_PATH, true);
+if fs.stat(TARGET_PATH).kind == "none" then
+    fs.makeDir(TARGET_PATH, true)
 end
 
 local TYPE_INFO = [[
@@ -123,127 +123,152 @@ export type ApiDump = {
 }
 ]]
 
-local function build(list: {string}): string
-    return table.concat(list, '\n');
+local function build(list: { string }): string
+    return table.concat(list, "\n")
 end
 
-local version = net.http.request(VERSION_URL, {
-    method = "GET" :: "GET",
-    max_body_size = 64; -- 64 bytes
-});
-assert(version.ok, `Invalid version response ({version.status_code}): {version.body}`);
+local function gzipDecompress(src: buffer): string
+    local src_len = buffer.len(src)
+    assert(src_len >= 4, "Invalid gzip data")
+    local size = buffer.readu32(src, src_len - 4)
+    local dest = buffer.create(size)
+    local written = serde.gzip.decompress(dest, 0, src, 0)
+    return buffer.readstring(dest, 0, written)
+end
 
-local function count(t: {any}): number
-    local c = 0;
-    for _, _ in t do
-        c += 1;
+local function gzipCompress(src: string, level: number): buffer
+    local dest = buffer.create(serde.gzip.calcSize(#src))
+    local written = serde.gzip.compress(dest, 0, src, 0, nil, level)
+    if written == buffer.len(dest) then
+        return dest
     end
-    return c;
+    local out = buffer.create(written)
+    buffer.copy(out, 0, dest, 0, written)
+    return out
+end
+
+local version = http.request(VERSION_URL, {
+    method = "GET" :: "GET",
+    max_body_size = 64, -- 64 bytes
+})
+local version_body = buffer.tostring(version.body :: buffer)
+assert(version.ok, `Invalid version response ({version.code}): {version_body}`)
+
+local function count(t: { any }): number
+    local c = 0
+    for _, _ in t do
+        c += 1
+    end
+    return c
 end
 
 local function jsonToLua(json_value: any, d: number?): string
-    local depth = d or 0;
-    if (type(json_value) == "table") then
-        local writer = {};
-        local fields = {};
-        local size = count(json_value);
-        local array_size = #json_value;
+    local depth = d or 0
+    if type(json_value) == "table" then
+        local writer = {}
+        local fields = {}
+        local size = count(json_value)
+        local array_size = #json_value
         local array = array_size > 0 and next(json_value) ~= nil
         table.insert(writer, "{")
-        if (array) then
+        if array then
             for i, v in ipairs(json_value) do
-                local data = jsonToLua(v, depth + 1);
-                size = math.max(#data // 10, size);
+                local data = jsonToLua(v, depth + 1)
+                size = math.max(#data // 10, size)
                 table.insert(fields, jsonToLua(v, depth + 1))
             end
-            if (size > 5) then
-                table.insert(writer, `\n{string.rep('\t', depth + 1)}`)
+            if size > 5 then
+                table.insert(writer, `\n{string.rep("\t", depth + 1)}`)
             end
-            table.insert(writer, table.concat(fields, if (size > 5) then `,\n{string.rep('\t', depth + 1)}` else ","));
-            if (size > 5) then
-                table.insert(writer, `\n{string.rep('\t', depth)}`)
+            table.insert(writer, table.concat(fields, if size > 5 then `,\n{string.rep("\t", depth + 1)}` else ","))
+            if size > 5 then
+                table.insert(writer, `\n{string.rep("\t", depth)}`)
             end
         else
             for i, v in pairs(json_value) do
-                local data = jsonToLua(v, depth + 1);
-                size = math.max(#data // 10, size);
-                if (string.find(i, "[\0-\64\91-\96\123-\255]")) then
-                    table.insert(fields, `["{i}"] = {data}`);
+                local data = jsonToLua(v, depth + 1)
+                size = math.max(#data // 10, size)
+                if string.find(i, "[\0-\64\91-\96\123-\255]") then
+                    table.insert(fields, `["{i}"] = {data}`)
                 else
-                    table.insert(fields, `{i} = {data}`);
+                    table.insert(fields, `{i} = {data}`)
                 end
             end
-            if (size > 5) then
-                table.insert(writer, `\n{string.rep('\t', depth + 1)}`)
+            if size > 5 then
+                table.insert(writer, `\n{string.rep("\t", depth + 1)}`)
             end
-            table.insert(writer, table.concat(fields, if (size > 5) then `,\n{string.rep('\t', depth + 1)}` else ","));
-            if (size > 5) then
-                table.insert(writer, `\n{string.rep('\t', depth)}`)
+            table.insert(writer, table.concat(fields, if size > 5 then `,\n{string.rep("\t", depth + 1)}` else ","))
+            if size > 5 then
+                table.insert(writer, `\n{string.rep("\t", depth)}`)
             end
         end
         table.insert(writer, "}")
-        return table.concat(writer, "");
-    elseif (type(json_value) == "string") then
-        local closing = "\"";
-        if (not json_value:find("\"", 1, true)) then
-            closing = "\"";
-        elseif (not json_value:find("'", 1, true)) then
+        return table.concat(writer, "")
+    elseif type(json_value) == "string" then
+        local closing = '"'
+        if not json_value:find('"', 1, true) then
+            closing = '"'
+        elseif not json_value:find("'", 1, true) then
             closing = "'"
-        elseif (not json_value:find("`", 1, true)) then
+        elseif not json_value:find("`", 1, true) then
             closing = "`"
         else
-            return `[===[{json_value}]===]`;
+            return `[===[{json_value}]===]`
         end
-        return `{closing}{json_value}{closing}`;
-    elseif (type(json_value) == "number" or type(json_value) == "boolean") then
-        return tostring(json_value);
+        return `{closing}{json_value}{closing}`
+    elseif type(json_value) == "number" or type(json_value) == "boolean" then
+        return tostring(json_value)
     end
-    return error(type(json_value));
+    return error(type(json_value))
 end
 
 local function saveDump(version: string, dump: string)
-    local data = serde.json.decode(dump);
-    fs.writeFile(`{TARGET_PATH}/api-dump.luau`, build {
-        `return {jsonToLua(data)};`,
-        ''
-    });
-    fs.writeFile(`{TARGET_PATH}/init.luau`, build {
-        '-- Luau code generated by api-dump.luau',
-        '--!strict',
-        TYPE_INFO,
-        'return {',
-        `    Version = "{version}",`,
-        '    ApiDump = require("@self/api-dump") :: any,',
-        '}',
-        ''
-    });
+    local data = serde.json.decode(dump)
+    fs.writeFile(
+        `{TARGET_PATH}/api-dump.luau`,
+        build({
+            `return {jsonToLua(data)};`,
+            "",
+        })
+    )
+    fs.writeFile(
+        `{TARGET_PATH}/init.luau`,
+        build({
+            "-- Luau code generated by api-dump.luau",
+            "--!strict",
+            TYPE_INFO,
+            "return {",
+            `    Version = "{version}",`,
+            '    ApiDump = require("@self/api-dump") :: any,',
+            "}",
+            "",
+        })
+    )
 end
 
 local hasher = crypto.createHash("md5")
-hasher:update(`{version.body}({URL})`);
-local hash = hasher:digest("hex");
-local ok, file = pcall(fs.openFile, `scripts/.cache/{hash}`)
-if (ok) then
-    local dump_compressed = file:read();
-    local dump = serde.gzip.decompress(dump_compressed);
-    saveDump(version.body, dump);
-    print(`Roblox API Dump saved at {TARGET_PATH}/dump.json (from cache)`);
-    print(`  Version: {version.body}`);
-    return;
+hasher:update(`{version_body}({URL})`)
+local hash = hasher:digest("hex")
+local ok, dump_compressed = pcall(fs.readFileBytes, `scripts/.cache/{hash}`)
+if ok then
+    local dump = gzipDecompress(dump_compressed)
+    saveDump(version_body, dump)
+    print(`Roblox API Dump saved at {TARGET_PATH}/dump.json (from cache)`)
+    print(`  Version: {version_body}`)
+    return
 end
 
-local dump = net.http.request(URL, {
+local dump = http.request(URL, {
     method = "GET" :: "GET",
-    max_body_size = 8 * 1024 * 1024; -- 8MB
-});
-assert(dump.ok, `Invalid dump response ({dump.status_code}): {dump.body}`);
+    max_body_size = 8 * 1024 * 1024, -- 8MB
+})
+local dump_body = buffer.tostring(dump.body :: buffer)
+assert(dump.ok, `Invalid dump response ({dump.code}): {dump_body}`)
 
-saveDump(version.body, dump.body);
+saveDump(version_body, dump_body)
 
-local contents = serde.gzip.compress(dump.body, {
-    level = 9
-});
-fs.writeFile(`scripts/.cache/{hash}`, contents);
+local contents = gzipCompress(dump_body, 9)
+fs.writeFile(`scripts/.cache/{hash}`, contents)
 
-print(`Roblox API Dump saved at {TARGET_PATH}/dump.json`);
-print(`  Version: {version.body}`);
+print(`Roblox API Dump saved at {TARGET_PATH}/dump.json`)
+print(`  Version: {version_body}`)

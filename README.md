@@ -4,7 +4,7 @@ A luau library to manipulate Roblox instances from place/model files.
 
 ## Usage
 
-Setup the library, ideally with `.luaurc`.
+Setup the library with `zune package install`, `.config.luau`, or `.luaurc`.
 
 ### Virtual DataModel
 
@@ -85,11 +85,11 @@ General `Runtime` support requirements:
 - Luau (`0.669+`).
   - `vector` support.
   - Require-by-string.
-  - `.luaurc` support.
+  - `.config.luau` or `.luaurc` support.
 
 | runtime | capabilities | version | notes |
 |---------|--------------|---------|-------|
-| [`zune`](https://github.com/Scythe-Technology/zune) | `all` | `0.5.*` | performs best with + this library utilizes all possible features |
+| [`zune`](https://github.com/Scythe-Technology/zune) | `all` | `0.6.*` | performs best with + this library utilizes all possible features |
 | [`Lune`](https://lune-org.github.io/docs/) | `all-luau` | `0.10.*` | fallbacks to most luau implementations |
 | other/unknown | `some` | `~` | missing support for `zstd`, incomplete `task`, and `datetime` |
 

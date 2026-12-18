@@ -1,8 +1,8 @@
 --!strict
 --!native
 --!optimize 2
-local task = require("@lute/task") :: any;
-local crypto = require("@lute/crypto") :: any;
+local task = require("@lute/task") :: any
+local crypto = require("@lute/crypto") :: any
 
 return {
     base64 = require("./luau/base64"), -- fallback
@@ -11,33 +11,33 @@ return {
     json = require("./luau/json"),
     lz4 = require("./luau/lz4"), -- fallback
     md5 = function(value: string): string
-        return buffer.tostring(crypto.digest(crypto.hash.md5, value));
+        return buffer.tostring(crypto.digest(crypto.hash.md5, value))
     end,
     mem = require("./luau/mem"),
     sink = require("./luau/sink"),
     stream = require("./luau/stream"),
-    task =  {
+    task = {
         spawn = task.spawn,
         wait = task.wait,
         delay = function(time: number, f: (() -> ()) | thread): thread
             return task.spawn(function()
-                task.wait(time);
-                if (type(f) == "function") then
-                    f();
+                task.wait(time)
+                if type(f) == "function" then
+                    f()
                 else
-                    task.resume(f);
+                    task.resume(f)
                 end
-            end);
+            end)
         end,
         defer = function(f: (() -> ()) | thread): thread
             return task.spawn(function()
-                task.defer();
-                if (type(f) == "function") then
-                    f();
+                task.defer()
+                if type(f) == "function" then
+                    f()
                 else
-                    task.resume(f);
+                    task.resume(f)
                 end
-            end);
+            end)
         end,
     },
     zlib = require("./luau/zlib"), -- fallback

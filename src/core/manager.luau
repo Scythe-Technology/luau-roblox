@@ -1,23 +1,22 @@
 --!strict
 --!native
-local polyfill = require("@polyfill");
+local polyfill = require("../polyfill")
 
-local blake2 = polyfill.blake2;
-local base64 = polyfill.base64;
+local blake2 = polyfill.blake2
 
-local object = require("./object");
+local object = require("./object")
 
-local dom = require("../dom");
-local datatypes = require("../datatypes");
+local dom = require("../dom")
+local datatypes = require("../datatypes")
 
-local reflection = require("../reflection");
+local reflection = require("../reflection")
 
-local Enum = datatypes.Enums.DataType;
+local Enum = datatypes.Enums.DataType
 
-type Instance = any;
-type DataModel = any;
+type Instance = any
+type DataModel = any
 
-local manager = {};
+local manager = {}
 
 manager.datatypes = {
     Vector3 = datatypes.Vector3.DataType,
@@ -40,166 +39,172 @@ manager.datatypes = {
     Enum = Enum,
 
     DateTime = datatypes.DateTime,
-};
+}
 
 function manager.instanceFromDOM(instance: dom.DOMInstance): Instance?
-    local className = instance.className;
-    local class = reflection:GetClass(className);
-    if (not class) then
+    local className = instance.className
+    local class = reflection:GetClass(className)
+    if not class then
         return nil
     end
-    local obj = object.dom(instance);
-    object.LoadDefaultProperties(obj, instance.className);
-    return obj::any;
+    local obj = object.dom(instance)
+    object.LoadDefaultProperties(obj, instance.className)
+    return obj :: any
 end
 
-function manager.instancesFromDOM(doc: dom.DOM): {Instance}
-    local instances = table.create(doc.info.instances);
+function manager.instancesFromDOM(doc: dom.DOM): { Instance }
+    local instances = table.create(doc.info.instances)
     for _, instance in doc.instances do
-        instances[instance.referent] = manager.instanceFromDOM(instance);
+        instances[instance.referent] = manager.instanceFromDOM(instance)
     end
-    local valid = doc.info.instances;
+    local valid = doc.info.instances
     for _, instance in doc.instances do
-        local object = instances[instance.referent];
-        if (instance.parent) then
-            local parent = instances[instance.parent];
-            if (not parent) then
-                print("[rbx-manager] Parent instance not found (instance dropped)");
-                instances[instance.referent] = nil;
-                continue;
+        local object = instances[instance.referent]
+        if instance.parent then
+            local parent = instances[instance.parent]
+            if not parent then
+                print("[rbx-manager] Parent instance not found (instance dropped)")
+                instances[instance.referent] = nil
+                continue
             end
-            rawset(object :: any, "@parent", parent);
-            table.insert(rawget(parent :: any, "@children") :: any, object);
-            valid -= 1;
+            rawset(object :: any, "@parent", parent)
+            table.insert(rawget(parent :: any, "@children") :: any, object)
+            valid -= 1
         end
     end
     for _, instance in instances do
         for name, property in (instance :: any)["@instance"].properties do
-            if (property.type == dom.roblox.PropertyTypes.Ref and property.value) then
-                property.value = instances[property.value];
-            elseif (property.type == dom.roblox.PropertyTypes.Content and property.value) then
-                if (type(property.value.Object) == "number") then
-                    property.value.Object = instances[property.value.Object];
+            if property.type == dom.roblox.PropertyTypes.Ref and property.value then
+                property.value = instances[property.value]
+            elseif property.type == dom.roblox.PropertyTypes.Content and property.value then
+                if type(property.value.Object) == "number" then
+                    property.value.Object = instances[property.value.Object]
                 end
-            elseif (property.type == dom.roblox.PropertyTypes.SharedString and property.value) then
-                if (not property.raw) then
-                    property.value = doc.sharedstrings[property.value];
+            elseif property.type == dom.roblox.PropertyTypes.SharedString and property.value then
+                if not property.raw then
+                    property.value = doc.sharedstrings[property.value]
                 else
-                    property.raw = nil;
+                    property.raw = nil
                 end
             end
         end
     end
-    local list: {Instance} = table.create(valid);
+    local list: { Instance } = table.create(valid)
     for _, instance in instances do
-        if (instance and rawget(instance :: any, "@parent") == nil) then
-            table.insert(list, instance);
+        if instance and rawget(instance :: any, "@parent") == nil then
+            table.insert(list, instance)
         end
     end
-    return list;
+    return list
 end
 
-function manager.modelFromDOM(doc: dom.DOM): {Instance}
-    return manager.instancesFromDOM(doc);
+function manager.modelFromDOM(doc: dom.DOM): { Instance }
+    return manager.instancesFromDOM(doc)
 end
 
 function manager.placeFromDom(doc: dom.DOM): DataModel
-    local datamodel = object.raw("DataModel");
+    local datamodel = object.raw("DataModel")
     datamodel["@instance"].properties["Name"] = {
         value = "DataModel",
         type = dom.roblox.PropertyTypes.String,
-    };
-    local instances = manager.instancesFromDOM(doc);
+    }
+    local instances = manager.instancesFromDOM(doc)
     for _, instance in instances do
-        rawset(instance::any, "@parent", datamodel);
-        table.insert(datamodel["@children"], instance);
+        rawset(instance :: any, "@parent", datamodel)
+        table.insert(datamodel["@children"], instance)
     end
-    return datamodel::any;
+    return datamodel :: any
 end
 
 function manager.domFromInstances(
-    descendants: {Instance},
-    descendants_map: {[Instance]: number},
+    descendants: { Instance },
+    descendants_map: { [Instance]: number },
     ignoreParent: Instance?
 ): dom.DOM
-    local sharedstrings: {[string]: string} = {};
-    local cached_sharedstrings: {[string]: string} = {};
+    local sharedstrings: { [string]: string } = {}
+    local cached_sharedstrings: { [string]: string } = {}
 
-    local instances: {dom.DOMInstance} = table.create(#descendants);
-    local classes: {dom.DOMClass} = {}; do
-        local map = {};
-        local index = 1;
+    local instances: { dom.DOMInstance } = table.create(#descendants)
+    local classes: { dom.DOMClass } = {}
+    do
+        local map = {}
+        local index = 1
         for i, descendant in descendants do
-            local instance = (descendant::any)["@instance"];
-            local class_name = instance.className;
-            local class: dom.DOMClass = map[class_name];
-            if (not class) then
-                local class_api = reflection:GetClass(class_name);
-                if (not class_api) then
-                    error(`Unknown class '{class_name}', cannot serialize`);
+            local instance = (descendant :: any)["@instance"]
+            local class_name = instance.className
+            local class: dom.DOMClass = map[class_name]
+            if not class then
+                local class_api = reflection:GetClass(class_name)
+                if not class_api then
+                    error(`Unknown class '{class_name}', cannot serialize`)
                 end
                 class = {
-                    index = index;
+                    index = index,
                     name = class_name,
                     instances = {},
                     isService = table.find(class_api.Tags or {}, "Service") ~= nil,
-                };
-                index += 1;
-                map[class_name] = class;
-                table.insert(classes, class::any);
+                }
+                index += 1
+                map[class_name] = class
+                table.insert(classes, class :: any)
             end
-            --[[Generate DOMInstance]] do
-                local dom_instance = table.clone(instance);
-                dom_instance.referent = i;
-                dom_instance.properties = table.clone(dom_instance.properties);
+            --[[Generate DOMInstance]]
+            do
+                local dom_instance = table.clone(instance)
+                dom_instance.referent = i
+                dom_instance.properties = table.clone(dom_instance.properties)
                 for name, property in instance.properties do
-                    if (not property.type) then
-                        continue;
+                    if not property.type then
+                        continue
                     end
-                    local value = property.value;
-                    if (property.type == dom.roblox.PropertyTypes.Ref and value) then
-                        value = descendants_map[value];
-                        if (not value) then
-                            error(`Reference to non-existent instance at '{descendant:GetFullName()}' (from another DataModel?)`);
+                    local value = property.value
+                    if property.type == dom.roblox.PropertyTypes.Ref and value then
+                        value = descendants_map[value]
+                        if not value then
+                            error(
+                                `Reference to non-existent instance at '{descendant:GetFullName()}' (from another DataModel?)`
+                            )
                         end
-                    elseif (property.type == dom.roblox.PropertyTypes.Content and value) then
-                        if (value.SourceType == Enum.ContentSourceType.Object) then
-                            if (value.Object) then
-                                value = descendants_map[value.Object];
-                                if (not value) then
-                                    error(`Content.Object Reference to non-existent instance at '{descendant:GetFullName()}' (from another DataModel?)`);
+                    elseif property.type == dom.roblox.PropertyTypes.Content and value then
+                        if value.SourceType == Enum.ContentSourceType.Object then
+                            if value.Object then
+                                value = descendants_map[value.Object]
+                                if not value then
+                                    error(
+                                        `Content.Object Reference to non-existent instance at '{descendant:GetFullName()}' (from another DataModel?)`
+                                    )
                                 end
                             else
-                                value = nil;
+                                value = nil
                             end
                         end
-                    elseif (property.type == dom.roblox.PropertyTypes.SharedString) then
-                        local data = value;
-                        local hash_base64 = cached_sharedstrings[data];
-                        if (not hash_base64) then
-                            hash_base64 = blake2.b128(data, "base64");
-                            cached_sharedstrings[data] = hash_base64;
+                    elseif property.type == dom.roblox.PropertyTypes.SharedString then
+                        local data = value
+                        local hash_base64 = cached_sharedstrings[data]
+                        if not hash_base64 then
+                            hash_base64 = blake2.b128(data, "base64")
+                            cached_sharedstrings[data] = hash_base64
                         end
-                        sharedstrings[hash_base64] = data;
-                        value = hash_base64;
+                        sharedstrings[hash_base64] = data
+                        value = hash_base64
                     else
-                        continue;
+                        continue
                     end
                     dom_instance.properties[name] = {
                         value = value,
                         type = property.type,
-                    };
+                    }
                 end
-                local parent = rawget(descendant :: any, "@parent");
-                if (parent and parent ~= ignoreParent) then
-                    dom_instance.parent = descendants_map[parent];
-                    assert(dom_instance.parent, "Parent instance not found (failed to reference)");
+                local parent = rawget(descendant :: any, "@parent")
+                if parent and parent ~= ignoreParent then
+                    dom_instance.parent = descendants_map[parent]
+                    assert(dom_instance.parent, "Parent instance not found (failed to reference)")
                 else
-                    dom_instance.parent = nil :: any;
+                    dom_instance.parent = nil :: any
                 end
-                instances[i] = dom_instance;
+                instances[i] = dom_instance
             end
-            table.insert(class.instances, i);
+            table.insert(class.instances, i)
         end
     end
 
@@ -214,124 +219,119 @@ function manager.domFromInstances(
         classes = classes,
         metadata = {},
         sharedstrings = sharedstrings,
-    };
+    }
 end
 
 function manager.domFromPlace(datamodel: DataModel): dom.DOM
-    assert(
-        object.is(datamodel) and datamodel:IsA("DataModel"),
-        "argument #1 must be a DataModel instance"
-    );
-    local descendants_map = {};
-    local descendants = datamodel:GetDescendants(); do
-        local filtered = table.create(#descendants);
-        local index = 1;
+    assert(object.is(datamodel) and datamodel:IsA("DataModel"), "argument #1 must be a DataModel instance")
+    local descendants_map = {}
+    local descendants = datamodel:GetDescendants()
+    do
+        local filtered = table.create(#descendants)
+        local index = 1
         for _, descendant in descendants do
-            local properties = (rawget(descendant :: any, "@instance") :: any).properties;
-            if (properties["Archivable"] == nil or properties["Archivable"].value == true) then
-                table.insert(filtered, descendant);
-                descendants_map[descendant] = index;
-                index += 1;
+            local properties = (rawget(descendant :: any, "@instance") :: any).properties
+            if properties["Archivable"] == nil or properties["Archivable"].value == true then
+                table.insert(filtered, descendant)
+                descendants_map[descendant] = index
+                index += 1
             end
         end
-        descendants = filtered;
+        descendants = filtered
     end
-    return manager.domFromInstances(descendants, descendants_map, datamodel);
+    return manager.domFromInstances(descendants, descendants_map, datamodel)
 end
 
-function manager.domFromModel(instances: {Instance}): dom.DOM
-    assert(type(instances) == "table", "argument #1 must be a table of Instances");
-    local descendants = {};
-    local descendants_map = {};
-    local index = 1;
+function manager.domFromModel(instances: { Instance }): dom.DOM
+    assert(type(instances) == "table", "argument #1 must be a table of Instances")
+    local descendants = {}
+    local descendants_map = {}
+    local index = 1
     for _, instance in instances do
-        assert(
-            object.is(instance) and instance:IsA("Instance"),
-            "value must be an Instance"
-        );
-        table.insert(descendants, instance);
-        descendants_map[instance] = index;
-        index += 1;
+        assert(object.is(instance) and instance:IsA("Instance"), "value must be an Instance")
+        table.insert(descendants, instance)
+        descendants_map[instance] = index
+        index += 1
         for _, descendant in instance:GetDescendants() do
-            local properties = (rawget(descendant :: any, "@instance") :: any).properties;
-            if (properties["Archivable"] == nil or properties["Archivable"].value == true) then
-                table.insert(descendants, descendant);
-                descendants_map[descendant] = index;
-                index += 1;
+            local properties = (rawget(descendant :: any, "@instance") :: any).properties
+            if properties["Archivable"] == nil or properties["Archivable"].value == true then
+                table.insert(descendants, descendant)
+                descendants_map[descendant] = index
+                index += 1
             end
         end
     end
-    return manager.domFromInstances(descendants, descendants_map);
+    return manager.domFromInstances(descendants, descendants_map)
 end
 
 function manager.applyPatches()
-    local patches = require("./patches");
+    local patches = require("./patches")
     for class, property_patch in patches do
-        local existing = object.presets[class];
-        if (not existing) then
-            local impl = {};
-            impl.method = {};
+        local existing = object.presets[class]
+        if not existing then
+            local impl = {}
+            impl.method = {}
             impl.property = {
-                get = {};
-                set = {};
-            };
-            existing = impl;
-            object.presets[class] = existing;
+                get = {},
+                set = {},
+            }
+            existing = impl
+            object.presets[class] = existing
         end
-        if (not existing.property) then
+        if not existing.property then
             existing.property = {
-                get = {};
-                set = {};
-            };
+                get = {},
+                set = {},
+            }
         end
         for property, patch in property_patch :: any do
-            if (patch.get) then
+            if patch.get then
                 existing.property.get[property] = function(self)
-                    return patch.get(self, property);
-                end;
+                    return patch.get(self, property)
+                end
             end
-            if (patch.set) then
+            if patch.set then
                 existing.property.set[property] = function(self, value)
-                    return patch.set(self, property, value);
-                end;
+                    return patch.set(self, property, value)
+                end
             end
-            if (patch.loader) then
-                existing.loader = existing.loader or {};
+            if patch.loader then
+                existing.loader = existing.loader or {}
                 existing.loader[property] = function(self, property_value)
-                    return patch.loader(self, property, property_value);
-                end;
+                    return patch.loader(self, property, property_value)
+                end
             end
         end
     end
 end
 
-local instance = {};
+local instance = {}
 
 local function instanceNew(className: string, parent: Instance?): Instance
-    return object.new(className, parent);
+    return object.new(className, parent)
 end
 local function instanceCreate(className: string): Instance
-    return object.create(className);
+    return object.create(className)
 end
 
-instance.new = (instanceNew :: any) :: (className: string, parent: Instance?) -> Instance;
-instance.create = (instanceCreate :: any) :: (className: string) -> Instance;
+instance.new = (instanceNew :: any) :: (className: string, parent: Instance?) -> Instance
+instance.create = (instanceCreate :: any) :: (className: string) -> Instance
 
-manager.Instance = instance;
+manager.Instance = instance
 
 manager.typeof = function(value: any)
-    if (object.is(value)) then
-        return "Instance";
+    if object.is(value) then
+        return "Instance"
     end
-    return typeof(value);
-end;
+    return typeof(value)
+end
 
 manager.type = function(value: any)
-    if (object.is(value)) then
-        return "userdata";
+    if object.is(value) then
+        return "userdata"
     end
-    return type(value);
-end;
+    return type(value)
+end
 
 manager.implementProperty = function(
     className: string,
@@ -339,50 +339,46 @@ manager.implementProperty = function(
     get_callback: (instance: Instance) -> any,
     set_callback: (instance: Instance, value: any) -> ()
 )
-    assert(type(className) == "string", "className must be a string");
-    assert(type(propertyName) == "string", "propertyName must be a string");
-    assert(type(get_callback) == "function", "get_callback must be a function");
-    assert(type(set_callback) == "function", "set_callback must be a function");
-    local existing = object.presets[className];
-    if (not existing) then
-        local impl = {};
-        impl.method = {};
+    assert(type(className) == "string", "className must be a string")
+    assert(type(propertyName) == "string", "propertyName must be a string")
+    assert(type(get_callback) == "function", "get_callback must be a function")
+    assert(type(set_callback) == "function", "set_callback must be a function")
+    local existing = object.presets[className]
+    if not existing then
+        local impl = {}
+        impl.method = {}
         impl.property = {
-            get = {};
-            set = {};
-        };
-        existing = impl;
-        object.presets[className] = existing;
+            get = {},
+            set = {},
+        }
+        existing = impl
+        object.presets[className] = existing
     end
-    if (not existing.property) then
+    if not existing.property then
         existing.property = {
-            get = {};
-            set = {};
-        };
+            get = {},
+            set = {},
+        }
     end
-    existing.property.get[propertyName] = get_callback;
-    existing.property.set[propertyName] = set_callback;
-end;
+    existing.property.get[propertyName] = get_callback
+    existing.property.set[propertyName] = set_callback
+end
 
-manager.implementMethod = function(
-    className: string,
-    methodName: string,
-    callback: (instance: Instance, ...any) -> any
-)
-    assert(type(className) == "string", "className must be a string");
-    assert(type(methodName) == "string", "methodName must be a string");
-    assert(type(callback) == "function", "get_callback must be a function");
-    local existing = object.presets[className];
-    if (not existing) then
-        local impl = {};
-        impl.method = {};
-        existing = impl;
-        object.presets[className] = existing;
+manager.implementMethod = function(className: string, methodName: string, callback: (instance: Instance, ...any) -> any)
+    assert(type(className) == "string", "className must be a string")
+    assert(type(methodName) == "string", "methodName must be a string")
+    assert(type(callback) == "function", "get_callback must be a function")
+    local existing = object.presets[className]
+    if not existing then
+        local impl = {}
+        impl.method = {}
+        existing = impl
+        object.presets[className] = existing
     end
-    if (not existing.method) then
-        existing.method = {};
+    if not existing.method then
+        existing.method = {}
     end
-    existing.method[methodName] = callback;
-end;
+    existing.method[methodName] = callback
+end
 
-return manager;
+return manager

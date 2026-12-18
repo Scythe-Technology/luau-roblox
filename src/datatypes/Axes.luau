@@ -1,11 +1,11 @@
 --!strict
-local Helper = require("./Helper");
-local Enums = require("./Enums");
+local Helper = require("./Helper")
+local Enums = require("./Enums")
 
-local Axes = {};
-Axes.__type = "Axes";
+local Axes = {}
+Axes.__type = "Axes"
 
-local isFn = Helper.DataTypeIsFn(Axes);
+local isFn = Helper.DataTypeIsFn(Axes)
 
 local AxisFlags = {
     X = 1,
@@ -14,58 +14,55 @@ local AxisFlags = {
 }
 
 Axes.__newindex = function()
-    error("Cannot change");
+    error("Cannot change")
 end
 
 local function notNil(value: any): boolean
-    return value ~= nil;
+    return value ~= nil
 end
 
 local function Serialize(value: Axes): number
-    local flags = 0;
-    if (value.X) then
-        flags = bit32.bor(flags, AxisFlags.X);
+    local flags = 0
+    if value.X then
+        flags = bit32.bor(flags, AxisFlags.X)
     end
-    if (value.Y) then
-        flags = bit32.bor(flags, AxisFlags.Y);
+    if value.Y then
+        flags = bit32.bor(flags, AxisFlags.Y)
     end
-    if (value.Z) then
-        flags = bit32.bor(flags, AxisFlags.Z);
+    if value.Z then
+        flags = bit32.bor(flags, AxisFlags.Z)
     end
-    return flags;
+    return flags
 end
 
-local CACHE = setmetatable({}, {__mode = "v"});
+local CACHE = setmetatable({}, { __mode = "v" })
 
 local function newAxes(X: boolean, Y: boolean, Z: boolean): Axes
     local input = {
         X = X,
         Y = Y,
         Z = Z,
-    };
+    }
     local id = Serialize(input)
-    local cached = CACHE[id];
-    if (cached) then
-        return cached;
+    local cached = CACHE[id]
+    if cached then
+        return cached
     end
-    local self = setmetatable(input, Axes);
-    CACHE[id] = self;
-    return self::any;
+    local self = setmetatable(input, Axes)
+    CACHE[id] = self
+    return self :: any
 end
 
 function Axes.new(...): Axes
-    local axes = {...};
+    local axes = { ... }
     return newAxes(
-        notNil(table.find(axes, Enums.DataType.NormalId.Left)
-            or table.find(axes, Enums.DataType.NormalId.Right)),
-        notNil(table.find(axes, Enums.DataType.NormalId.Top)
-            or table.find(axes, Enums.DataType.NormalId.Bottom)),
-        notNil(table.find(axes, Enums.DataType.NormalId.Front)
-            or table.find(axes, Enums.DataType.NormalId.Back))
-    );
+        notNil(table.find(axes, Enums.DataType.NormalId.Left) or table.find(axes, Enums.DataType.NormalId.Right)),
+        notNil(table.find(axes, Enums.DataType.NormalId.Top) or table.find(axes, Enums.DataType.NormalId.Bottom)),
+        notNil(table.find(axes, Enums.DataType.NormalId.Front) or table.find(axes, Enums.DataType.NormalId.Back))
+    )
 end
 
-export type Axes = typeof(Axes.new());
+export type Axes = typeof(Axes.new())
 
 local function Deserialize(flags: number): Axes
     return newAxes(
@@ -80,4 +77,4 @@ return {
     Serialize = Serialize,
     Deserialize = Deserialize,
     Is = isFn,
-};
+}
