@@ -21,13 +21,6 @@ export type AppHandle = Object & {
     RunTest: (self: AppHandle, testName: string, args: {[string]: any}) -> string,
 }
 
-export type Blob = Object & {
-    Destroy: (self: Blob) -> (),
-    GetMimeType: (self: Blob) -> string,
-    GetSizeBytes: (self: Blob) -> buffer,
-    ReadBytesAsync: (self: Blob, start: buffer, length: buffer) -> any,
-}
-
 export type Capture = Object & {
     CaptureTime: datatypes.DateTime,
     CaptureType: enum.Enum_CaptureType,
@@ -333,6 +326,7 @@ export type AdService = Instance & {
     CompleteRewardedVideoGrant: (self: AdService, userId: buffer, productId: buffer) -> (),
     CreateAdRewardFromDevProductId: (self: AdService, devProductId: buffer) -> any,
     GetAdTeleportInfo: (self: AdService) -> ...any,
+    GetInterstitialAdStatus: (self: AdService) -> string,
     GetReportAdInfo: (self: AdService) -> {any},
     GetUniversalAppAdsEligibility: (self: AdService) -> {[string]: any},
     HandleWhyThisAdClicked: (self: AdService, advertiserName: string, payerName: string) -> (),
@@ -377,6 +371,11 @@ export type AnimatedImageService = Instance & {
 export type Animation = Instance & {
     AnimationContent: any,
     AnimationId: any,
+}
+
+export type AnimationBinding = Instance & {
+    SlotName: string,
+    Target: any,
 }
 
 export type AnimationClip = Instance & {
@@ -450,6 +449,7 @@ export type AnimationPlayer = Instance & {
     AutoPlay: boolean,
     CurrentFrame: number,
     Enabled: boolean,
+    IsActive: boolean,
     IsPlaying: boolean,
     Loop: boolean,
     Parameters: boolean,
@@ -514,6 +514,7 @@ export type AnimationTrack = Instance & {
     AdjustSpeed: (self: AnimationTrack, speed: number) -> (),
     AdjustWeight: (self: AnimationTrack, weight: number, fadeTime: number) -> (),
     GetDebugData: (self: AnimationTrack) -> {[string]: any},
+    GetInternalDebugData: (self: AnimationTrack) -> {[string]: any},
     GetMarkerReachedSignal: (self: AnimationTrack, name: string) -> any,
     GetParameter: (self: AnimationTrack, key: string) -> any,
     GetParameterDefaults: (self: AnimationTrack) -> {[string]: any},
@@ -708,6 +709,8 @@ export type AssetPatchSettings = Instance & {
 }
 
 export type AssetQualityService = Instance & {
+    CloneAndFixUpForUpload: (self: AssetQualityService, root: any) -> any,
+    GetBundleUploadParts: (self: AssetQualityService, root: any, bundleTypeId: number) -> {any},
     FetchAssetQualitySummaryFromGltfAsync: (self: AssetQualityService, gltfData: string, desiredQualityChecks: {any}) -> {[string]: any},
     FetchAssetQualitySummaryFromJobIdAsync: (self: AssetQualityService, jobId: string, desiredQualityChecks: {any}) -> {[string]: any},
     FetchAssetQualitySummaryFromJobIdV2Async: (self: AssetQualityService, jobId: string, desiredQualityChecks: {any}) -> {[string]: any},
@@ -716,6 +719,7 @@ export type AssetQualityService = Instance & {
     FetchAssetQualityValidationRawFromModelsAsync: (self: AssetQualityService, models: {any}, assetTypeIds: {any}, settings: {[string]: any}) -> {[string]: any},
     FetchAssetQualityVisualizationDataFromUrlAsync: (self: AssetQualityService, visualizationUrl: string) -> {[string]: any},
     GenerateAssetQualityGltfFromInstanceAsync: (self: AssetQualityService, uploadModel: Model) -> string,
+    ValidateForUploadAsync: (self: AssetQualityService, instances: {any}, assetTypeIds: {any}, bundleTypeId: number, consumerName: string) -> {[string]: any},
 }
 
 export type AssetService = Instance & {
@@ -723,6 +727,7 @@ export type AssetService = Instance & {
     CreateEditableImage: (self: AssetService, editableImageOptions: {[string]: any}) -> EditableImage,
     CreateEditableMesh: (self: AssetService, editableMeshOptions: {[string]: any}) -> EditableMesh,
     DeserializeInstance: (self: AssetService, serializedInstance: string) -> any,
+    GetComposedDecalLayers: (self: AssetService, decal: Decal) -> {any},
     GetOpaqueContentMetadataMap: (self: AssetService, opaqueContent: any) -> {[string]: any},
     CachePartOperationsAsync: (self: AssetService, partOperations: {any}) -> (),
     CanEditAssetAsync: (self: AssetService, content: any) -> boolean,
@@ -737,6 +742,7 @@ export type AssetService = Instance & {
     CreateMeshPartAsync: (self: AssetService, meshContent: any, options: {[string]: any}) -> MeshPart,
     CreatePlaceAsync: (self: AssetService, placeName: string, templatePlaceID: buffer, description: string) -> buffer,
     CreatePlaceInPlayerInventoryAsync: (self: AssetService, player: any, placeName: string, templatePlaceID: buffer, description: string) -> buffer,
+    CreatePlatformContentAsync: (self: AssetService, object: Object, assetType: enum.Enum_AssetType, options: {[string]: any}) -> any,
     CreateSurfaceAppearanceAsync: (self: AssetService, content: {[string]: any}) -> SurfaceAppearance,
     CreateTextContentAsync: (self: AssetService, text: string) -> any,
     CreateTextureAsync: (self: AssetService, content: {[string]: any}) -> Texture,
@@ -749,6 +755,7 @@ export type AssetService = Instance & {
     LoadAssetAsync: (self: AssetService, assetId: buffer) -> any,
     PromptCreatePlatformContentAsync: (self: AssetService, player: Player, object: Object, assetType: enum.Enum_AssetType) -> ...any,
     PromptImportAnimationClipFromVideoAsync: (self: AssetService, player: Player, progressCallback: any) -> ...any,
+    ReadImageContentAsync: (self: AssetService, content: any) -> any,
     ReadTextContentAsync: (self: AssetService, content: any) -> string,
     SavePlaceAsync: (self: AssetService, requestParameters: {[string]: any}) -> (),
     SearchAudioAsync: (self: AssetService, searchParameters: AudioSearchParams) -> AudioPages,
@@ -761,6 +768,7 @@ export type Atmosphere = Instance & {
     Glare: number,
     Haze: number,
     Offset: number,
+    StartDistance: number,
 }
 
 export type Attachment = Instance & {
@@ -1036,6 +1044,7 @@ export type AudioPlayer = Instance & {
 
 export type AudioRecorder = Instance & {
     IsRecording: boolean,
+    Layout: enum.Enum_AudioChannelLayout,
     TimeLength: number,
     Clear: (self: AudioRecorder) -> (),
     GetConnectedWires: (self: AudioRecorder, pin: string) -> any,
@@ -1218,6 +1227,11 @@ export type AuroraService = Instance & {
     UpdateProperties: (self: AuroraService, target: any) -> (),
 }
 
+export type AuthService = Instance & {
+    CanPromptAccountLinkAsync: (self: AuthService) -> enum.Enum_AccountLinkAvailability,
+    PromptAccountLinkAsync: (self: AuthService, authorizeUrl: string) -> enum.Enum_PromptAccountLinkResult,
+}
+
 export type AvatarAbilityRules = Instance & {
     CharacterControllerMode: enum.Enum_AvatarSettingsCharacterControllerMode,
     EnableClimbing: boolean,
@@ -1232,39 +1246,65 @@ export type AvatarAbilityRules = Instance & {
     EnableSprinting: boolean,
     EnableSwimming: boolean,
     EnableTurning: boolean,
+    HighFidelityMotionEnabled: boolean,
 }
 
 export type AvatarAccessoryRules = Instance & {
     AccessoryMode: enum.Enum_AvatarSettingsAccessoryMode,
     BackAccessoryOverride: buffer,
+    BackAccessoryOverrideStorage: buffer,
     EnableEmissives: boolean,
     EnableSound: boolean,
     EnableSpawnEffects: boolean,
     EnableVFX: boolean,
     FaceAccessoryOverride: buffer,
+    FaceAccessoryOverrideStorage: buffer,
     FrontAccessoryOverride: buffer,
+    FrontAccessoryOverrideStorage: buffer,
     HairAccessoryOverride: buffer,
+    HairAccessoryOverrideStorage: buffer,
     HeadAccessoryOverride: buffer,
+    HeadAccessoryOverrideStorage: buffer,
     LimitBounds: datatypes.Vector3,
     LimitMethod: enum.Enum_AvatarSettingsAccessoryLimitMethod,
     NeckAccessoryOverride: buffer,
+    NeckAccessoryOverrideStorage: buffer,
     ShoulderAccessoryOverride: buffer,
+    ShoulderAccessoryOverrideStorage: buffer,
     WaistAccessoryOverride: buffer,
+    WaistAccessoryOverrideStorage: buffer,
     willRemoveAccessory: (self: AvatarAccessoryRules, humanoid: Humanoid, accessory: Accoutrement) -> boolean,
 }
 
 export type AvatarAnimationRules = Instance & {
     AnimationPacksMode: enum.Enum_AvatarSettingsAnimationPacksMode,
+    CheerEmoteOverride: buffer,
     ClimbAnimationOverride: buffer,
+    ClimbAnimationOverrideStorage: buffer,
+    Dance2EmoteOverride: buffer,
+    Dance3EmoteOverride: buffer,
+    DanceEmoteOverride: buffer,
     FallAnimationOverride: buffer,
+    FallAnimationOverrideStorage: buffer,
     IdleAltAnimationOverride: buffer,
+    IdleAltAnimationOverrideStorage: buffer,
     IdleAnimationOverride: buffer,
+    IdleAnimationOverrideStorage: buffer,
     JumpAnimationOverride: buffer,
+    JumpAnimationOverrideStorage: buffer,
+    LaughEmoteOverride: buffer,
     MoodAnimationOverride: buffer,
+    MoodAnimationOverrideStorage: buffer,
+    PointEmoteOverride: buffer,
     RunAnimationOverride: buffer,
+    RunAnimationOverrideStorage: buffer,
     SwimAnimationOverride: buffer,
+    SwimAnimationOverrideStorage: buffer,
     SwimIdleAnimationOverride: buffer,
+    SwimIdleAnimationOverrideStorage: buffer,
     WalkAnimationOverride: buffer,
+    WalkAnimationOverrideStorage: buffer,
+    WaveEmoteOverride: buffer,
 }
 
 export type AvatarBodyRules = Instance & {
@@ -1277,12 +1317,18 @@ export type AvatarBodyRules = Instance & {
     CustomBuildWidth: datatypes.NumberRange,
     CustomWorldHeight: datatypes.NumberRange,
     HeadOverride: buffer,
+    HeadOverrideStorage: buffer,
     LeftArmOverride: buffer,
+    LeftArmOverrideStorage: buffer,
     LeftLegOverride: buffer,
+    LeftLegOverrideStorage: buffer,
     RightArmOverride: buffer,
+    RightArmOverrideStorage: buffer,
     RightLegOverride: buffer,
+    RightLegOverrideStorage: buffer,
     ScaleMode: enum.Enum_AvatarSettingsScaleMode,
     TorsoOverride: buffer,
+    TorsoOverrideStorage: buffer,
 }
 
 export type AvatarChatService = Instance & {
@@ -1303,19 +1349,31 @@ export type AvatarChatService = Instance & {
 
 export type AvatarClothingRules = Instance & {
     ClassicPantsOverride: buffer,
+    ClassicPantsOverrideStorage: buffer,
     ClassicShirtOverride: buffer,
+    ClassicShirtOverrideStorage: buffer,
     ClassicTShirtOverride: buffer,
+    ClassicTShirtOverrideStorage: buffer,
     ClothingMode: enum.Enum_AvatarSettingsClothingMode,
     DressSkirtAccessoryOverride: buffer,
+    DressSkirtAccessoryOverrideStorage: buffer,
     JacketAccessoryOverride: buffer,
+    JacketAccessoryOverrideStorage: buffer,
     LeftShoeAccessoryOverride: buffer,
+    LeftShoeAccessoryOverrideStorage: buffer,
     LimitBounds: datatypes.Vector3,
     PantsAccessoryOverride: buffer,
+    PantsAccessoryOverrideStorage: buffer,
     RightShoeAccessoryOverride: buffer,
+    RightShoeAccessoryOverrideStorage: buffer,
     ShirtAccessoryOverride: buffer,
+    ShirtAccessoryOverrideStorage: buffer,
     ShortsAccessoryOverride: buffer,
+    ShortsAccessoryOverrideStorage: buffer,
     SweaterAccessoryOverride: buffer,
+    SweaterAccessoryOverrideStorage: buffer,
     TShirtAccessoryOverride: buffer,
+    TShirtAccessoryOverrideStorage: buffer,
     WillLimitLayeredAccessoryAsync: (self: AvatarClothingRules, humanoid: Humanoid, accessory: Accoutrement) -> boolean,
 }
 
@@ -1328,10 +1386,12 @@ export type AvatarCollisionRules = Instance & {
 }
 
 export type AvatarCreationService = Instance & {
+    ClearMockSelfieInput: (self: AvatarCreationService) -> (),
     DeserializeAvatarModel: (self: AvatarCreationService, serializedModel: string) -> any,
     GetValidationRules: (self: AvatarCreationService) -> {[string]: any},
     HandleSelfieConsentResult: (self: AvatarCreationService, consentAccepted: boolean) -> (),
     HandleSelfieQRResult: (self: AvatarCreationService, success: boolean, resultString: string) -> (),
+    SetMockSelfieInput: (self: AvatarCreationService, mockImage: EditableImage) -> (),
     AutoSetupAvatarAsync: (self: AvatarCreationService, player: Player, autoSetupParams: {[string]: any}, progressCallback: any) -> string,
     CreateCageMeshPartsWithScaleForExportAsync: (self: AvatarCreationService, model: Model) -> Folder,
     GenerateAvatar2DPreviewAsync: (self: AvatarCreationService, avatarGeneration2dPreviewParams: {[string]: any}, progressCallback: any) -> string,
@@ -1425,6 +1485,7 @@ export type AvatarSettings = Instance & {
     RulesSchemaVersion: number,
     Discard: (self: AvatarSettings) -> (),
     Publish: (self: AvatarSettings) -> (),
+    PublishAsync: (self: AvatarSettings) -> (),
 }
 
 export type BackendReplicatedStorage = Instance & {
@@ -1441,7 +1502,6 @@ export type Backpack = Instance & {
 
 export type BadgeService = Instance & {
     AwardBadgeAsync: (self: BadgeService, userId: any, badgeId: buffer) -> boolean,
-    CheckUserBadgesAsync: (self: BadgeService, userId: any, badgeIds: {any}) -> {any},
     GetBadgeInfoAsync: (self: BadgeService, badgeId: buffer) -> {[string]: any},
     GetUserBadgesAsync: (self: BadgeService, userId: any, badgeIds: {any}) -> {any},
     UserHasBadgeAsync: (self: BadgeService, userId: any, badgeId: buffer) -> boolean,
@@ -1578,6 +1638,7 @@ export type PlayerGui = BasePlayerGui & {
 
 export type StarterGui = BasePlayerGui & {
     ClipsDescendantsSupportsRotation: enum.Enum_RolloutState,
+    InteractionMode: enum.Enum_UIInteractionMode,
     ProcessUserInput: boolean,
     RtlTextSupport: enum.Enum_RtlTextSupport,
     ScreenOrientation: enum.Enum_ScreenOrientation,
@@ -1653,6 +1714,9 @@ export type WrapLayer = BaseWrap & {
     TemporaryReferenceId: any,
     TemporaryReferenceMeshContent: any,
     UniformScaleContent: any,
+    BeginReferenceFaceBindingPreview: (self: WrapLayer) -> number,
+    CancelReferenceFaceBindingPreview: (self: WrapLayer, previewToken: number) -> boolean,
+    PreviewReferenceFaceBindingBatch: (self: WrapLayer, previewToken: number, operations: {any}) -> boolean,
 }
 
 export type WrapTarget = BaseWrap & {
@@ -1762,16 +1826,25 @@ export type BodyPartDescription = Instance & {
 }
 
 export type BranchService = Instance & {
+    MergeIndex: buffer,
+    MergeProtocolVersion: number,
+    MergeSessionBlob: buffer,
+    CancelMerge: (self: BranchService) -> (),
     CompleteMerge: (self: BranchService) -> (),
+    FindInstanceByIdentity: (self: BranchService, identity: any) -> any,
     GetInstanceConflicts: (self: BranchService) -> {any},
     GetMergeChanges: (self: BranchService) -> DataModelDiff,
     GetMergeResolution: (self: BranchService, identity: any, propName: string) -> enum.Enum_MergeResolution,
+    GetMergeSideEffectChanges: (self: BranchService) -> DataModelDiff,
     GetMergeStatus: (self: BranchService) -> enum.Enum_MergeStatus,
     SetMergeResolution: (self: BranchService, identity: any, propName: string, resolution: enum.Enum_MergeResolution) -> (),
     ArchiveBranchAsync: (self: BranchService, branchPlaceId: buffer) -> (),
+    ComputeDiffAsync: (self: BranchService, ancestorUrl: string, sourceUrl: string, uploadUrl: string) -> {[string]: any},
     CreateBranchAsync: (self: BranchService, sourcePlaceId: buffer, sourceVersionNumber: buffer, name: string) -> {[string]: any},
     GetBranchesAsync: (self: BranchService, placeId: buffer, archived: boolean) -> {[string]: any},
     GetDiffAsync: (self: BranchService, placeId: buffer, baseVersion: buffer, targetVersion: buffer) -> DataModelDiff,
+    GetMergeDetailsAsync: (self: BranchService, identities: {any}, maxValueBytes: number) -> {any},
+    GetMergeSideCopyAsync: (self: BranchService, identity: any, side: enum.Enum_MergeResolution) -> any,
     RestoreBranchAsync: (self: BranchService, branchPlaceId: buffer) -> (),
     StartMergeAsync: (self: BranchService, sourcePlaceId: buffer, ancestorVersion: buffer) -> (),
     UpdateBranchAsync: (self: BranchService, branchPlaceId: buffer, status: enum.Enum_BranchStatus, name: string) -> {[string]: any},
@@ -1842,13 +1915,16 @@ export type CalloutService = Instance & {
 }
 
 export type CaptureService = Instance & {
+    ApplySnapshotEnvironment: (self: CaptureService, snapshot: SceneSnapshot) -> any,
     CanCaptureVideo: (self: CaptureService) -> boolean,
     CaptureScreenshot: (self: CaptureService, onCaptureReady: any) -> (),
-    CloneForSnapshot: (self: CaptureService, instances: any, includeNonArchivable: boolean) -> SceneSnapshot,
+    CloneForSnapshot: (self: CaptureService, instances: any, includeNonArchivable: boolean, includeEnvironment: boolean, terrainRegion: any) -> SceneSnapshot,
     DeleteCapture: (self: CaptureService, capturePath: string) -> (),
     DeleteVideoCapture: (self: CaptureService, videoCapture: VideoCapture) -> (),
     GetDeviceInfo: (self: CaptureService) -> {[string]: any},
     GetScreenshotCaptureObject: (self: CaptureService, capturePath: string) -> Capture,
+    GetTerrainRegionExtents: (self: CaptureService, region: TerrainRegion) -> {[string]: any},
+    HasSnapshot: (self: CaptureService, capture: Capture) -> boolean,
     IsCapturingVideo: (self: CaptureService) -> boolean,
     OnCaptureBegan: (self: CaptureService) -> (),
     OnCaptureEnded: (self: CaptureService) -> (),
@@ -1863,15 +1939,18 @@ export type CaptureService = Instance & {
     PromptSaveCapturesToGallery: (self: CaptureService, captures: {any}, resultCallback: any) -> (),
     PromptShareCapture: (self: CaptureService, captureContent: any, launchData: string, onAcceptedCallback: any, onDeniedCallback: any) -> (),
     RetrieveCaptures: (self: CaptureService) -> {any},
+    RevertSnapshotEnvironment: (self: CaptureService, handle: any) -> (),
     SaveCaptureObjectToExternalStorage: (self: CaptureService, capture: Capture) -> (),
     SaveCaptureToExternalStorage: (self: CaptureService, capturePath: string) -> (),
     SaveScreenshotCapture: (self: CaptureService, additionalInfo: string) -> (),
+    SaveScreenshotCaptureWithId: (self: CaptureService, additionalInfo: string) -> buffer,
     SaveVideoCaptureToExternalStorage: (self: CaptureService, videoCapture: VideoCapture) -> (),
     StopVideoCapture: (self: CaptureService) -> (),
     StopVideoCaptureForMCP: (self: CaptureService) -> (),
     StopVideoCaptureInternal: (self: CaptureService) -> (),
     TakeScreenshotCaptureAsync: (self: CaptureService, onCaptureReady: any, captureParams: {[string]: any}) -> (),
     UploadCaptureAndPostMoment: (self: CaptureService, capture: Capture, momentMetadata: {[string]: any}, feedRegistrationInfo: {[string]: any}) -> (),
+    AttachSnapshotAsync: (self: CaptureService, capture: Capture, snapshot: SceneSnapshot, extraRoots: any) -> boolean,
     CheckMomentTextStatusAsync: (self: CaptureService, token: string) -> ...any,
     CheckUploadCaptureStatusAsync: (self: CaptureService, token: string) -> ...any,
     CheckUploadCaptureStatusForSupportTicketAsync: (self: CaptureService, operationId: string) -> ...any,
@@ -1885,6 +1964,7 @@ export type CaptureService = Instance & {
     GetCaptureUploadDataAsync: (self: CaptureService, capturePath: string) -> {[string]: any},
     InternalCheckPlayabilityAsync: (self: CaptureService, universeId: buffer) -> boolean,
     InternalGetStartPlaceIdAsync: (self: CaptureService, universeId: buffer) -> buffer,
+    LoadSnapshotAsync: (self: CaptureService, capture: Capture) -> {[string]: any},
     PromptCaptureGalleryPermissionAsync: (self: CaptureService, captureGalleryPermission: enum.Enum_CaptureGalleryPermission) -> boolean,
     ReadCapturesFromGalleryAsync: (self: CaptureService, captureTypeFilters: {any}, readFromAllEligibleExperiences: boolean) -> ...any,
     SaveCapturesToExternalStorageAsync: (self: CaptureService, pathArr: {any}) -> buffer,
@@ -2120,6 +2200,20 @@ export type CompositeValueCurve = Instance & {
     CurveType: enum.Enum_CompositeValueCurveType,
     GetComponentCurves: (self: CompositeValueCurve) -> any,
     GetValueAtTime: (self: CompositeValueCurve, time: number) -> any,
+}
+
+export type ComputeFunctionEditingService = Instance & {
+}
+
+export type ComputeFunctionService = Instance & {
+    Exists: (self: ComputeFunctionService, computeFunctionId: string, path: string) -> boolean,
+    GetComputeFunctions: (self: ComputeFunctionService) -> {any},
+    GetPaths: (self: ComputeFunctionService, computeFunctionId: string) -> {any},
+    CreateComputeFunctionAsync: (self: ComputeFunctionService, name: string) -> string,
+    MoveAsync: (self: ComputeFunctionService, computeFunctionId: string, fromPath: string, toPath: string) -> (),
+    RemoveComputeFunctionAsync: (self: ComputeFunctionService, computeFunctionId: string) -> (),
+    RemovePathAsync: (self: ComputeFunctionService, computeFunctionId: string, path: string) -> (),
+    RenameComputeFunctionAsync: (self: ComputeFunctionService, computeFunctionId: string, name: string) -> (),
 }
 
 export type ConfigService = Instance & {
@@ -2538,6 +2632,12 @@ export type CreatorStoreService = Instance & {
     PerformCreatorStorePurchase: (self: CreatorStoreService, productTargetId: buffer, assetType: string) -> {[string]: any},
 }
 
+export type CrossDMCommandService = Instance & {
+    GetActivePlaceSession: (self: CrossDMCommandService) -> any,
+    InstallAsync: (self: CrossDMCommandService, target: any, commandModule: any) -> ...any,
+    Uninstall: (self: CrossDMCommandService, handle: any) -> (),
+}
+
 export type CrossDMScriptChangeListener = Instance & {
     IsWatchingScriptLine: (self: CrossDMScriptChangeListener, scriptRef: string, lineNumber: number) -> boolean,
     StartWatchingScriptLine: (self: CrossDMScriptChangeListener, scriptRef: string, debuggerConnectionId: number, lineNumber: number) -> (),
@@ -2559,6 +2659,9 @@ export type CustomLog = Instance & {
     GetLogPath: (self: CustomLog) -> string,
     Open: (self: CustomLog) -> (),
     WriteAppend: (self: CustomLog, append: string) -> (),
+}
+
+export type DataModelChangeLogService = Instance & {
 }
 
 export type DataModelMesh = Instance & {
@@ -2765,6 +2868,7 @@ export type DeferredAssetManagerService = Instance & {
     PregameLoadingScreenOnly: boolean,
     CancelPrefetch: (self: DeferredAssetManagerService) -> (),
     GetPrefetchDownloadStatus: (self: DeferredAssetManagerService) -> enum.Enum_PrefetchDownloadStatus,
+    SetSwitchToGameHeld: (self: DeferredAssetManagerService, held: boolean) -> (),
 }
 
 export type DesignFoundationsService = Instance & {
@@ -2978,6 +3082,7 @@ export type ExperienceService = Instance & {
 }
 
 export type ExperienceStateCaptureService = Instance & {
+    AnimatedImageLabelSelectionEnabled: boolean,
     HiddenSelectionEnabled: boolean,
     IsInBackground: boolean,
     IsInCaptureMode: boolean,
@@ -2994,6 +3099,7 @@ export type ExperienceStateRecordingService = Instance & {
     GetPlaybackCurrentFrame: (self: ExperienceStateRecordingService) -> buffer,
     GetPlaybackMode: (self: ExperienceStateRecordingService) -> enum.Enum_ExperienceStateRecordingPlaybackMode,
     SetPlaybackFrame: (self: ExperienceStateRecordingService, frame: buffer) -> (),
+    SetPlaybackFramesPerStep: (self: ExperienceStateRecordingService, framesPerStep: number) -> (),
     SetPlaybackMode: (self: ExperienceStateRecordingService, mode: enum.Enum_ExperienceStateRecordingPlaybackMode) -> (),
     SetPlaybackPercentage: (self: ExperienceStateRecordingService, percentage: number) -> (),
     LoadPlaybackAsync: (self: ExperienceStateRecordingService, uri: string, placeFileUri: string, mode: enum.Enum_ExperienceStateRecordingLoadMode, sourceType: enum.Enum_ExperienceStateRecordingLoadSourceType) -> {[string]: any},
@@ -3102,7 +3208,16 @@ export type FaceControls = Instance & {
     TongueOut: number,
     TongueUp: number,
     UpperLipSuck: number,
+    GetStaticFacialPose: (self: FaceControls) -> FaceControls,
     HasOverrideFACSData: (self: FaceControls) -> boolean,
+    SetStaticFacialPose: (self: FaceControls, pose: any) -> (),
+}
+
+export type CustomFaceControls = FaceControls & {
+    CustomControlNames: string,
+    GetControl: (self: CustomFaceControls, name: string) -> number,
+    GetControlNames: (self: CustomFaceControls) -> {any},
+    SetControl: (self: CustomFaceControls, name: string, value: number) -> (),
 }
 
 export type FaceInstance = Instance & {
@@ -3296,7 +3411,7 @@ export type FriendService = Instance & {
 
 export type FriendsCallingInstance = Instance & {
     CallId: string,
-    ConversationId: buffer,
+    ConversationId: string,
     EndReason: enum.Enum_FriendsCallingEndReason,
     InitiatorUserId: buffer,
     IsDeafened: boolean,
@@ -3359,6 +3474,7 @@ export type GamepadService = Instance & {
 }
 
 export type GenerationService = Instance & {
+    GetModelGenerationStatus: (self: GenerationService, jobIdOrKey: string) -> {[string]: any},
     ConnectAsync: (self: GenerationService, sessionId: string, sdp: string, type: string, relay: string) -> ...any,
     DisconnectAsync: (self: GenerationService, sessionId: string) -> boolean,
     ExportInstanceToGlbAsync: (self: GenerationService, rootInstance: any, userId: buffer) -> string,
@@ -3366,13 +3482,19 @@ export type GenerationService = Instance & {
     GenerateAnimationAsync: (self: GenerationService, inputs: {[string]: any}, options: {[string]: any}, progressCallback: any) -> ...any,
     GenerateMeshAsync: (self: GenerationService, inputs: {[string]: any}, player: Player, options: {[string]: any}, intermediateResultCallback: any) -> ...any,
     GenerateModelAsync: (self: GenerationService, inputs: {[string]: any}, schema: {[string]: any}, options: {[string]: any}) -> ...any,
+    GetGenerationBalanceAsync: (self: GenerationService) -> string,
+    GetGenerationDetailsAsync: (self: GenerationService, modelIds: {any}, input: {[string]: any}) -> string,
+    GetGenerationModelSchemaAsync: (self: GenerationService, modelId: string) -> string,
     GetVideoGenSessionAsync: (self: GenerationService) -> ...any,
     GetVideoGenTriggersAsync: (self: GenerationService, sessionId: string, lookbackSeconds: number) -> {[string]: any},
     InternalGenerateMeshAsync: (self: GenerationService, inputs: {[string]: any}, userId: buffer, options: {[string]: any}, intermediateResultCallback: any) -> ...any,
+    ListGenerationModelsAsync: (self: GenerationService, query: {[string]: any}) -> string,
     LoadGeneratedMeshAsync: (self: GenerationService, generationId: string) -> MeshPart,
     LoadModelFromGlbAsync: (self: GenerationService, glbPath: string) -> Model,
     LoadModelFromUrlAsync: (self: GenerationService, url: string) -> Model,
+    LoadModelGenerationResultAsync: (self: GenerationService, jobIdOrKey: string) -> any,
     SegmentMeshAsync: (self: GenerationService, meshPart: MeshPart, schema: {[string]: any}, options: {[string]: any}) -> ...any,
+    StartModelGenerationAsync: (self: GenerationService, request: {[string]: any}) -> string,
     StartVideoGenSessionAsync: (self: GenerationService, sessionId: string, prompt: string, imageData: string, imageS3Reference: string, triggers: {[string]: any}) -> boolean,
     UpdateVideoGenSessionPromptAsync: (self: GenerationService, sessionId: string, prompt: string, imageData: string, imageS3Reference: string, mode: string) -> boolean,
     UpdateVideoGenSessionTriggersAsync: (self: GenerationService, sessionId: string, triggers: {[string]: any}) -> boolean,
@@ -3745,6 +3867,7 @@ export type TextBox = GuiObject & {
 export type TextChannelWindow = GuiObject & {
     FontFace: datatypes.Font,
     IsRendering: boolean,
+    ShowAvatars: boolean,
     Target: TextChannel,
     UseDefaultFont: boolean,
 }
@@ -3764,6 +3887,7 @@ export type VideoDisplay = GuiObject & {
 
 export type VideoFrame = GuiObject & {
     InternalVideoUsage: enum.Enum_InternalVideoUsage,
+    InternalVideoUsageLabel: string,
     IsLoaded: boolean,
     Looped: boolean,
     MaximumResolution: enum.Enum_VideoSampleSize,
@@ -4225,7 +4349,6 @@ export type Hopper = Instance & {
 }
 
 export type HttpRbxApiService = Instance & {
-    GetDocumentationUrl: (self: HttpRbxApiService, partialUrl: string) -> string,
     GetAsync: (self: HttpRbxApiService, apiUrlPath: string, priority: enum.Enum_ThrottlingPriority, httpRequestType: enum.Enum_HttpRequestType) -> string,
     GetAsyncFullUrl: (self: HttpRbxApiService, apiUrl: string, priority: enum.Enum_ThrottlingPriority, httpRequestType: enum.Enum_HttpRequestType) -> string,
     PostAsync: (self: HttpRbxApiService, apiUrlPath: string, data: string, priority: enum.Enum_ThrottlingPriority, content_type: enum.Enum_HttpContentType, httpRequestType: enum.Enum_HttpRequestType) -> string,
@@ -4659,6 +4782,7 @@ export type InputBinding = Instance & {
     PressedThreshold: number,
     PrimaryModifier: enum.Enum_KeyCode,
     ReleasedThreshold: number,
+    ReleasedThresholdStorage: number,
     ResponseCurve: number,
     Right: enum.Enum_KeyCode,
     Scale: number,
@@ -4670,6 +4794,7 @@ export type InputBinding = Instance & {
     Vector2Scale: datatypes.Vector2,
     Vector3Scale: datatypes.Vector3,
     Fire: (self: InputBinding, state: any) -> (),
+    Recalibrate: (self: InputBinding) -> (),
 }
 
 export type InputContext = Instance & {
@@ -4678,6 +4803,12 @@ export type InputContext = Instance & {
     Priority: number,
     Sink: boolean,
     GetInputActions: (self: InputContext) -> any,
+}
+
+export type InputDebugService = Instance & {
+    GetDeviceStates: (self: InputDebugService) -> {[string]: any},
+    GetDevices: (self: InputDebugService) -> {any},
+    SetDeviceMonitoringEnabled: (self: InputDebugService, enabled: boolean) -> (),
 }
 
 export type InputObject = Instance & {
@@ -4716,6 +4847,9 @@ export type InstanceFileSyncService = Instance & {
     GetSyncedInstance: (self: InstanceFileSyncService, filePath: string) -> any,
     GetSyncingCollaborators: (self: InstanceFileSyncService, instance: any) -> {any},
     GetTooltip: (self: InstanceFileSyncService, instance: any) -> string,
+    ResumeSyncAsync: (self: InstanceFileSyncService, instance: any, conflictResolution: enum.Enum_SyncConflictResolution) -> string,
+    StartSyncAsync: (self: InstanceFileSyncService, instance: any, path: string, conflictResolution: enum.Enum_SyncConflictResolution) -> string,
+    StopSyncAsync: (self: InstanceFileSyncService, instance: any) -> (),
 }
 
 export type InstanceRegistryService = Instance & {
@@ -4875,6 +5009,7 @@ export type SurfaceLight = Light & {
 
 export type Lighting = Instance & {
     Ambient: datatypes.Color3,
+    AmbientOcclusionIntensity: number,
     Brightness: number,
     ClockTime: number,
     ColorShift_Bottom: datatypes.Color3,
@@ -4901,6 +5036,18 @@ export type Lighting = Instance & {
     SetMinutesAfterMidnight: (self: Lighting, minutes: number) -> (),
 }
 
+export type LinkedInstanceService = Instance & {
+    GetLinkedInstances: (self: LinkedInstanceService, source: any, options: {[string]: any}) -> {any},
+    GetOverrides: (self: LinkedInstanceService, scopeRoot: any) -> DataModelDiff,
+    IsLinked: (self: LinkedInstanceService, instance: any) -> boolean,
+    Unlink: (self: LinkedInstanceService, root: any) -> (),
+    PublishToAssetAsync: (self: LinkedInstanceService, root: any, options: {[string]: any}) -> any,
+    RevertAttributeOverridesAsync: (self: LinkedInstanceService, scopeRoot: any, identities: {any}, attributeNames: {any}) -> (),
+    RevertInstanceOverridesAsync: (self: LinkedInstanceService, scopeRoot: any, identities: {any}) -> (),
+    RevertPackageOverridesAsync: (self: LinkedInstanceService, packageRoots: {any}) -> (),
+    RevertPropertyOverridesAsync: (self: LinkedInstanceService, scopeRoot: any, identities: {any}, propertyNames: {any}) -> (),
+}
+
 export type LinkingService = Instance & {
     CreateInternalDlic: (self: LinkingService, url: string, source: string) -> string,
     DetectDlic: (self: LinkingService, deeplinkId: string) -> (),
@@ -4924,6 +5071,10 @@ export type LiveScriptingService = Instance & {
 export type LiveSyncService = Instance & {
     HasSyncedInstances: boolean,
     GetSyncState: (self: LiveSyncService, instance: any) -> ...any,
+}
+
+export type LoadedFileService = Instance & {
+    CompressImageAsync: (self: LoadedFileService, loadedFile: LoadedFile, options: {[string]: any}) -> {[string]: any},
 }
 
 export type LocalStorageService = Instance & {
@@ -4997,6 +5148,7 @@ export type LodDataEntity = Instance & {
     EntitySource: any,
     EntityVisible: boolean,
     IsSlimEnabled: boolean,
+    NormalizationScale: datatypes.Vector3,
     SlimAnimationSource: SlimAnimationDataEntity,
     SlimReplicationTimestampSec: number,
     TranscoderFailureReason: string,
@@ -5043,6 +5195,7 @@ export type LuaSourceContainer = Instance & {
     HasAssociatedDrafts: boolean,
     IsDifferentFromFileSystem: boolean,
     SandboxedSource: string,
+    ScriptFlags: number,
     ScriptGuid: string,
     isPlayerScript: boolean,
 }
@@ -5255,6 +5408,7 @@ export type MaterialService = Instance & {
     GetOverrideStatus: (self: MaterialService, material: enum.Enum_Material) -> enum.Enum_PropertyStatus,
     SetBaseMaterialOverride: (self: MaterialService, material: enum.Enum_Material, name: string) -> (),
     SetCurrentMaterial: (self: MaterialService, baseMaterial: enum.Enum_Material, materialVariant: string) -> (),
+    SetUse2022Materials: (self: MaterialService, enabled: boolean) -> (),
     ToggleMaterialFillToolEnabled: (self: MaterialService) -> (),
 }
 
@@ -5405,6 +5559,7 @@ export type MicroProfilerService = Instance & {
 
 export type ModelInfoService = Instance & {
     GetModelTriangleCount: (self: ModelInfoService, model: Model) -> number,
+    GetSlimEligibilityProblems: (self: ModelInfoService, model: Model) -> {any},
 }
 
 export type ModerationService = Instance & {
@@ -5449,6 +5604,63 @@ export type MouseService = Instance & {
 
 export type MultipleDocumentInterfaceInstance = Instance & {
     FocusedDataModelSession: DataModelSession,
+}
+
+export type NavigationGenerator = Instance & {
+    CFrame: datatypes.CFrame,
+    Enabled: boolean,
+    GenerationScope: enum.Enum_NavigationGenerationScope,
+    Position: datatypes.Vector3,
+    Radius: number,
+    WorldCFrame: datatypes.CFrame,
+    WorldPosition: datatypes.Vector3,
+    AddNavigationMeshConfiguration: (self: NavigationGenerator, configuration: NavigationMeshConfiguration) -> (),
+    RemoveNavigationMeshConfiguration: (self: NavigationGenerator, configuration: NavigationMeshConfiguration) -> (),
+}
+
+export type NavigationLink = Instance & {
+    Bidirectional: boolean,
+    EndAttachment: Attachment,
+    Label: string,
+    StartAttachment: Attachment,
+    TraversalType: string,
+}
+
+export type NavigationMeshConfiguration = Instance & {
+    AgentHeight: number,
+    AgentMaxSlopeAngle: number,
+    AgentMaxStepHeight: number,
+    AgentRadius: number,
+    SupportedMaterials: string,
+}
+
+export type NavigationModifier = Instance & {
+    ClearanceScale: number,
+    Label: string,
+    Mode: enum.Enum_NavigationModifierMode,
+}
+
+export type NavigationPathFollower = Instance & {
+    AutoGenerateNavigation: boolean,
+    Status: enum.Enum_NavigationPathFollowerStatus,
+    AllowAllTraversalTypes: (self: NavigationPathFollower) -> (),
+    EnterLink: (self: NavigationPathFollower) -> boolean,
+    ExitLink: (self: NavigationPathFollower) -> (),
+    GetNextPosition: (self: NavigationPathFollower) -> datatypes.Vector3?,
+    GetNextWaypoint: (self: NavigationPathFollower) -> {[string]: any},
+    GetPreviousWaypoint: (self: NavigationPathFollower) -> {[string]: any},
+    Reset: (self: NavigationPathFollower) -> (),
+    SetAllowedTraversalTypes: (self: NavigationPathFollower, types: {any}) -> (),
+    SetCosts: (self: NavigationPathFollower, costs: {[string]: any}) -> (),
+    SetDestination: (self: NavigationPathFollower, destination: datatypes.Vector3, arrivalRadius: number) -> (),
+    Update: (self: NavigationPathFollower, position: datatypes.Vector3) -> (),
+}
+
+export type NavigationService = Instance & {
+    CreatePathFollower: (self: NavigationService, options: {[string]: any}) -> NavigationPathFollower,
+    ProjectToNavMesh: (self: NavigationService, position: datatypes.Vector3, options: {[string]: any}) -> datatypes.Vector3?,
+    SnapToNavMesh: (self: NavigationService, position: datatypes.Vector3, options: {[string]: any}) -> datatypes.Vector3?,
+    FindPathAsync: (self: NavigationService, start: datatypes.Vector3, destination: datatypes.Vector3, options: {[string]: any}) -> {[string]: any},
 }
 
 export type NetworkMarker = Instance & {
@@ -5693,13 +5905,16 @@ export type Terrain = BasePart & {
     PhysicsGrid: buffer,
     SmoothGrid: buffer,
     SmoothVoxelsUpgraded: boolean,
+    TerrainDelta: buffer,
     VoxelGridAssetContentMap: datatypes.AssetContentMap,
     WaterColor: datatypes.Color3,
     WaterReflectance: number,
     WaterTransparency: number,
     WaterWaveSize: number,
     WaterWaveSpeed: number,
+    AnnounceExpandedTerrainRestart: (self: Terrain, disconnectAt: number) -> (),
     CanSmoothVoxelsBeUpgraded: (self: Terrain) -> boolean,
+    CancelExpandedTerrainRestart: (self: Terrain) -> (),
     CellCenterToWorld: (self: Terrain, x: number, y: number, z: number) -> datatypes.Vector3,
     CellCornerToWorld: (self: Terrain, x: number, y: number, z: number) -> datatypes.Vector3,
     Clear: (self: Terrain) -> (),
@@ -6019,7 +6234,6 @@ export type Workspace = WorldRoot & {
     PredictiveStreamingMode: enum.Enum_PredictiveStreamingMode,
     RejectCharacterDeletions: enum.Enum_RejectCharacterDeletions,
     RenderingCacheOptimizations: enum.Enum_RenderingCacheOptimizationMode,
-    ReplicateInstanceDestroySetting: enum.Enum_ReplicateInstanceDestroySetting,
     ReplicationFrequency: enum.Enum_ReplicationMode,
     ReplicationThroughput: enum.Enum_ReplicationMode,
     Retargeting: enum.Enum_AnimatorRetargetingMode,
@@ -6172,8 +6386,19 @@ export type PartOperationAsset = Instance & {
 
 export type ParticleEmitter = Instance & {
     Acceleration: datatypes.Vector3,
+    AlphaErosion: datatypes.NumberSequence,
+    BaseWarpStrength: datatypes.NumberSequence,
     Brightness: number,
     Color: datatypes.ColorSequence,
+    DetailContent: any,
+    DetailEnabled: boolean,
+    DetailRotSpeed: datatypes.NumberRange,
+    DetailRotation: datatypes.NumberRange,
+    DetailScrollSpeedX: datatypes.NumberSequence,
+    DetailScrollSpeedY: datatypes.NumberSequence,
+    DetailSize: datatypes.NumberSequence,
+    DetailSquash: datatypes.NumberSequence,
+    DetailWarpStrength: datatypes.NumberSequence,
     Drag: number,
     EmissionDirection: enum.Enum_NormalId,
     Enabled: boolean,
@@ -6207,6 +6432,14 @@ export type ParticleEmitter = Instance & {
     TimeScale: number,
     Transparency: datatypes.NumberSequence,
     VelocityInheritance: number,
+    WarpContent: any,
+    WarpEnabled: boolean,
+    WarpRotSpeed: datatypes.NumberRange,
+    WarpRotation: datatypes.NumberRange,
+    WarpScrollSpeedX: datatypes.NumberSequence,
+    WarpScrollSpeedY: datatypes.NumberSequence,
+    WarpSize: datatypes.NumberSequence,
+    WarpSquash: datatypes.NumberSequence,
     WindAffectsDrag: boolean,
     ZOffset: number,
     Clear: (self: ParticleEmitter) -> (),
@@ -6216,9 +6449,20 @@ export type ParticleEmitter = Instance & {
 
 export type ParticleEmitter2D = Instance & {
     Acceleration: datatypes.Vector2,
+    AlphaErosion: datatypes.NumberSequence,
+    BaseWarpStrength: datatypes.NumberSequence,
     Blend: number,
     Brightness: number,
     Color: datatypes.ColorSequence,
+    DetailContent: any,
+    DetailEnabled: boolean,
+    DetailRotSpeed: datatypes.NumberRange,
+    DetailRotation: datatypes.NumberRange,
+    DetailScrollSpeedX: datatypes.NumberSequence,
+    DetailScrollSpeedY: datatypes.NumberSequence,
+    DetailSize: datatypes.NumberSequence,
+    DetailSquash: datatypes.NumberSequence,
+    DetailWarpStrength: datatypes.NumberSequence,
     Drag: number,
     EmissionAngle: number,
     EmissionMode: enum.Enum_ParticleEmitter2DEmissionMode,
@@ -6245,6 +6489,14 @@ export type ParticleEmitter2D = Instance & {
     TextureContent: any,
     TimeScale: number,
     Transparency: datatypes.NumberSequence,
+    WarpContent: any,
+    WarpEnabled: boolean,
+    WarpRotSpeed: datatypes.NumberRange,
+    WarpRotation: datatypes.NumberRange,
+    WarpScrollSpeedX: datatypes.NumberSequence,
+    WarpScrollSpeedY: datatypes.NumberSequence,
+    WarpSize: datatypes.NumberSequence,
+    WarpSquash: datatypes.NumberSequence,
     ZIndex: number,
     Clear: (self: ParticleEmitter2D) -> (),
     Emit: (self: ParticleEmitter2D, particleCount: number) -> (),
@@ -6337,6 +6589,9 @@ export type PermissionsService = Instance & {
     GetIsThirdPartyTeleportAllowed: (self: PermissionsService) -> boolean,
     GetPermissions: (self: PermissionsService, assetId: string) -> {any},
     SetPermissions: (self: PermissionsService, assetId: string, permissions: {any}) -> (),
+    GetAgentFileAccessGrantsAsync: (self: PermissionsService) -> {any},
+    GetFileAccessGrantsAsync: (self: PermissionsService) -> {any},
+    RemoveFileAccessGrantAsync: (self: PermissionsService, pluginId: string, path: string) -> boolean,
 }
 
 export type PhysicsService = Instance & {
@@ -6379,6 +6634,7 @@ export type PhysicsSettings = Instance & {
     AreTimestepsShown: boolean,
     AreUnalignedPartsShown: boolean,
     AreWorldCoordsShown: boolean,
+    CollisionGeomColorByMemory: boolean,
     CollisionGeomDrawOriginalParts: boolean,
     CollisionGeomMatchPartTransparency: boolean,
     CollisionGeomOverlayTransparency: number,
@@ -6424,7 +6680,42 @@ export type PlaceAssetIdsService = Instance & {
 
 export type PlaceSettings = Instance & {
     GetActiveRollouts: (self: PlaceSettings) -> {any},
+    GetCustomBodyTypeScale: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetCustomHeadScale: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetCustomHeight: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetCustomHeightScale: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetCustomProportionsScale: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetCustomWidthScale: (self: PlaceSettings) -> datatypes.NumberRange,
+    GetEnableClimbing: (self: PlaceSettings) -> boolean,
+    GetEnableCrouching: (self: PlaceSettings) -> boolean,
+    GetEnableFallingDown: (self: PlaceSettings) -> boolean,
+    GetEnableGettingUp: (self: PlaceSettings) -> boolean,
+    GetEnableJumping: (self: PlaceSettings) -> boolean,
+    GetEnableRunning: (self: PlaceSettings) -> boolean,
+    GetEnableSitting: (self: PlaceSettings) -> boolean,
+    GetEnableSprinting: (self: PlaceSettings) -> boolean,
+    GetEnableSwimming: (self: PlaceSettings) -> boolean,
+    GetEnableTurning: (self: PlaceSettings) -> boolean,
+    GetHitAndTouchDetectionMode: (self: PlaceSettings) -> enum.Enum_AvatarSettingsHitAndTouchDetectionMode,
     GetRolloutState: (self: PlaceSettings, rolloutName: string) -> any,
+    PublishToExperience: (self: PlaceSettings) -> (),
+    SetCustomBodyTypeScale: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetCustomHeadScale: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetCustomHeight: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetCustomHeightScale: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetCustomProportionsScale: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetCustomWidthScale: (self: PlaceSettings, value: datatypes.NumberRange) -> (),
+    SetEnableClimbing: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableCrouching: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableFallingDown: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableGettingUp: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableJumping: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableRunning: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableSitting: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableSprinting: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableSwimming: (self: PlaceSettings, enabled: boolean) -> (),
+    SetEnableTurning: (self: PlaceSettings, enabled: boolean) -> (),
+    SetHitAndTouchDetectionMode: (self: PlaceSettings, hitAndTouchDetectionMode: enum.Enum_AvatarSettingsHitAndTouchDetectionMode) -> (),
     SetRolloutState: (self: PlaceSettings, rolloutName: string, state: any) -> (),
 }
 
@@ -6505,6 +6796,7 @@ export type Player = Instance & {
     PartyId: string,
     PendingRequestedTool: any,
     PlatformName: string,
+    Presence: enum.Enum_PlayerPresence,
     RawJoinData: buffer,
     ReplicationFocus: any,
     RespawnLocation: SpawnLocation,
@@ -6575,7 +6867,6 @@ export type Player = Instance & {
     IsFriendsWithAsync: (self: Player, userId: any) -> boolean,
     IsInGroupAsync: (self: Player, groupId: buffer) -> boolean,
     LoadCharacterAsync: (self: Player) -> (),
-    LoadCharacterBlocking: (self: Player) -> (),
     LoadCharacterWithAvatarRulesAsync: (self: Player, avatarRules: any) -> (),
     LoadCharacterWithHumanoidDescriptionAsync: (self: Player, humanoidDescription: HumanoidDescription, assetTypeVerification: enum.Enum_AssetTypeVerification) -> (),
     PromptSecurityChallengeAsync: (self: Player) -> boolean,
@@ -6593,6 +6884,7 @@ export type PlayerEmulatorService = Instance & {
     EmulatedCountryCode: string,
     EmulatedGameLocale: string,
     PlayerEmulationEnabled: boolean,
+    PrerollAdEnabled: boolean,
     PseudolocalizationEnabled: boolean,
     SerializedEmulatedPolicyInfo: buffer,
     TextElongationFactor: number,
@@ -6602,6 +6894,12 @@ export type PlayerEmulatorService = Instance & {
 }
 
 export type PlayerHydrationService = Instance & {
+}
+
+export type PlayerRole = Instance & {
+    Color: datatypes.Color3,
+    Priority: number,
+    Text: string,
 }
 
 export type PlayerScripts = Instance & {
@@ -6646,6 +6944,7 @@ export type Players = Instance & {
     GetPlayerByUserId: (self: Players, userId: any) -> Player,
     GetPlayerFromCharacter: (self: Players, character: Model) -> Player,
     GetPlayers: (self: Players) -> any,
+    IsAdPlaying: (self: Players) -> boolean,
     ReportAbuse: (self: Players, player: Player, reason: string, optionalMessage: string) -> (),
     ReportAbuseV3: (self: Players, player: Player, jsonTags: string) -> (),
     ReportAvatarAbuse: (self: Players, targetUserId: buffer, tags: {[string]: any}) -> (),
@@ -6718,11 +7017,13 @@ export type Plugin = Instance & {
     Union: (self: Plugin, objects: any) -> any,
     CreateDockWidgetPluginGuiAsync: (self: Plugin, pluginGuiId: string, dockWidgetPluginGuiInfo: any) -> DockWidgetPluginGui,
     CreateQWidgetPluginGui: (self: Plugin, pluginGuiId: string, pluginGuiOptions: {[string]: any}) -> QWidgetPluginGui,
+    GetSettingAsync: (self: Plugin, key: string) -> any,
     ImportFbxAnimationAsync: (self: Plugin, rigModel: any, isR15: boolean) -> any,
     ImportFbxRigAsync: (self: Plugin, isR15: boolean) -> any,
     PromptForExistingAssetId: (self: Plugin, assetType: string) -> buffer,
     PromptForExistingAssetIdAsync: (self: Plugin, assetType: string) -> buffer,
     PromptSaveSelectionAsync: (self: Plugin, suggestedFileName: string) -> boolean,
+    SetSettingAsync: (self: Plugin, key: string, value: any) -> (),
 }
 
 export type PluginAction = Instance & {
@@ -6746,6 +7047,10 @@ export type PluginConnectionService = Instance & {
 }
 
 export type PluginDebugService = Instance & {
+    DebugPluginAsync: (self: PluginDebugService, pluginId: string) -> (),
+    DiscardPluginAsync: (self: PluginDebugService, pluginId: string) -> (),
+    ReloadPluginAsync: (self: PluginDebugService, pluginId: string) -> (),
+    SavePluginAsync: (self: PluginDebugService, pluginId: string, expectedRevision: string) -> ...any,
 }
 
 export type PluginDragEvent = Instance & {
@@ -6788,6 +7093,17 @@ export type PluginMenu = Instance & {
 
 export type PluginPolicyService = Instance & {
     GetPluginPolicy: (self: PluginPolicyService, pluginName: string) -> {[string]: any},
+}
+
+export type PluginService = Instance & {
+    CreatePluginAsync: (self: PluginService, name: string) -> string,
+    DeleteLocalPluginAsync: (self: PluginService, pluginId: string, expectedRevision: string) -> (),
+    GetLocalPluginRevisionAsync: (self: PluginService, pluginId: string) -> string,
+    InstallCloudPluginAsync: (self: PluginService, assetId: buffer) -> (),
+    ListBuiltInPluginsAsync: (self: PluginService) -> {any},
+    ListCloudPluginsAsync: (self: PluginService) -> {any},
+    ListLocalPluginsAsync: (self: PluginService) -> {any},
+    UninstallCloudPluginAsync: (self: PluginService, pluginId: string) -> (),
 }
 
 export type PluginToolbar = Instance & {
@@ -6906,6 +7222,7 @@ export type ProximityPrompt = Instance & {
     ActionText: string,
     AutoLocalize: boolean,
     ClickablePrompt: boolean,
+    CollisionGroup: string,
     Enabled: boolean,
     Exclusivity: enum.Enum_ProximityPromptExclusivity,
     GamepadKeyCode: enum.Enum_KeyCode,
@@ -6937,6 +7254,14 @@ export type PublishService = Instance & {
     CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsyncWithAddParamErrorJson: (self: PublishService, serializedInstance: string, publishInfo: {[string]: any}) -> {[string]: any},
     PublishCageMeshAsync: (self: PublishService, wrap: any, cageType: enum.Enum_CageType) -> any,
     PublishDescendantAssetsAsync: (self: PublishService, instance: any) -> boolean,
+}
+
+export type QueueMessage = Instance & {
+    Id: string,
+    IsFinalDelivery: boolean,
+    Key: string,
+    PublishedAt: buffer,
+    GetValue: (self: QueueMessage) -> any,
 }
 
 export type QueueService = Instance & {
@@ -7221,6 +7546,7 @@ export type RunService = Instance & {
     GetCoreScriptVersion: (self: RunService) -> string,
     GetPhysicsStepId: (self: RunService) -> buffer,
     GetPredictionStatus: (self: RunService, context: any) -> enum.Enum_PredictionStatus,
+    GetRobloxArchitecture: (self: RunService) -> string,
     GetRobloxClientChannel: (self: RunService) -> string,
     GetRobloxClientIxpEnrolledExperiments: (self: RunService) -> string,
     GetRobloxGuiFocused: (self: RunService) -> boolean,
@@ -7359,6 +7685,13 @@ export type ScriptDebuggerService = Instance & {
     SetExceptionBreakMode: (self: ScriptDebuggerService, breakMode: enum.Enum_DebugBreakModeType) -> (),
 }
 
+export type ScriptDiagnosticsService = Instance & {
+    GetActiveDocumentUri: (self: ScriptDiagnosticsService) -> string,
+    GetDiagnostics: (self: ScriptDiagnosticsService) -> {any},
+    OpenDiagnostic: (self: ScriptDiagnosticsService, uri: string, diagnosticIndex: number, tempTab: boolean) -> (),
+    OpenDiagnosticLink: (self: ScriptDiagnosticsService, uri: string, diagnosticIndex: number) -> (),
+}
+
 export type ScriptDocument = Instance & {
     GetInternalUri: (self: ScriptDocument) -> string,
     GetLine: (self: ScriptDocument, lineIndex: number) -> string,
@@ -7400,6 +7733,7 @@ export type ScriptEditorService = Instance & {
     SetUriScript: (self: ScriptEditorService, uri: string, source: string) -> (),
     StripComments: (self: ScriptEditorService, code: string) -> string,
     EditSourceAsyncWithRanges: (self: ScriptEditorService, script: LuaSourceContainer, newText: string, startLine: number, startCharacter: number, endLine: number, endCharacter: number) -> ...any,
+    OpenContentMapTextAsync: (self: ScriptEditorService, path: string, options: {[string]: any}) -> ...any,
     OpenScriptDocumentAsync: (self: ScriptEditorService, script: LuaSourceContainer, options: {[string]: any}) -> ...any,
     OpenStringValueDocumentAsync: (self: ScriptEditorService, stringValue: StringValue, options: {[string]: any}) -> ...any,
     OpenTemporaryDocumentAsync: (self: ScriptEditorService, scriptId: string, initialContent: string, options: {[string]: any}) -> ...any,
@@ -7499,6 +7833,7 @@ export type SerializationService = Instance & {
     DeserializeValue: (self: SerializationService, buffer: any, format: enum.Enum_SerializationFormat) -> any,
     SerializeValue: (self: SerializationService, value: any, format: enum.Enum_SerializationFormat) -> any,
     DeserializeInstancesAsync: (self: SerializationService, buffer: any) -> any,
+    ExportContentToBufferAsync: (self: SerializationService, instances: any, format: enum.Enum_ContentExportFormat, params: {[string]: any}) -> {[string]: any},
     SerializeInstancesAsync: (self: SerializationService, inputInstances: any) -> any,
 }
 
@@ -7549,6 +7884,7 @@ export type DataModel = ServiceProvider & {
     GetPioneerRootPlaceId: (self: DataModel) -> buffer,
     GetPioneerSource: (self: DataModel) -> enum.Enum_PioneerSource,
     GetPlaySessionId: (self: DataModel) -> string,
+    GetVipServerNumericId: (self: DataModel) -> buffer,
     IsContentLoaded: (self: DataModel) -> boolean,
     IsLoaded: (self: DataModel) -> boolean,
     IsPioneerApp: (self: DataModel) -> boolean,
@@ -7577,7 +7913,7 @@ export type GlobalSettings = GenericSettings & {
     GetFFlagOverrides: (self: GlobalSettings) -> string,
     GetFFlags: (self: GlobalSettings) -> string,
     GetFVariable: (self: GlobalSettings, name: string) -> string,
-    SetFFlagOverrides: (self: GlobalSettings, overrides: string) -> boolean,
+    SetFFlagOverrides: (self: GlobalSettings, overrides: string, applyFlagsDangerous: boolean) -> boolean,
 }
 
 export type UserSettings = GenericSettings & {
@@ -7702,14 +8038,12 @@ export type SocialService = Instance & {
     InvokeIrisInvitePromptClosed: (self: SocialService, player: any) -> (),
     InvokeShareSheetClosed: (self: SocialService) -> (),
     PromptGameInvite: (self: SocialService, player: any, experienceInviteOptions: any) -> (),
-    PromptPhoneBook: (self: SocialService, player: any, tag: string) -> (),
     PromptRsvpToEventCompleted: (self: SocialService, eventId: string, success: boolean, rsvpStatus: enum.Enum_RsvpStatus, previousRsvpStatus: enum.Enum_RsvpStatus) -> (),
     RateExperiencePromptCompleted: (self: SocialService, result: enum.Enum_ExperienceRatingResult) -> (),
     ShowSelfView: (self: SocialService, selfViewPosition: enum.Enum_SelfViewPosition) -> (),
     SignalFeedbackSubmissionCompleted: (self: SocialService, feedback: string, options: {[string]: any}) -> (),
     SignalFeedbackSubmissionPermissionDenied: (self: SocialService) -> (),
     UpdatePlayerPartyData: (self: SocialService, partyId: string) -> (),
-    CanSendCallInviteAsync: (self: SocialService, player: any) -> boolean,
     CanSendGameInviteAsync: (self: SocialService, player: any, recipientId: any) -> boolean,
     GetEventRsvpStatusAsync: (self: SocialService, eventId: string) -> enum.Enum_RsvpStatus,
     GetExperienceEventAsync: (self: SocialService, eventId: string) -> {[string]: any},
@@ -7913,7 +8247,7 @@ export type StandalonePluginScripts = Instance & {
 
 export type StandardQueue = Instance & {
     BatchCommitAsync: (self: StandardQueue, group: string, messageIds: {any}) -> (),
-    PublishAsync: (self: StandardQueue, data: any, messageKey: string) -> (),
+    PublishAsync: (self: StandardQueue, messageValue: any, messageKey: string) -> (),
     SubscribeAsync: (self: StandardQueue, group: string, callback: any) -> any,
 }
 
@@ -7979,6 +8313,8 @@ export type StarterPlayer = Instance & {
     PlayerModuleStatus: number,
     UseImprovedCharacterEvents: enum.Enum_RolloutState,
     UserEmotesEnabled: boolean,
+    GetLoadCharacterLayeredClothing: (self: StarterPlayer) -> enum.Enum_LoadCharacterLayeredClothing,
+    SetLoadCharacterLayeredClothing: (self: StarterPlayer, mode: enum.Enum_LoadCharacterLayeredClothing) -> (),
     ClearDefaults: (self: StarterPlayer) -> (),
 }
 
@@ -8069,6 +8405,7 @@ export type Studio = Instance & {
     ActionOnStopSync: enum.Enum_ActionOnStopSync,
     ["Active Color"]: datatypes.Color3,
     ["Active Hover Over Color"]: datatypes.Color3,
+    ["Allow Local Plugins To Create Assets"]: boolean,
     ["Always Save Script Changes"]: boolean,
     ["Animate Hover Over"]: boolean,
     ["Animation Skeleton Scale"]: number,
@@ -8093,6 +8430,8 @@ export type Studio = Instance & {
     CameraAltLeftMouseToRotate: boolean,
     CameraFocusFillPercent: number,
     CameraKeyMoveSmoothing: boolean,
+    CameraLogarithmicZoom: boolean,
+    CameraMode: enum.Enum_StudioCameraMode,
     CameraMouseMultiplier: number,
     CameraNavigationModel: enum.Enum_CameraNavigationModel,
     CameraNavigationModelLocked: boolean,
@@ -8100,6 +8439,7 @@ export type Studio = Instance & {
     CameraRotateShiftFactor: number,
     CameraShiftFactor: number,
     CameraTweenFocus: boolean,
+    CameraZoomStep: number,
     CameraZoomToMousePosition: boolean,
     ["Camera Mouse Wheel Speed"]: number,
     ["Camera Orbit Speed"]: number,
@@ -8345,12 +8685,14 @@ export type StudioDeviceSimulatorService = Instance & {
     GetPixelDensityAsync: (self: StudioDeviceSimulatorService) -> number,
     GetResolutionAsync: (self: StudioDeviceSimulatorService) -> datatypes.Vector2,
     GetScalingModeAsync: (self: StudioDeviceSimulatorService) -> enum.Enum_DeviceSimulatorScalingMode,
+    GetSimulatorStateAsync: (self: StudioDeviceSimulatorService, simulatorName: string) -> {[string]: any},
     RemoveDeviceAsync: (self: StudioDeviceSimulatorService, deviceId: string) -> (),
     SetDeviceAsync: (self: StudioDeviceSimulatorService, deviceId: string) -> (),
     SetOrientationAsync: (self: StudioDeviceSimulatorService, orientation: enum.Enum_ScreenOrientation) -> (),
     SetPixelDensityAsync: (self: StudioDeviceSimulatorService, density: number) -> (),
     SetResolutionAsync: (self: StudioDeviceSimulatorService, width: number, height: number) -> (),
     SetScalingModeAsync: (self: StudioDeviceSimulatorService, mode: enum.Enum_DeviceSimulatorScalingMode) -> (),
+    SetSimulatorControlAsync: (self: StudioDeviceSimulatorService, simulatorName: string, controlId: string, value: any) -> (),
     StopSimulationAsync: (self: StudioDeviceSimulatorService) -> (),
     UpdateDeviceAsync: (self: StudioDeviceSimulatorService, deviceId: string, config: {[string]: any}) -> (),
 }
@@ -8432,6 +8774,8 @@ export type StudioService = Instance & {
     ShowPublishToRoblox: (self: StudioService) -> (),
     UninstallPlugin: (self: StudioService, assetId: buffer) -> (),
     UpdatePluginManagement: (self: StudioService) -> (),
+    PromptAccessDirectoryAsync: (self: StudioService, reason: string, mountDir: string, options: {[string]: any}) -> string,
+    PromptAccessFilesAsync: (self: StudioService, reason: string, mountDir: string, options: {[string]: any}) -> {any},
     PromptImportFileAsync: (self: StudioService, fileTypeFilter: {any}) -> any,
     PromptImportFilesAsync: (self: StudioService, fileTypeFilter: {any}) -> any,
     TryInstallPlugin: (self: StudioService, assetId: buffer, assetVersionId: buffer) -> (),
@@ -8707,6 +9051,7 @@ export type TestService = Instance & {
     GetTestControls: (self: TestService, providerName: string) -> {[string]: any},
     ListTests: (self: TestService) -> {any},
     Message: (self: TestService, text: string, source: any, line: number) -> (),
+    RegisterRunner: (self: TestService, name: string, runner: {[string]: any}) -> (),
     RegisterSuite: (self: TestService, suiteName: string, options: {[string]: any}) -> TestSuite,
     RegisterTest: (self: TestService, testName: string, callback: any, options: {[string]: any}) -> TestCase,
     Require: (self: TestService, condition: boolean, description: string, source: any, line: number) -> (),
@@ -8746,14 +9091,16 @@ export type TextChannel = Instance & {
     SetDirectChatRequester: (self: TextChannel, requester: Player) -> (),
     AddUserAsync: (self: TextChannel, userId: any) -> ...any,
     SendAsync: (self: TextChannel, message: string, metadata: string) -> TextChatMessage,
-    SendDictatedSpeechAsync: (self: TextChannel, message: string) -> TextChatMessage,
-    SendInternalAsync: (self: TextChannel, message: string, metadata: string) -> TextChatMessage,
-    SendPresetAsync: (self: TextChannel, presetId: string) -> TextChatMessage,
+    SendDictatedSpeechAsync: (self: TextChannel, message: string, telemetryData: {[string]: any}) -> TextChatMessage,
+    SendInternalAsync: (self: TextChannel, message: string, metadata: string, telemetryData: {[string]: any}) -> TextChatMessage,
+    SendPresetAsync: (self: TextChannel, presetId: string, telemetryData: {[string]: any}) -> TextChatMessage,
 }
 
 export type TextChatCommand = Instance & {
     AutocompleteVisible: boolean,
+    DeliverMessage: boolean,
     Enabled: boolean,
+    MatchMode: enum.Enum_TextChatCommandMatchMode,
     PrimaryAlias: string,
     SecondaryAlias: string,
 }
@@ -8923,9 +9270,9 @@ export type TextChatService = Instance & {
     GetChatableUserCountAsync: (self: TextChatService, userId: any, context: string) -> number,
     GetPresetsAsync: (self: TextChatService) -> {[string]: any},
     OnUserChatSettingUpdateAsync: (self: TextChatService, featureName: string, featureValue: string) -> boolean,
-    SendDictatedSpeechUniverseChatAsync: (self: TextChatService, text: string) -> TextChatMessage,
-    SendUniverseChatMessageAsync: (self: TextChatService, text: string, metadata: string) -> TextChatMessage,
-    SendUniverseChatPresetAsync: (self: TextChatService, presetId: string) -> TextChatMessage,
+    SendDictatedSpeechUniverseChatAsync: (self: TextChatService, text: string, telemetryData: {[string]: any}) -> TextChatMessage,
+    SendUniverseChatMessageAsync: (self: TextChatService, text: string, metadata: string, telemetryData: {[string]: any}) -> TextChatMessage,
+    SendUniverseChatPresetAsync: (self: TextChatService, presetId: string, telemetryData: {[string]: any}) -> TextChatMessage,
 }
 
 export type TextDocument = Instance & {
@@ -9100,6 +9447,7 @@ export type Tween = TweenBase & {
 export type TweenService = Instance & {
     Create: (self: TweenService, instance: any, tweenInfo: any, propertyTable: {[string]: any}) -> Tween,
     GetValue: (self: TweenService, alpha: number, easingStyle: enum.Enum_EasingStyle, easingDirection: enum.Enum_EasingDirection) -> number,
+    GetValueFromTweenInfo: (self: TweenService, tweenInfo: any, alpha: number) -> number,
     SmoothDamp: (self: TweenService, current: any, target: any, velocity: any, smoothTime: number, maxSpeed: number, dt: number) -> ...any,
 }
 
@@ -9662,6 +10010,7 @@ export type VideoPlayer = Instance & {
     AutoLoadInStudio: boolean,
     AutoPlayInStudio: boolean,
     InternalVideoUsage: enum.Enum_InternalVideoUsage,
+    InternalVideoUsageLabel: string,
     IsLoaded: boolean,
     IsPlaying: boolean,
     Looping: boolean,
@@ -9689,6 +10038,21 @@ export type VideoScreenCaptureService = Instance & {
 export type VideoService = Instance & {
     GameStreamingEnabled: (self: VideoService) -> boolean,
     CreateVideoSamplerAsync: (self: VideoService, content: any, options: {[string]: any}) -> VideoSampler,
+}
+
+export type VirtualFileSystem = Instance & {
+    CreateDirectoryAsync: (self: VirtualFileSystem, path: string, options: {[string]: any}) -> (),
+    ExistsAsync: (self: VirtualFileSystem, path: string) -> boolean,
+    GetInfoAsync: (self: VirtualFileSystem, path: string) -> {[string]: any},
+    GetMountsAsync: (self: VirtualFileSystem) -> {any},
+    GetRealPathAsync: (self: VirtualFileSystem, path: string) -> string,
+    ListAsync: (self: VirtualFileSystem, path: string) -> {any},
+    ListInfoAsync: (self: VirtualFileSystem, path: string) -> {any},
+    MountAsync: (self: VirtualFileSystem, realPath: string, pluginPath: string, options: {[string]: any}) -> string,
+    ReadAsync: (self: VirtualFileSystem, path: string) -> any,
+    RemoveAsync: (self: VirtualFileSystem, path: string, options: {[string]: any}) -> (),
+    UnmountAsync: (self: VirtualFileSystem, pluginPath: string) -> (),
+    WriteAsync: (self: VirtualFileSystem, path: string, contents: any, options: {[string]: any}) -> (),
 }
 
 export type VirtualInputManager = Instance & {
@@ -9840,12 +10204,14 @@ export type WindowProtocolService = Instance & {
     GetTitleBarMode: (self: WindowProtocolService, windowId: number) -> enum.Enum_TitleBarMode,
     GetWindowState: (self: WindowProtocolService, windowId: number) -> enum.Enum_WindowState,
     IsAvailable: (self: WindowProtocolService) -> boolean,
+    IsFullscreen: (self: WindowProtocolService, windowId: number) -> boolean,
     Maximize: (self: WindowProtocolService, windowId: number) -> (),
     Minimize: (self: WindowProtocolService, windowId: number) -> (),
     OnDragAreaDoubleClicked: (self: WindowProtocolService, windowId: number) -> (),
     OnDragAreaRightClicked: (self: WindowProtocolService, windowId: number) -> (),
     Restore: (self: WindowProtocolService, windowId: number) -> (),
     SetCustomTitleBarHeight: (self: WindowProtocolService, windowId: number, height: number) -> (),
+    SetFullscreen: (self: WindowProtocolService, windowId: number, enabled: boolean, context: {[string]: any}) -> boolean,
     SetTitleBarMode: (self: WindowProtocolService, windowId: number, mode: enum.Enum_TitleBarMode) -> (),
     ShouldRenderTitleBarControlsNatively: (self: WindowProtocolService) -> boolean,
 }
@@ -9864,6 +10230,14 @@ export type WrapTextureTransfer = Instance & {
     UVMaxBound: datatypes.Vector2,
     UVMinBound: datatypes.Vector2,
     PrepareProjectionMeshDataAsync: (self: WrapTextureTransfer) -> (),
+}
+
+export type LoadedFile = Object & {
+    Destroy: (self: LoadedFile) -> (),
+    GetMimeType: (self: LoadedFile) -> string,
+    GetSizeBytes: (self: LoadedFile) -> buffer,
+    CreateDataModelContentAsync: (self: LoadedFile) -> any,
+    ReadBytesAsync: (self: LoadedFile, start: buffer, length: buffer) -> any,
 }
 
 export type Logger = Object & {
@@ -9918,6 +10292,7 @@ export type PluginConnection = Object & {
 }
 
 export type SceneSnapshot = Object & {
+    GetEnvironment: (self: SceneSnapshot) -> {[string]: any},
     GetRoots: (self: SceneSnapshot) -> any,
     GetSourceGuid: (self: SceneSnapshot, instance: any) -> string,
 }
@@ -9960,6 +10335,12 @@ export type TestCase = Object & {
     RequireLegacy: (self: TestCase, condition: boolean, message: string, source: any, line: number) -> (),
 }
 
+export type TestDiscovery = Object & {
+    DeclareTest: (self: TestDiscovery, test: {[string]: any}) -> string,
+    IsOpen: (self: TestDiscovery) -> boolean,
+    ReportError: (self: TestDiscovery, source: any, message: string) -> string,
+}
+
 export type TestExecutionContext = Object & {
     Skip: (self: TestExecutionContext, reason: string) -> (),
 }
@@ -9988,14 +10369,23 @@ export type TestResult = Object & {
     GetTestTags: (self: TestResult) -> {any},
 }
 
+export type TestRunRequest = Object & {
+    GetTests: (self: TestRunRequest) -> {any},
+    ReportResult: (self: TestRunRequest, testId: string, result: {[string]: any}) -> (),
+    ReportStarted: (self: TestRunRequest, testId: string) -> (),
+}
+
 export type TestRunResult = Object & {
+    Cancelled: number,
     Duration: number,
     Failed: number,
     Passed: number,
     Skipped: number,
     Status: enum.Enum_TestRunStatus,
     Summary: string,
+    TimedOut: number,
     Total: number,
+    Unsupported: number,
     GetTests: (self: TestRunResult) -> {any},
 }
 
@@ -10013,12 +10403,14 @@ export type VideoSampler = Object & {
 }
 
 export type VirtualInput = Object & {
+    ScreenInsets: enum.Enum_ScreenInsets,
     SendKey: (self: VirtualInput, isPressed: boolean, keyCode: enum.Enum_KeyCode, isRepeatedKey: boolean) -> (),
     SendMouseButton: (self: VirtualInput, position: datatypes.Vector2, button: enum.Enum_UserInputType, isDown: boolean, repeatCount: number) -> (),
     SendMouseDelta: (self: VirtualInput, positionDelta: datatypes.Vector2) -> (),
     SendMousePosition: (self: VirtualInput, position: datatypes.Vector2) -> (),
     SendPointerAction: (self: VirtualInput, position: datatypes.Vector2, pointerAction: {[string]: any}) -> (),
     SendTextInput: (self: VirtualInput, text: string) -> (),
+    SendTouch: (self: VirtualInput, touchId: number, state: enum.Enum_UserInputState, position: datatypes.Vector2) -> (),
 }
 
 export type VoxelBuffer = Object & {
@@ -10047,6 +10439,7 @@ export type NewConstructor =
     & (("AdPortal", parent: Instance?) -> AdPortal)
     & (("AdvancedDragger", parent: Instance?) -> AdvancedDragger)
     & (("Animation", parent: Instance?) -> Animation)
+    & (("AnimationBinding", parent: Instance?) -> AnimationBinding)
     & (("AnimationGraphDefinition", parent: Instance?) -> AnimationGraphDefinition)
     & (("CurveAnimation", parent: Instance?) -> CurveAnimation)
     & (("KeyframeSequence", parent: Instance?) -> KeyframeSequence)
@@ -10177,6 +10570,7 @@ export type NewConstructor =
     & (("ExplorerFilter", parent: Instance?) -> ExplorerFilter)
     & (("Explosion", parent: Instance?) -> Explosion)
     & (("FaceControls", parent: Instance?) -> FaceControls)
+    & (("CustomFaceControls", parent: Instance?) -> CustomFaceControls)
     & (("Decal", parent: Instance?) -> Decal)
     & (("Texture", parent: Instance?) -> Texture)
     & (("Hole", parent: Instance?) -> Hole)
@@ -10270,6 +10664,10 @@ export type NewConstructor =
     & (("MemoryStoreService", parent: Instance?) -> MemoryStoreService)
     & (("Message", parent: Instance?) -> Message)
     & (("Hint", parent: Instance?) -> Hint)
+    & (("NavigationGenerator", parent: Instance?) -> NavigationGenerator)
+    & (("NavigationLink", parent: Instance?) -> NavigationLink)
+    & (("NavigationMeshConfiguration", parent: Instance?) -> NavigationMeshConfiguration)
+    & (("NavigationModifier", parent: Instance?) -> NavigationModifier)
     & (("NoCollisionConstraint", parent: Instance?) -> NoCollisionConstraint)
     & (("Noise", parent: Instance?) -> Noise)
     & (("OperationGraph", parent: Instance?) -> OperationGraph)
@@ -10303,6 +10701,7 @@ export type NewConstructor =
     & (("PathfindingLink", parent: Instance?) -> PathfindingLink)
     & (("PathfindingModifier", parent: Instance?) -> PathfindingModifier)
     & (("Player", parent: Instance?) -> Player)
+    & (("PlayerRole", parent: Instance?) -> PlayerRole)
     & (("PluginAction", parent: Instance?) -> PluginAction)
     & (("PluginCapabilities", parent: Instance?) -> PluginCapabilities)
     & (("NumberPose", parent: Instance?) -> NumberPose)

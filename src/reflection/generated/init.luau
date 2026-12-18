@@ -102,6 +102,6 @@ export type ApiDump = {
 }
 
 return {
-    Version = "0.748.0.7481526",
+    Version = "0.751.0.7511587",
     ApiDump = require("@self/api-dump") :: any,
 }

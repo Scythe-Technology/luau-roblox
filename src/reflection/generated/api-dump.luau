@@ -130,50 +130,6 @@ return {
 			Superclass = "Object"
 		},
 		{
-			Name = "Blob",
-			Tags = {"NotCreatable","NotReplicated"},
-			MemoryCategory = "Instances",
-			Members = {
-				{
-					ReturnType = {Name = "null",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "Destroy",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
-					Parameters = {}
-				},
-				{
-					ReturnType = {Name = "string",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "GetMimeType",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
-					Parameters = {}
-				},
-				{
-					ReturnType = {Name = "int64",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "GetSizeBytes",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
-					Parameters = {}
-				},
-				{
-					ReturnType = {Name = "buffer",Category = "DataType"},
-					MemberType = "Function",
-					Name = "ReadBytesAsync",
-					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
-					Parameters = {
-						{Name = "start",Type = {Name = "int64?",Category = "Primitive"}},
-						{Name = "length",Type = {Name = "int64?",Category = "Primitive"}}
-					}
-				}
-			},
-			Superclass = "Object"
-		},
-		{
 			Name = "Capture",
 			Tags = {"NotCreatable","NotReplicated"},
 			MemoryCategory = "Instances",
@@ -367,7 +323,7 @@ return {
 					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetAttributeNames",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}}
@@ -378,7 +334,7 @@ return {
 					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetChangeType",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}}
@@ -389,7 +345,7 @@ return {
 					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetIdentities",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
@@ -398,7 +354,7 @@ return {
 					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetPropertyNames",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}}
@@ -3388,6 +3344,15 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Capabilities = {"Monetization"},
+					Name = "GetInterstitialAdStatus",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "Array",Category = "Group"},
 					Capabilities = {"Monetization"},
 					Name = "GetReportAdInfo",
@@ -4165,6 +4130,33 @@ return {
 			Name = "Animation"
 		},
 		{
+			MemoryCategory = "Animation",
+			Superclass = "Instance",
+			Members = {
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "",
+					Category = "Data",
+					Name = "SlotName",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "Instance",Category = "Class"},
+					MemberType = "Property",
+					Default = "__api_dump_no_string_value__",
+					Category = "Data",
+					Name = "Target",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				}
+			},
+			Name = "AnimationBinding"
+		},
+		{
 			Name = "AnimationClip",
 			Tags = {"NotCreatable"},
 			MemoryCategory = "Instances",
@@ -4292,7 +4284,7 @@ return {
 					Capabilities = {"Animation"},
 					Name = "GetAnimatedImageClipsChangedSignal",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "content",Type = {Name = "Content",Category = "DataType"}}
@@ -4406,7 +4398,7 @@ return {
 					Name = "AddAnimatedImageClipAsync",
 					Tags = {"Yields"},
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "content",Type = {Name = "Content",Category = "DataType"}},
@@ -4420,7 +4412,7 @@ return {
 					Name = "GetAnimatedImageClipFramesAsync",
 					Tags = {"Yields"},
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "content",Type = {Name = "Content",Category = "DataType"}},
@@ -4433,7 +4425,7 @@ return {
 					Name = "GetAnimatedImageClipsAsync",
 					Tags = {"Yields"},
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "content",Type = {Name = "Content",Category = "DataType"}}
@@ -4445,7 +4437,7 @@ return {
 					Name = "GetAnimatedImageFrameIndexAtTimeAsync",
 					Tags = {"Yields"},
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "content",Type = {Name = "Content",Category = "DataType"}},
@@ -4760,17 +4752,17 @@ return {
 					Name = "AnimationContent",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					MemberType = "Property",
-					Default = "false",
+					Default = "true",
 					Category = "Playback",
 					Name = "AutoPlay",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "int",Category = "Primitive"},
@@ -4791,6 +4783,17 @@ return {
 					Name = "Enabled",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Tags = {"Hidden","ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "Playback",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "IsActive",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
 				{
@@ -4802,17 +4805,17 @@ return {
 					Category = "Playback",
 					Serialization = {CanSave = true,CanLoad = false},
 					Name = "IsPlaying",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					MemberType = "Property",
-					Default = "false",
+					Default = "true",
 					Category = "Playback",
 					Name = "Loop",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
@@ -4834,7 +4837,7 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					Name = "ParametersSerialize",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
 				},
 				{
 					ValueType = {Name = "float",Category = "Primitive"},
@@ -4844,7 +4847,7 @@ return {
 					Name = "Speed",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "double",Category = "Primitive"},
@@ -4855,7 +4858,7 @@ return {
 					Category = "Playback",
 					Serialization = {CanSave = false,CanLoad = false},
 					Name = "TimePosition",
-					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "string",Category = "Primitive"},
@@ -4871,7 +4874,7 @@ return {
 					ReturnType = {Name = "Variant",Category = "Group"},
 					MemberType = "Function",
 					Name = "GetParameter",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
@@ -4889,7 +4892,7 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "Pause",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
@@ -4897,7 +4900,7 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "Play",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
@@ -4905,7 +4908,7 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "SetParameter",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "name",Type = {Name = "string",Category = "Primitive"}},
@@ -4916,12 +4919,12 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "Stop",
-					Security = "RobloxScriptSecurity",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
-				{MemberType = "Event",Name = "Ended",Security = "RobloxScriptSecurity",ThreadSafety = "Unsafe",Parameters = {}},
-				{MemberType = "Event",Name = "Stopped",Security = "RobloxScriptSecurity",ThreadSafety = "Unsafe",Parameters = {}}
+				{MemberType = "Event",Name = "Ended",Security = "None",ThreadSafety = "Unsafe",Parameters = {}},
+				{MemberType = "Event",Name = "Stopped",Security = "None",ThreadSafety = "Unsafe",Parameters = {}}
 			},
 			Name = "AnimationPlayer"
 		},
@@ -5401,6 +5404,16 @@ return {
 					Name = "GetDebugData",
 					MemberType = "Function",
 					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"Animation","InternalTest"},
+					Name = "GetInternalDebugData",
+					MemberType = "Function",
+					Security = "None",
+					SimulationAccess = true,
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
@@ -8053,6 +8066,27 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ReturnType = {Name = "Instance",Category = "Class"},
+					MemberType = "Function",
+					Name = "CloneAndFixUpForUpload",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "root",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetBundleUploadParts",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "root",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "bundleTypeId",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
 					ReturnType = {Name = "Dictionary",Category = "Group"},
 					MemberType = "Function",
 					Name = "FetchAssetQualitySummaryFromGltfAsync",
@@ -8148,6 +8182,20 @@ return {
 					Parameters = {
 						{Name = "uploadModel",Type = {Name = "Model",Category = "Class"}}
 					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					MemberType = "Function",
+					Name = "ValidateForUploadAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instances",Type = {Name = "Array",Category = "Group"}},
+						{Name = "assetTypeIds",Type = {Name = "Array",Category = "Group"}},
+						{Name = "bundleTypeId",Type = {Name = "int",Category = "Primitive"}},
+						{Name = "consumerName",Type = {Name = "string",Category = "Primitive"}}
+					}
 				}
 			},
 			Superclass = "Instance"
@@ -8198,6 +8246,15 @@ return {
 					Parameters = {
 						{Name = "serializedInstance",Type = {Name = "string",Category = "Primitive"}}
 					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetComposedDecalLayers",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {{Name = "decal",Type = {Name = "Decal",Category = "Class"}}}
 				},
 				{
 					ReturnType = {Name = "Dictionary",Category = "Group"},
@@ -8374,6 +8431,20 @@ return {
 						{Name = "placeName",Type = {Name = "string",Category = "Primitive"}},
 						{Name = "templatePlaceID",Type = {Name = "int64",Category = "Primitive"}},
 						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "description"}
+					}
+				},
+				{
+					ReturnType = {Name = "Content",Category = "DataType"},
+					Capabilities = {"AssetCreateUpdate"},
+					Name = "CreatePlatformContentAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "object",Type = {Name = "Object",Category = "Class"}},
+						{Name = "assetType",Type = {Name = "AssetType",Category = "Enum"}},
+						{Name = "options",Type = {Name = "Dictionary?",Category = "Group"}}
 					}
 				},
 				{
@@ -8554,6 +8625,17 @@ return {
 					}
 				},
 				{
+					ReturnType = {Name = "buffer",Category = "DataType"},
+					MemberType = "Function",
+					Name = "ReadImageContentAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "content",Type = {Name = "Content",Category = "DataType"}}
+					}
+				},
+				{
 					ReturnType = {Name = "string",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "ReadTextContentAsync",
@@ -8716,6 +8798,17 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "Offset",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"Environment"},Read = {"Environment"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0",
+					Category = "Appearance",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "StartDistance",
 					Security = {Write = "None",Read = "None"}
 				}
 			},
@@ -8973,10 +9066,11 @@ return {
 					Capabilities = {Read = {"Basic","Animation"}},
 					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
+					MemberType = "Property",
 					Default = "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
 					Category = "Transform",
 					Serialization = {CanSave = false,CanLoad = true},
-					MemberType = "Property",
+					SimulationAccess = true,
 					Name = "Transform",
 					Security = {Write = "None",Read = "None"}
 				},
@@ -9008,7 +9102,7 @@ return {
 			Name = "Bone"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9113,7 +9207,7 @@ return {
 			Name = "AudioAnalyzer"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9173,7 +9267,7 @@ return {
 			Name = "AudioChannelMixer"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9233,7 +9327,7 @@ return {
 			Name = "AudioChannelSplitter"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9326,7 +9420,7 @@ return {
 			Name = "AudioChorus"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9453,7 +9547,7 @@ return {
 			Name = "AudioCompressor"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9673,7 +9767,7 @@ return {
 			Name = "AudioDeviceInput"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9733,7 +9827,7 @@ return {
 			Name = "AudioDeviceOutput"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9804,7 +9898,7 @@ return {
 			Name = "AudioDistortion"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -9928,7 +10022,7 @@ return {
 			Name = "AudioEcho"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10141,8 +10235,8 @@ return {
 					Capabilities = {"Audio"},
 					Name = "GetWorldCFrame",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
+					Security = "None",
+					ThreadSafety = "Safe",
 					Parameters = {}
 				},
 				{
@@ -10186,7 +10280,7 @@ return {
 			Name = "AudioEmitter"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10302,7 +10396,7 @@ return {
 			Name = "AudioEqualizer"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10373,7 +10467,7 @@ return {
 			Name = "AudioFader"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10500,7 +10594,7 @@ return {
 			Name = "AudioFilter"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10684,7 +10778,7 @@ return {
 			Superclass = "Instance"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10786,7 +10880,7 @@ return {
 			Name = "AudioGate"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -10880,7 +10974,7 @@ return {
 			Name = "AudioLimiter"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -11071,8 +11165,8 @@ return {
 					Capabilities = {"Audio"},
 					Name = "GetWorldCFrame",
 					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
+					Security = "None",
+					ThreadSafety = "Safe",
 					Parameters = {}
 				},
 				{
@@ -11125,7 +11219,7 @@ return {
 			Name = "AudioListener"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -11207,7 +11301,7 @@ return {
 			Name = "AudioPitchShifter"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -11503,7 +11597,7 @@ return {
 		{
 			Name = "AudioRecorder",
 			Tags = {"NotBrowsable"},
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Members = {
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
@@ -11515,6 +11609,17 @@ return {
 					MemberType = "Property",
 					Name = "IsRecording",
 					Security = {Write = "RobloxSecurity",Read = "None"}
+				},
+				{
+					ValueType = {Name = "AudioChannelLayout",Category = "Enum"},
+					Capabilities = {Write = {"Audio"},Read = {"Audio"}},
+					ThreadSafety = "ReadSafe",
+					Default = "Stereo",
+					Category = "State",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Layout",
+					Security = {Write = "None",Read = "None"}
 				},
 				{
 					ValueType = {Name = "double",Category = "Primitive"},
@@ -11631,7 +11736,7 @@ return {
 			Superclass = "Instance"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -11966,7 +12071,7 @@ return {
 			Superclass = "Instance"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -12118,6 +12223,18 @@ return {
 				},
 				{
 					Capabilities = {"Audio"},
+					Name = "TranscriptionFinished",
+					MemberType = "Event",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "status",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "text",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "pendingCount",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					Capabilities = {"Audio"},
 					Name = "WiringChanged",
 					MemberType = "Event",
 					Security = "None",
@@ -12135,7 +12252,7 @@ return {
 		{
 			Name = "AudioStreamReader",
 			Tags = {"NotBrowsable"},
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Members = {
 				{
 					ValueType = {Name = "AudioChannelLayout",Category = "Enum"},
@@ -12251,7 +12368,7 @@ return {
 		{
 			Name = "AudioStreamWriter",
 			Tags = {"NotBrowsable"},
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Members = {
 				{
 					ValueType = {Name = "AudioChannelLayout",Category = "Enum"},
@@ -12366,7 +12483,7 @@ return {
 			Superclass = "Instance"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -12625,7 +12742,7 @@ return {
 			Name = "AudioTextToSpeech"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -12753,7 +12870,7 @@ return {
 		{
 			Name = "AudioWindSynthesizer",
 			Tags = {"NotBrowsable"},
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Members = {
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
@@ -13292,6 +13409,36 @@ return {
 			Superclass = "Instance"
 		},
 		{
+			Name = "AuthService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "AccountLinkAvailability",Category = "Enum"},
+					Capabilities = {"Players","Social"},
+					Name = "CanPromptAccountLinkAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "PromptAccountLinkResult",Category = "Enum"},
+					Capabilities = {"Players","Social"},
+					Name = "PromptAccountLinkAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "authorizeUrl",Type = {Name = "string",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
 			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
@@ -13424,6 +13571,16 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "false",
+					Category = "Data",
+					Name = "HighFidelityMotionEnabled",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				}
 			},
 			Name = "AvatarAbilityRules"
@@ -13446,12 +13603,25 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "BackAccessoryOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
-					Name = "BackAccessoryOverride",
+					Name = "BackAccessoryOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -13756,10 +13926,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "FaceAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -13767,10 +13938,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "FaceAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "FrontAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -13778,10 +13962,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "FrontAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "HairAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -13789,12 +13986,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "HairAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "HeadAccessoryOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "HeadAccessoryOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -13822,10 +14044,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "NeckAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -13833,10 +14056,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "NeckAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "ShoulderAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -13844,12 +14080,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "ShoulderAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "WaistAccessoryOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WaistAccessoryOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -13905,7 +14166,31 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "CheerEmoteOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "ClimbAnimationOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ClimbAnimationOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -14210,7 +14495,7 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
-					Name = "FallAnimationOverride",
+					Name = "Dance2EmoteOverride",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -14220,6 +14505,53 @@ return {
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Dance3EmoteOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DanceEmoteOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "FallAnimationOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "FallAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "IdleAltAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14227,10 +14559,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "IdleAltAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "IdleAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14238,10 +14583,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "IdleAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "JumpAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14249,10 +14607,34 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "JumpAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "LaughEmoteOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "MoodAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14260,10 +14642,34 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "MoodAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "PointEmoteOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "RunAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14271,10 +14677,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "RunAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "SwimAnimationOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14282,12 +14701,61 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "SwimAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "SwimIdleAnimationOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "SwimIdleAnimationOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "WalkAnimationOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WalkAnimationOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -14298,7 +14766,7 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
-					Name = "WalkAnimationOverride",
+					Name = "WaveEmoteOverride",
 					Security = {Write = "None",Read = "None"}
 				}
 			},
@@ -14810,12 +15278,25 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "HeadOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
-					Name = "HeadOverride",
+					Name = "HeadOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -14833,10 +15314,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "LeftArmOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14844,10 +15326,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "LeftArmOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "LeftLegOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14855,10 +15350,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "LeftLegOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "RightArmOverride",
 					Security = {Write = "None",Read = "None"}
@@ -14866,12 +15374,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "RightArmOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "RightLegOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "RightLegOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -14888,12 +15421,25 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "TorsoOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
-					Name = "TorsoOverride",
+					Name = "TorsoOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				}
 			},
@@ -15065,10 +15611,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "ClassicPantsOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15076,10 +15623,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ClassicPantsOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "ClassicShirtOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15087,12 +15647,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "ClassicShirtOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "ClassicTShirtOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ClassicTShirtOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -15484,10 +16069,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "DressSkirtAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15495,10 +16081,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DressSkirtAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "JacketAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15506,12 +16105,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "JacketAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "LeftShoeAccessoryOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "LeftShoeAccessoryOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -15528,10 +16152,11 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
-					Serialization = {CanSave = true,CanLoad = true},
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "PantsAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15539,10 +16164,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "PantsAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "RightShoeAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15550,10 +16188,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "RightShoeAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "ShirtAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15561,10 +16212,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ShirtAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "ShortsAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15572,10 +16236,23 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ShortsAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					MemberType = "Property",
 					Name = "SweaterAccessoryOverride",
 					Security = {Write = "None",Read = "None"}
@@ -15583,12 +16260,37 @@ return {
 				{
 					ValueType = {Name = "int64",Category = "Primitive"},
 					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
 					ThreadSafety = "ReadSafe",
 					Default = "-1",
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
+					Name = "SweaterAccessoryOverrideStorage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
 					Name = "TShirtAccessoryOverride",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Read = {"AvatarAppearance"}},
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "-1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "TShirtAccessoryOverrideStorage",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -15702,6 +16404,15 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "ClearMockSelfieInput",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "Instance",Category = "Class"},
 					MemberType = "Function",
 					Name = "DeserializeAvatarModel",
@@ -15739,6 +16450,17 @@ return {
 					Parameters = {
 						{Name = "success",Type = {Name = "bool",Category = "Primitive"}},
 						{Name = "resultString",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "SetMockSelfieInput",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "mockImage",Type = {Name = "EditableImage",Category = "Class"}}
 					}
 				},
 				{
@@ -15913,9 +16635,9 @@ return {
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "player",Type = {Name = "Player",Category = "Class"}},
-						{Name = "accessory",Type = {Name = "Instance",Category = "Class"}},
-						{Name = "accessoryType",Type = {Name = "AccessoryType",Category = "Enum"}}
+						{Type = {Name = "Player",Category = "Class"},Default = "nil",Name = "player"},
+						{Type = {Name = "Instance",Category = "Class"},Default = "nil",Name = "accessory"},
+						{Type = {Name = "AccessoryType",Category = "Enum"},Default = "Unknown",Name = "accessoryType"}
 					}
 				},
 				{
@@ -15926,9 +16648,9 @@ return {
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "player",Type = {Name = "Player",Category = "Class"}},
-						{Name = "instance",Type = {Name = "Instance",Category = "Class"}},
-						{Name = "bodyPart",Type = {Name = "BodyPart",Category = "Enum"}}
+						{Type = {Name = "Player",Category = "Class"},Default = "nil",Name = "player"},
+						{Type = {Name = "Instance",Category = "Class"},Default = "nil",Name = "instance"},
+						{Type = {Name = "BodyPart",Category = "Enum"},Default = "Head",Name = "bodyPart"}
 					}
 				},
 				{
@@ -15939,8 +16661,8 @@ return {
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "player",Type = {Name = "Player",Category = "Class"}},
-						{Name = "humanoidDescription",Type = {Name = "HumanoidDescription",Category = "Class"}}
+						{Type = {Name = "Player",Category = "Class"},Default = "nil",Name = "player"},
+						{Type = {Name = "HumanoidDescription",Category = "Class"},Default = "nil",Name = "humanoidDescription"}
 					}
 				},
 				{
@@ -17147,6 +17869,15 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "PublishAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					MemberType = "Event",
 					Name = "DiscardRequested",
 					Tags = {"Hidden"},
@@ -17201,7 +17932,11 @@ return {
 					ReturnType = {Name = "Array",Category = "Group"},
 					Capabilities = {"AssetManagement"},
 					Name = "CheckUserBadgesAsync",
-					Tags = {"Yields"},
+					Tags = {
+						"Yields",
+						"Deprecated",
+						{ThreadSafety = "Unknown",PreferredDescriptorName = "GetUserBadgesAsync"}
+					},
 					MemberType = "Function",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -18362,6 +19097,17 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "UIInteractionMode",Category = "Enum"},
+					Capabilities = {Write = {"PluginOrOpenCloud"},Read = {"UI","PluginOrOpenCloud"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Behavior",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "InteractionMode",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {Read = {"UI"}},
 					Tags = {"Hidden","NotReplicated"},
@@ -18445,8 +19191,7 @@ return {
 				},
 				{
 					ValueType = {Name = "VirtualCursorMode",Category = "Enum"},
-					Capabilities = {Read = {"UI"}},
-					Tags = {"NotScriptable"},
+					Capabilities = {Write = {"PluginOrOpenCloud"},Read = {"UI","PluginOrOpenCloud"}},
 					ThreadSafety = "ReadSafe",
 					Default = "__api_dump_class_not_creatable__",
 					Category = "Behavior",
@@ -19191,6 +19936,38 @@ return {
 					MemberType = "Property",
 					Name = "UniformScaleContent",
 					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ReturnType = {Name = "int",Category = "Primitive"},
+					Capabilities = {"AvatarAppearance"},
+					Name = "BeginReferenceFaceBindingPreview",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"AvatarAppearance"},
+					Name = "CancelReferenceFaceBindingPreview",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "previewToken",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"AvatarAppearance"},
+					Name = "PreviewReferenceFaceBindingBatch",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "previewToken",Type = {Name = "int",Category = "Primitive"}},
+						{Name = "operations",Type = {Name = "Array",Category = "Group"}}
+					}
 				}
 			},
 			Name = "WrapLayer"
@@ -20294,34 +21071,97 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ValueType = {Name = "BinaryString",Category = "DataType"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "MergeIndex",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					MemberType = "Property",
+					Tags = {"Hidden"},
+					ThreadSafety = "ReadSafe",
+					Default = "0",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "MergeProtocolVersion",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
+					ValueType = {Name = "BinaryString",Category = "DataType"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotReplicated","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					Name = "MergeSessionBlob",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Assistant"},
+					Name = "CancelMerge",
 					MemberType = "Function",
-					Name = "CompleteMerge",
-					Security = "RobloxScriptSecurity",
+					ReleaseState = "Ephemeral",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
 				{
-					ReturnType = {Name = "Array",Category = "Group"},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Assistant"},
+					Name = "CompleteMerge",
 					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Instance",Category = "Class"},
+					Capabilities = {"Assistant"},
+					Name = "FindInstanceByIdentity",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					Capabilities = {"Assistant"},
 					Name = "GetInstanceConflicts",
-					Security = "RobloxScriptSecurity",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
 				{
 					ReturnType = {Name = "DataModelDiff",Category = "Class"},
-					MemberType = "Function",
+					Capabilities = {"Assistant"},
 					Name = "GetMergeChanges",
-					Security = "RobloxScriptSecurity",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
 				{
 					ReturnType = {Name = "MergeResolution",Category = "Enum"},
-					MemberType = "Function",
+					Capabilities = {"Assistant"},
 					Name = "GetMergeResolution",
-					Security = "RobloxScriptSecurity",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}},
@@ -20329,18 +21169,30 @@ return {
 					}
 				},
 				{
-					ReturnType = {Name = "MergeStatus",Category = "Enum"},
+					ReturnType = {Name = "DataModelDiff",Category = "Class"},
 					MemberType = "Function",
-					Name = "GetMergeStatus",
+					Name = "GetMergeSideEffectChanges",
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
 				},
 				{
-					ReturnType = {Name = "null",Category = "Primitive"},
+					ReturnType = {Name = "MergeStatus",Category = "Enum"},
+					Capabilities = {"Assistant"},
+					Name = "GetMergeStatus",
 					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Assistant"},
 					Name = "SetMergeResolution",
-					Security = "RobloxScriptSecurity",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}},
@@ -20349,40 +21201,59 @@ return {
 					}
 				},
 				{
-					ReturnType = {Name = "null",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "ArchiveBranchAsync",
+					Capabilities = {"Assistant"},
 					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "branchPlaceId",Type = {Name = "int64",Category = "Primitive"}}
-					}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "ArchiveBranchAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
 					ReturnType = {Name = "Dictionary",Category = "Group"},
 					MemberType = "Function",
-					Name = "CreateBranchAsync",
+					Name = "ComputeDiffAsync",
 					Tags = {"Yields"},
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "sourcePlaceId",Type = {Name = "int64",Category = "Primitive"}},
-						{Name = "sourceVersionNumber",Type = {Name = "int64",Category = "Primitive"}},
-						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "ancestorUrl",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "sourceUrl",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "uploadUrl",Type = {Name = "string",Category = "Primitive"}}
 					}
 				},
 				{
-					ReturnType = {Name = "Dictionary",Category = "Group"},
-					MemberType = "Function",
-					Name = "GetBranchesAsync",
+					Capabilities = {"Assistant"},
 					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "sourcePlaceId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sourceVersionNumber",Type = {Name = "int64?",Category = "Primitive"}},
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Name = "CreateBranchAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "placeId",Type = {Name = "int64",Category = "Primitive"}},
 						{Name = "archived",Type = {Name = "bool",Category = "Primitive"}}
-					}
+					},
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Name = "GetBranchesAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
 					ReturnType = {Name = "DataModelDiff",Category = "Class"},
@@ -20398,39 +21269,207 @@ return {
 					}
 				},
 				{
-					ReturnType = {Name = "null",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "RestoreBranchAsync",
+					Capabilities = {"Assistant"},
 					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "identities",Type = {Name = "Array",Category = "Group"}},
+						{Name = "maxValueBytes",Type = {Name = "int?",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Array",Category = "Group"},
+					Name = "GetMergeDetailsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}},
+						{Name = "side",Type = {Name = "MergeResolution",Category = "Enum"}}
+					},
+					ReturnType = {Name = "Instance",Category = "Class"},
+					Name = "GetMergeSideCopyAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "branchPlaceId",Type = {Name = "int64",Category = "Primitive"}}
-					}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "RestoreBranchAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
-					ReturnType = {Name = "null",Category = "Primitive"},
-					MemberType = "Function",
-					Name = "StartMergeAsync",
+					Capabilities = {"Assistant"},
 					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "sourcePlaceId",Type = {Name = "int64",Category = "Primitive"}},
 						{Name = "ancestorVersion",Type = {Name = "int64",Category = "Primitive"}}
-					}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "StartMergeAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
-					ReturnType = {Name = "Dictionary",Category = "Group"},
-					MemberType = "Function",
-					Name = "UpdateBranchAsync",
+					Capabilities = {"Assistant"},
 					Tags = {"Yields"},
-					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "branchPlaceId",Type = {Name = "int64",Category = "Primitive"}},
 						{Name = "status",Type = {Name = "BranchStatus",Category = "Enum"}},
 						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Name = "UpdateBranchAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					MemberType = "Event",
+					Name = "BranchSaveCompleted",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "ok",Type = {Name = "bool",Category = "Primitive"}},
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "versionNumber",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "BranchSaveRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeCancelRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sessionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeCompleteRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sessionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeDetailsReplied",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "payload",Type = {Name = "BinaryString",Category = "DataType"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeDetailsRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sessionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "encodedIdentities",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "maxValueBytes",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeRequestCompleted",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "ok",Type = {Name = "bool",Category = "Primitive"}},
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeResolutionRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sessionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "encodedIdentity",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "propertyName",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "resolution",Type = {Name = "MergeResolution",Category = "Enum"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeSideCopyReplied",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "payload",Type = {Name = "BinaryString",Category = "DataType"}},
+						{Name = "references",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeSideCopyRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sessionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "encodedIdentity",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "side",Type = {Name = "MergeResolution",Category = "Enum"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeStartRequested",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "sourcePlaceId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "ancestorVersion",Type = {Name = "int64",Category = "Primitive"}}
 					}
 				},
 				{
@@ -20458,6 +21497,17 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "status",Type = {Name = "MergeStatus",Category = "Enum"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "MergeTraceReported",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "trace",Type = {Name = "Dictionary",Category = "Group"}}
 					}
 				}
 			},
@@ -20901,6 +21951,17 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ReturnType = {Name = "Instance",Category = "Class"},
+					Capabilities = {"Capture"},
+					Name = "ApplySnapshotEnvironment",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "snapshot",Type = {Name = "SceneSnapshot",Category = "Class"}}
+					}
+				},
+				{
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {"Capture"},
 					Name = "CanCaptureVideo",
@@ -20929,7 +21990,9 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "instances",Type = {Name = "Instances",Category = "DataType"}},
-						{Type = {Name = "bool",Category = "Primitive"},Default = "false",Name = "includeNonArchivable"}
+						{Type = {Name = "bool",Category = "Primitive"},Default = "false",Name = "includeNonArchivable"},
+						{Type = {Name = "bool",Category = "Primitive"},Default = "false",Name = "includeEnvironment"},
+						{Type = {Name = "Region3?",Category = "DataType"},Default = "nil",Name = "terrainRegion"}
 					}
 				},
 				{
@@ -20972,6 +22035,28 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "capturePath",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"Capture"},
+					Name = "GetTerrainRegionExtents",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "region",Type = {Name = "TerrainRegion",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"Capture"},
+					Name = "HasSnapshot",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "capture",Type = {Name = "Capture",Category = "Class"}}
 					}
 				},
 				{
@@ -21131,6 +22216,17 @@ return {
 				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Capture"},
+					Name = "RevertSnapshotEnvironment",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "handle",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Capture"},
 					Name = "SaveCaptureObjectToExternalStorage",
 					MemberType = "Function",
 					Security = "RobloxScriptSecurity",
@@ -21154,6 +22250,17 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Capture"},
 					Name = "SaveScreenshotCapture",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "additionalInfo"}
+					}
+				},
+				{
+					ReturnType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {"Capture"},
+					Name = "SaveScreenshotCaptureWithId",
 					MemberType = "Function",
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
@@ -21222,6 +22329,20 @@ return {
 						{Name = "capture",Type = {Name = "Capture",Category = "Class"}},
 						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "momentMetadata"},
 						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "feedRegistrationInfo"}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"Capture"},
+					Name = "AttachSnapshotAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "capture",Type = {Name = "Capture",Category = "Class"}},
+						{Name = "snapshot",Type = {Name = "SceneSnapshot",Category = "Class"}},
+						{Name = "extraRoots",Type = {Name = "Instances",Category = "DataType"}}
 					}
 				},
 				{
@@ -21380,6 +22501,18 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "universeId",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"Capture"},
+					Name = "LoadSnapshotAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "capture",Type = {Name = "Capture",Category = "Class"}}
 					}
 				},
 				{
@@ -24090,6 +25223,151 @@ return {
 				}
 			},
 			Name = "CompositeValueCurve"
+		},
+		{Name = "ComputeFunctionEditingService",Tags = {"NotCreatable","Service"},MemoryCategory = "Instances",Members = {},Superclass = "Instance"},
+		{
+			Name = "ComputeFunctionService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "Exists",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetComputeFunctions",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetPaths",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "CreateComputeFunctionAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "MoveAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "fromPath",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "toPath",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "RemoveComputeFunctionAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "RemovePathAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "RenameComputeFunctionAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "ComputeFunctionAdded",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "ComputeFunctionChanged",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "ComputeFunctionRemoved",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "FileMoved",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "fromPath",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "toPath",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "FileRemoved",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "computeFunctionId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Instance"
 		},
 		{
 			Name = "ConfigService",
@@ -27922,6 +29200,64 @@ return {
 			Superclass = "Instance"
 		},
 		{
+			Name = "CrossDMCommandService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "Variant",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetActivePlaceSession",
+					Tags = {"CustomLuaState"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Tuple",Category = "Group"},
+					MemberType = "Function",
+					Name = "InstallAsync",
+					Tags = {"CustomLuaState"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "target",Type = {Name = "Variant",Category = "Group"}},
+						{Name = "commandModule",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "Uninstall",
+					Tags = {"CustomLuaState"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "handle",Type = {Name = "Variant",Category = "Group"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "PlaceSessionClosed",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "session",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "PlaceSessionOpened",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "session",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
 			Name = "CrossDMScriptChangeListener",
 			Tags = {"NotCreatable","Service","NotReplicated"},
 			MemoryCategory = "Instances",
@@ -28127,6 +29463,7 @@ return {
 			},
 			Superclass = "Instance"
 		},
+		{Name = "DataModelChangeLogService",Tags = {"NotCreatable","Service","NotReplicated"},MemoryCategory = "Instances",Members = {},Superclass = "Instance"},
 		{
 			Name = "DataModelMesh",
 			Tags = {"NotCreatable","NotBrowsable"},
@@ -29761,6 +31098,16 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "SetSwitchToGameHeld",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "held",Type = {Name = "bool",Category = "Primitive"}}
+					}
 				},
 				{
 					MemberType = "Event",
@@ -31697,6 +33044,17 @@ return {
 					Default = "false",
 					Category = "Data",
 					Serialization = {CanSave = false,CanLoad = false},
+					Name = "AnimatedImageLabelSelectionEnabled",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
 					Name = "HiddenSelectionEnabled",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
@@ -31830,6 +33188,16 @@ return {
 				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
+					Name = "SetPlaybackFramesPerStep",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "framesPerStep",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
 					Name = "SetPlaybackMode",
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
@@ -31878,6 +33246,21 @@ return {
 					Parameters = {
 						{Name = "percentage",Type = {Name = "float",Category = "Primitive"}},
 						{Name = "currentFrameNumber",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "ScreenContextReplaying",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "fullscreenViewport",Type = {Name = "Rect",Category = "DataType"}},
+						{Name = "hardwareSafeAreaInsetTopLeft",Type = {Name = "Vector2",Category = "DataType"}},
+						{Name = "hardwareSafeAreaInsetBottomRight",Type = {Name = "Vector2",Category = "DataType"}},
+						{Name = "coreUISafeAreaInsetTopLeft",Type = {Name = "Vector2",Category = "DataType"}},
+						{Name = "coreUISafeAreaInsetBottomRight",Type = {Name = "Vector2",Category = "DataType"}},
+						{Name = "topbarInset",Type = {Name = "Rect",Category = "DataType"}},
+						{Name = "rawScreenScale",Type = {Name = "float",Category = "Primitive"}}
 					}
 				}
 			},
@@ -32902,6 +34285,15 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ReturnType = {Name = "FaceControls",Category = "Class"},
+					Capabilities = {"Animation","PluginOrOpenCloud"},
+					Name = "GetStaticFacialPose",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {"Animation"},
 					Name = "HasOverrideFACSData",
@@ -32909,6 +34301,17 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Animation","PluginOrOpenCloud"},
+					Name = "SetStaticFacialPose",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pose",Type = {Name = "Instance",Category = "Class"}}
+					}
 				},
 				{
 					Capabilities = {"Animation"},
@@ -32920,6 +34323,56 @@ return {
 				}
 			},
 			Name = "FaceControls"
+		},
+		{
+			MemoryCategory = "Animation",
+			Superclass = "FaceControls",
+			Members = {
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Read = {"Animation"}},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "CustomControlNames",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ReturnType = {Name = "float",Category = "Primitive"},
+					Capabilities = {"Animation"},
+					Name = "GetControl",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					Capabilities = {"Animation"},
+					Name = "GetControlNames",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Animation"},
+					Name = "SetControl",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "value",Type = {Name = "float",Category = "Primitive"}}
+					}
+				}
+			},
+			Name = "CustomFaceControls"
 		},
 		{
 			Name = "FaceInstance",
@@ -34343,6 +35796,18 @@ return {
 				},
 				{
 					MemberType = "Event",
+					Name = "RemoteFriendStatusBatchSignal",
+					Tags = {"Hidden"},
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "userId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "otherUserIds",Type = {Name = "Array",Category = "Group"}},
+						{Name = "statuses",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					MemberType = "Event",
 					Name = "RemoteFriendStatusSignal",
 					Tags = {"Hidden"},
 					Security = "RobloxSecurity",
@@ -34373,11 +35838,11 @@ return {
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
 				{
-					ValueType = {Name = "int64",Category = "Primitive"},
+					ValueType = {Name = "string",Category = "Primitive"},
 					MemberType = "Property",
 					Tags = {"ReadOnly","NotReplicated"},
 					ThreadSafety = "ReadSafe",
-					Default = "0",
+					Default = "",
 					Category = "State",
 					Serialization = {CanSave = true,CanLoad = false},
 					Name = "ConversationId",
@@ -34911,6 +36376,18 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Name = "GetModelGenerationStatus",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "jobIdOrKey",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
 					ReturnType = {Name = "Tuple",Category = "Group"},
 					Capabilities = {"DynamicGeneration","InternalTest"},
 					Name = "ConnectAsync",
@@ -35006,6 +36483,44 @@ return {
 					}
 				},
 				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "GetGenerationBalanceAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "modelIds",Type = {Name = "Array",Category = "Group"}},
+						{Name = "input",Type = {Name = "Dictionary",Category = "Group"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "GetGenerationDetailsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "modelId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "GetGenerationModelSchemaAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
 					ReturnType = {Name = "Tuple",Category = "Group"},
 					Capabilities = {"DynamicGeneration","InternalTest"},
 					Name = "GetVideoGenSessionAsync",
@@ -35044,6 +36559,19 @@ return {
 					}
 				},
 				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "query",Type = {Name = "Dictionary",Category = "Group"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "ListGenerationModelsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
 					ReturnType = {Name = "MeshPart",Category = "Class"},
 					Capabilities = {"DynamicGeneration"},
 					Name = "LoadGeneratedMeshAsync",
@@ -35080,6 +36608,19 @@ return {
 					}
 				},
 				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "jobIdOrKey",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Instance",Category = "Class"},
+					Name = "LoadModelGenerationResultAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
 					ReturnType = {Name = "Tuple",Category = "Group"},
 					Capabilities = {"DynamicGeneration"},
 					Name = "SegmentMeshAsync",
@@ -35092,6 +36633,19 @@ return {
 						{Name = "schema",Type = {Name = "Dictionary",Category = "Group"}},
 						{Name = "options",Type = {Name = "Dictionary?",Category = "Group"}}
 					}
+				},
+				{
+					Capabilities = {"DynamicGeneration","Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "request",Type = {Name = "Dictionary",Category = "Group"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "StartModelGenerationAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
 					ReturnType = {Name = "bool",Category = "Primitive"},
@@ -39324,6 +40878,17 @@ return {
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
 				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"Chat"},Read = {"UI","Chat"}},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "Appearance",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ShowAvatars",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "TextChannel",Category = "Class"},
 					Capabilities = {Write = {"Chat"},Read = {"UI","Chat"}},
 					ThreadSafety = "ReadSafe",
@@ -39489,6 +41054,18 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "InternalVideoUsage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"Audio","UI","InternalTest"}},
+					Tags = {"Hidden"},
+					ThreadSafety = "ReadSafe",
+					Default = "Default",
+					Category = "Video",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "InternalVideoUsageLabel",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -44090,17 +45667,6 @@ return {
 				{
 					ReturnType = {Name = "string",Category = "Primitive"},
 					Capabilities = {"Network"},
-					Name = "GetDocumentationUrl",
-					MemberType = "Function",
-					Security = "RobloxScriptSecurity",
-					ThreadSafety = "Unsafe",
-					Parameters = {
-						{Name = "partialUrl",Type = {Name = "string",Category = "Primitive"}}
-					}
-				},
-				{
-					ReturnType = {Name = "string",Category = "Primitive"},
-					Capabilities = {"Network"},
 					Name = "GetAsync",
 					Tags = {"Yields"},
 					MemberType = "Function",
@@ -44398,10 +45964,11 @@ return {
 				},
 				{
 					ReturnType = {Name = "Secret",Category = "DataType"},
-					MemberType = "Function",
+					Capabilities = {"PluginOrOpenCloud"},
 					Name = "RequestAccessTokenScopesAsync",
 					Tags = {"Yields"},
-					Security = "LocalUserSecurity",
+					MemberType = "Function",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "requiredScopes",Type = {Name = "Array",Category = "Group"}}
@@ -49132,6 +50699,18 @@ return {
 				{
 					ValueType = {Name = "float",Category = "Primitive"},
 					Capabilities = {Read = {"Input"}},
+					Tags = {"Hidden","NotReplicated","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0.200000003",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "ReleasedThresholdStorage",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Read = {"Input"}},
 					ThreadSafety = "ReadSafe",
 					Default = "1",
 					Category = "Behavior",
@@ -49250,6 +50829,15 @@ return {
 					Parameters = {
 						{Name = "state",Type = {Name = "Variant",Category = "Group"}}
 					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Input"},
+					Name = "Recalibrate",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
 				}
 			},
 			Name = "InputBinding"
@@ -49322,6 +50910,40 @@ return {
 				}
 			},
 			Name = "InputContext"
+		},
+		{
+			Name = "InputDebugService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetDeviceStates",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetDevices",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "SetDeviceMonitoringEnabled",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Instance"
 		},
 		{
 			Name = "InputObject",
@@ -49773,6 +51395,48 @@ return {
 					}
 				},
 				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instance",Type = {Name = "Instance",Category = "Class"}},
+						{Type = {Name = "SyncConflictResolution",Category = "Enum"},Default = "Abort",Name = "conflictResolution"}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "ResumeSyncAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instance",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "SyncConflictResolution",Category = "Enum"},Default = "Abort",Name = "conflictResolution"}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "StartSyncAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instance",Type = {Name = "Instance",Category = "Class"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "StopSyncAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
 					MemberType = "Event",
 					Name = "StatusChanged",
 					Security = "PluginSecurity",
@@ -49801,9 +51465,10 @@ return {
 			Members = {
 				{
 					ReturnType = {Name = "ScopedInstanceIdentity?",Category = "DataType"},
-					MemberType = "Function",
+					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetIdentity",
-					Security = "RobloxScriptSecurity",
+					MemberType = "Function",
+					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
@@ -50796,6 +52461,17 @@ return {
 					Capabilities = {Read = {"Environment"}},
 					ThreadSafety = "ReadSafe",
 					Default = "1",
+					Category = "Ambient Occlusion",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AmbientOcclusionIntensity",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Read = {"Environment"}},
+					ThreadSafety = "ReadSafe",
+					Default = "1",
 					Category = "Appearance",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
@@ -51023,7 +52699,7 @@ return {
 						{ThreadSafety = "Unknown",PreferredDescriptorName = "LightingStyle"}
 					},
 					ThreadSafety = "ReadSafe",
-					Default = "Future",
+					Default = "Compatibility",
 					Category = "Appearance",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
@@ -51124,6 +52800,150 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "skyChanged",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "LinkedInstanceService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetLinkedInstances",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "source",Type = {Name = "Content",Category = "DataType"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "DataModelDiff",Category = "Class"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetOverrides",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "IsLinked",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instance",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "Unlink",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "root",Type = {Name = "Instance",Category = "Class"}}
+					}
+				},
+				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "root",Type = {Name = "Instance",Category = "Class"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					},
+					ReturnType = {Name = "Content",Category = "DataType"},
+					Name = "PublishToAssetAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "RevertAttributeOverridesAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "identities",Type = {Name = "Array",Category = "Group"}},
+						{Name = "attributeNames",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "RevertInstanceOverridesAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "identities",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "RevertPackageOverridesAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "packageRoots",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "RevertPropertyOverridesAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "identities",Type = {Name = "Array",Category = "Group"}},
+						{Name = "propertyNames",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "OverrideStateChanged",
+					MemberType = "Event",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}},
+						{Name = "changeType",Type = {Name = "DataModelChangeType",Category = "Enum"}},
+						{Name = "propertyNames",Type = {Name = "Array",Category = "Group"}}
+					}
+				},
+				{
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "OverridesCleared",
+					MemberType = "Event",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "scopeRoot",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "identity",Type = {Name = "ScopedInstanceIdentity",Category = "DataType"}}
 					}
 				}
 			},
@@ -51465,6 +53285,26 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "instance",Type = {Name = "Instance",Category = "Class"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "LoadedFileService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					MemberType = "Function",
+					Name = "CompressImageAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "loadedFile",Type = {Name = "LoadedFile",Category = "Class"}},
+						{Name = "options",Type = {Name = "Dictionary",Category = "Group"}}
 					}
 				}
 			},
@@ -52274,6 +54114,17 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "Vector3",Category = "DataType"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "1, 1, 1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "NormalizationScale",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
 					ValueType = {Name = "SlimAnimationDataEntity",Category = "Class"},
 					MemberType = "Property",
 					Tags = {"Hidden","NotScriptable"},
@@ -52782,6 +54633,17 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = false,CanLoad = false},
 					Name = "SandboxedSource",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotReplicated","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "ScriptFlags",
 					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
 				},
 				{
@@ -54707,6 +56569,15 @@ return {
 				},
 				{MemberType = "Event",Name = "PromptRobuxTransferSubscriptionUpsellRequested",Security = "RobloxScriptSecurity",ThreadSafety = "Unsafe",Parameters = {}},
 				{
+					MemberType = "Event",
+					Name = "PromptRobuxTransferSubscriptionUpsellRequestedV2",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "failureReason",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
 					Capabilities = {"PromptExternalPurchase"},
 					Name = "PromptSubscriptionPurchaseFinished",
 					MemberType = "Event",
@@ -55450,6 +57321,18 @@ return {
 					Parameters = {
 						{Name = "baseMaterial",Type = {Name = "Material",Category = "Enum"}},
 						{Name = "materialVariant",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Material","PluginOrOpenCloud"},
+					Name = "SetUse2022Materials",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
 					}
 				},
 				{
@@ -56758,6 +58641,14 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {{Name = "model",Type = {Name = "Model",Category = "Class"}}}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetSlimEligibilityProblems",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {{Name = "model",Type = {Name = "Model",Category = "Class"}}}
 				}
 			},
 			Superclass = "Instance"
@@ -57267,6 +59158,473 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "dataModelSession",Type = {Name = "Instance",Category = "Class"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			MemoryCategory = "Instances",
+			Superclass = "Instance",
+			Members = {
+				{
+					ValueType = {Name = "CFrame",Category = "DataType"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "CFrame",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "true",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Enabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NavigationGenerationScope",Category = "Enum"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "All",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "GenerationScope",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Vector3",Category = "DataType"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "0, 0, 0",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "Position",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "200",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Radius",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "CFrame",Category = "DataType"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "WorldCFrame",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Vector3",Category = "DataType"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "0, 0, 0",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "WorldPosition",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "AddNavigationMeshConfiguration",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "configuration",Type = {Name = "NavigationMeshConfiguration",Category = "Class"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "RemoveNavigationMeshConfiguration",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "configuration",Type = {Name = "NavigationMeshConfiguration",Category = "Class"}}
+					}
+				}
+			},
+			Name = "NavigationGenerator"
+		},
+		{
+			MemoryCategory = "Instances",
+			Superclass = "Instance",
+			Members = {
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "true",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Bidirectional",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Attachment",Category = "Class"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "EndAttachment",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "Jump",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Label",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Attachment",Category = "Class"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "StartAttachment",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "Jump",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "TraversalType",
+					Security = {Write = "None",Read = "None"}
+				}
+			},
+			Name = "NavigationLink"
+		},
+		{
+			MemoryCategory = "Instances",
+			Superclass = "Instance",
+			Members = {
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "5",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AgentHeight",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "45.5",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AgentMaxSlopeAngle",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "2",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AgentMaxStepHeight",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "1.5",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AgentRadius",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "SupportedMaterials",
+					Security = {Write = "None",Read = "None"}
+				}
+			},
+			Name = "NavigationMeshConfiguration"
+		},
+		{
+			MemoryCategory = "Instances",
+			Superclass = "Instance",
+			Members = {
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "ClearanceScale",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Label",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NavigationModifierMode",Category = "Enum"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "Obstacle",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Mode",
+					Security = {Write = "None",Read = "None"}
+				}
+			},
+			Name = "NavigationModifier"
+		},
+		{
+			Name = "NavigationPathFollower",
+			Tags = {"NotCreatable","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AutoGenerateNavigation",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NavigationPathFollowerStatus",Category = "Enum"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "Status",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "AllowAllTraversalTypes",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "EnterLink",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "ExitLink",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Vector3?",Category = "DataType"},
+					Capabilities = {"InternalTest"},
+					Name = "GetNextPosition",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Dictionary?",Category = "Group"},
+					Capabilities = {"InternalTest"},
+					Name = "GetNextWaypoint",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Dictionary?",Category = "Group"},
+					Capabilities = {"InternalTest"},
+					Name = "GetPreviousWaypoint",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "Reset",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "SetAllowedTraversalTypes",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {{Name = "types",Type = {Name = "Array",Category = "Group"}}}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "SetCosts",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "costs",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "SetDestination",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "destination",Type = {Name = "Vector3",Category = "DataType"}},
+						{Type = {Name = "float",Category = "Primitive"},Default = "0",Name = "arrivalRadius"}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "Update",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "position",Type = {Name = "Vector3",Category = "DataType"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "NavigationService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "NavigationPathFollower",Category = "Class"},
+					Capabilities = {"InternalTest"},
+					Name = "CreatePathFollower",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "Vector3?",Category = "DataType"},
+					Capabilities = {"InternalTest"},
+					Name = "ProjectToNavMesh",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "position",Type = {Name = "Vector3",Category = "DataType"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "Vector3?",Category = "DataType"},
+					Capabilities = {"InternalTest"},
+					Name = "SnapToNavMesh",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "position",Type = {Name = "Vector3",Category = "DataType"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"InternalTest"},
+					Name = "FindPathAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "start",Type = {Name = "Vector3",Category = "DataType"}},
+						{Name = "destination",Type = {Name = "Vector3",Category = "DataType"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
 					}
 				}
 			},
@@ -60156,6 +62514,18 @@ return {
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
 				{
+					ValueType = {Name = "BinaryString",Category = "DataType"},
+					Capabilities = {Read = {"Environment"}},
+					Tags = {"Hidden","NotReplicated","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "TerrainDelta",
+					Security = {Write = "None",Read = "RobloxSecurity"}
+				},
+				{
 					ValueType = {Name = "AssetContentMap",Category = "DataType"},
 					Capabilities = {Read = {"Environment"}},
 					Tags = {"Hidden","NotReplicated","NotScriptable"},
@@ -60223,6 +62593,17 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Environment"},
+					Name = "AnnounceExpandedTerrainRestart",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "disconnectAt",Type = {Name = "double",Category = "Primitive"}}
+					}
+				},
+				{
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {"Environment"},
 					Name = "AutowedgeCell",
@@ -60248,6 +62629,15 @@ return {
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {"Environment"},
 					Name = "CanSmoothVoxelsBeUpgraded",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Environment"},
+					Name = "CancelExpandedTerrainRestart",
 					MemberType = "Function",
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
@@ -60950,13 +63340,54 @@ return {
 				},
 				{
 					Capabilities = {"Environment"},
+					Name = "ExpandedTerrainRestartAnnounced",
+					MemberType = "Event",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestedByUserId",Type = {Name = "int64",Category = "Primitive"}},
+						{Name = "requestedByName",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "disconnectAt",Type = {Name = "double",Category = "Primitive"}}
+					}
+				},
+				{
+					Capabilities = {"Environment"},
+					Name = "ExpandedTerrainRestartCancelled",
+					MemberType = "Event",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "requestedByUserId",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					Capabilities = {"Environment"},
 					Name = "GridBackendReloadRequired",
 					MemberType = "Event",
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "wouldUseNewGrid",Type = {Name = "bool",Category = "Primitive"}}
+						{Name = "wouldUseNewGrid",Type = {Name = "bool",Category = "Primitive"}},
+						{Name = "previousExpandedTerrain",Type = {Name = "RolloutState",Category = "Enum"}}
 					}
+				},
+				{
+					Capabilities = {"Environment"},
+					Name = "ServerExpandedTerrainRestartAnnouncementRequested",
+					MemberType = "Event",
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "disconnectAt",Type = {Name = "double",Category = "Primitive"}}
+					}
+				},
+				{
+					Capabilities = {"Environment"},
+					Name = "ServerExpandedTerrainRestartCancellationRequested",
+					MemberType = "Event",
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
 				}
 			},
 			Superclass = "BasePart"
@@ -62414,6 +64845,17 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = true},
 					Name = "SlimHash",
+					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
+				},
+				{
+					ValueType = {Name = "SharedString",Category = "DataType"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotReplicated","NotScriptable"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					Name = "SlimNormalizationData",
 					Security = {Write = "RobloxSecurity",Read = "RobloxSecurity"}
 				},
 				{
@@ -64226,17 +66668,6 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
-					ValueType = {Name = "ReplicateInstanceDestroySetting",Category = "Enum"},
-					MemberType = "Property",
-					Tags = {"NotScriptable"},
-					ThreadSafety = "ReadSafe",
-					Default = "__api_dump_class_not_creatable__",
-					Category = "Behavior",
-					Serialization = {CanSave = true,CanLoad = true},
-					Name = "ReplicateInstanceDestroySetting",
-					Security = {Write = "None",Read = "None"}
-				},
-				{
 					ValueType = {Name = "ReplicationMode",Category = "Enum"},
 					Capabilities = {Write = {"PluginOrOpenCloud"},Read = {"PluginOrOpenCloud"}},
 					ThreadSafety = "ReadSafe",
@@ -65356,6 +67787,28 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "Appearance",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AlphaErosion",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "BaseWarpStrength",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "float",Category = "Primitive"},
 					Capabilities = {Read = {"Basic"}},
 					ThreadSafety = "ReadSafe",
@@ -65375,6 +67828,105 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "Color",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Content",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailContent",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailEnabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailRotSpeed",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailRotation",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailScrollSpeedX",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailScrollSpeedY",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailSize",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailSquash",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailWarpStrength",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -65758,6 +68310,94 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "Content",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpContent",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpEnabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpRotSpeed",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpRotation",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpScrollSpeedX",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpScrollSpeedY",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpSize",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpSquash",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {Read = {"Basic"}},
 					ThreadSafety = "ReadSafe",
@@ -65834,9 +68474,8 @@ return {
 			Name = "ParticleEmitter"
 		},
 		{
-			Name = "ParticleEmitter2D",
-			Tags = {"NotBrowsable"},
 			MemoryCategory = "Instances",
+			Superclass = "Instance",
 			Members = {
 				{
 					ValueType = {Name = "Vector2",Category = "DataType"},
@@ -65847,6 +68486,30 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "Acceleration",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "Appearance",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "AlphaErosion",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "BaseWarpStrength",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -65880,6 +68543,114 @@ return {
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "Color",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "Content",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailContent",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailEnabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailRotSpeed",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailRotation",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailScrollSpeedX",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailScrollSpeedY",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailSize",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterDetail",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailSquash",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DetailWarpStrength",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -66169,6 +68940,102 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "Content",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_no_string_value__",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpContent",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpEnabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpRotSpeed",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpRotation",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpScrollSpeedX",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpScrollSpeedY",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 1 0 1 1 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpSize",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "NumberSequence",Category = "DataType"},
+					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
+					Tags = {"NotBrowsable"},
+					ThreadSafety = "ReadSafe",
+					Default = "0 0 0 1 0 0 ",
+					Category = "EmitterWarp",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "WarpSquash",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "int",Category = "Primitive"},
 					Capabilities = {Write = {"Basic"},Read = {"Basic"}},
 					ThreadSafety = "ReadSafe",
@@ -66231,7 +69098,7 @@ return {
 					}
 				}
 			},
-			Superclass = "Instance"
+			Name = "ParticleEmitter2D"
 		},
 		{
 			Name = "PartyEmulatorService",
@@ -66902,7 +69769,38 @@ return {
 						{Name = "assetId",Type = {Name = "string",Category = "Primitive"}},
 						{Name = "permissions",Type = {Name = "Array",Category = "Group"}}
 					}
-				}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetAgentFileAccessGrantsAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetFileAccessGrantsAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "RemoveFileAccessGrantAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{MemberType = "Event",Name = "PermissionsChanged",Security = "RobloxScriptSecurity",ThreadSafety = "Unsafe",Parameters = {}}
 			},
 			Superclass = "Instance"
 		},
@@ -67425,6 +70323,16 @@ return {
 					MemberType = "Property",
 					Default = "__api_dump_skipped_class__",
 					Category = "Display",
+					Name = "CollisionGeomColorByMemory",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "__api_dump_skipped_class__",
+					Category = "Display",
 					Name = "CollisionGeomDrawOriginalParts",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
@@ -67806,6 +70714,176 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomBodyTypeScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomHeadScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomHeight",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomHeightScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomProportionsScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "NumberRange",Category = "DataType"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetCustomWidthScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableClimbing",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableCrouching",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableFallingDown",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableGettingUp",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableJumping",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableRunning",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableSitting",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableSprinting",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableSwimming",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetEnableTurning",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "AvatarSettingsHitAndTouchDetectionMode",Category = "Enum"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "GetHitAndTouchDetectionMode",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "Variant",Category = "Group"},
 					Capabilities = {"PluginOrOpenCloud"},
 					Name = "GetRolloutState",
@@ -67814,6 +70892,223 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "rolloutName",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "PublishToExperience",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomBodyTypeScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomHeadScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomHeight",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomHeightScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomProportionsScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetCustomWidthScale",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "value",Type = {Name = "NumberRange",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableClimbing",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableCrouching",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableFallingDown",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableGettingUp",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableJumping",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableRunning",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableSitting",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableSprinting",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableSwimming",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetEnableTurning",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "SetHitAndTouchDetectionMode",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{
+							Name = "hitAndTouchDetectionMode",
+							Type = {Name = "AvatarSettingsHitAndTouchDetectionMode",Category = "Enum"}
+						}
 					}
 				},
 				{
@@ -68632,6 +71927,17 @@ return {
 					MemberType = "Property",
 					Name = "PlatformName",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "PlayerPresence",Category = "Enum"},
+					Capabilities = {Read = {"Players"}},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_skipped_class__",
+					Category = "Data",
+					Serialization = {CanSave = false,CanLoad = false},
+					MemberType = "Property",
+					Name = "Presence",
+					Security = {Write = "RobloxSecurity",Read = "None"}
 				},
 				{
 					ValueType = {Name = "BinaryString",Category = "DataType"},
@@ -69828,7 +73134,11 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Players"},
 					Name = "LoadCharacterBlocking",
-					Tags = {"Yields"},
+					Tags = {
+						"Yields",
+						"Deprecated",
+						{ThreadSafety = "Unknown",PreferredDescriptorName = "LoadCharacterAsync"}
+					},
 					MemberType = "Function",
 					Security = "LocalUserSecurity",
 					ThreadSafety = "Unsafe",
@@ -69990,6 +73300,15 @@ return {
 				},
 				{
 					Capabilities = {"Players"},
+					Name = "ClientLoaded",
+					Tags = {"Hidden"},
+					MemberType = "Event",
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					Capabilities = {"Players"},
 					Name = "CloudEditSelectionChanged",
 					MemberType = "Event",
 					Security = "RobloxScriptSecurity",
@@ -70040,6 +73359,17 @@ return {
 				},
 				{
 					Capabilities = {"Players"},
+					Name = "InitialSpawnPredicted",
+					Tags = {"Hidden"},
+					MemberType = "Event",
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "spawnCFrame",Type = {Name = "CFrame",Category = "DataType"}}
+					}
+				},
+				{
+					Capabilities = {"Players"},
 					Name = "InstancePinned",
 					MemberType = "Event",
 					Security = "RobloxScriptSecurity",
@@ -70059,6 +73389,15 @@ return {
 						{Name = "uniqueIdString",Type = {Name = "string",Category = "Primitive"}},
 						{Name = "depth",Type = {Name = "int",Category = "Primitive"}}
 					}
+				},
+				{
+					Capabilities = {"Players"},
+					Name = "JoinAdFinished",
+					Tags = {"Hidden"},
+					MemberType = "Event",
+					Security = "RobloxSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
 				},
 				{
 					Capabilities = {"Players"},
@@ -70418,6 +73757,17 @@ return {
 					Default = "false",
 					Category = "Behavior",
 					Serialization = {CanSave = true,CanLoad = true},
+					Name = "PrerollAdEnabled",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Tags = {"Hidden","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "Behavior",
+					Serialization = {CanSave = true,CanLoad = true},
 					Name = "PseudolocalizationEnabled",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
@@ -70490,6 +73840,47 @@ return {
 						{Name = "playerHydrationBlob",Type = {Name = "string",Category = "Primitive"}},
 						{Name = "playerHydrationSignature",Type = {Name = "string",Category = "Primitive"}}
 					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "PlayerRole",
+			Tags = {"NotBrowsable"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ValueType = {Name = "Color3",Category = "DataType"},
+					Capabilities = {Write = {"Chat"},Read = {"Chat"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0.223529, 0.231373, 0.239216",
+					Category = "Appearance",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Color",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					Capabilities = {Write = {"Chat"},Read = {"Chat"}},
+					ThreadSafety = "ReadSafe",
+					Default = "0",
+					Category = "Behavior",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Priority",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"PluginOrOpenCloud"},Read = {"Chat"}},
+					ThreadSafety = "ReadSafe",
+					Default = "",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "Text",
+					Security = {Write = "None",Read = "None"}
 				}
 			},
 			Superclass = "Instance"
@@ -70973,6 +74364,15 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"Players"},
+					Name = "IsAdPlaying",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Players"},
 					Name = "ReportAbuse",
@@ -71359,6 +74759,16 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "config",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
+					Capabilities = {"Players"},
+					Name = "AdPlayingChanged",
+					MemberType = "Event",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "isAdPlaying",Type = {Name = "bool",Category = "Primitive"}}
 					}
 				},
 				{
@@ -72083,6 +75493,17 @@ return {
 					}
 				},
 				{
+					ReturnType = {Name = "Variant",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetSettingAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "key",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
 					ReturnType = {Name = "Instance",Category = "Class"},
 					MemberType = "Function",
 					Name = "ImportFbxAnimation",
@@ -72182,6 +75603,18 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "suggestedFileName"}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "SetSettingAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "key",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "value",Type = {Name = "Variant",Category = "Group"}}
 					}
 				},
 				{MemberType = "Event",Name = "Deactivation",Security = "PluginSecurity",ThreadSafety = "Unsafe",Parameters = {}},
@@ -72382,7 +75815,67 @@ return {
 			},
 			Superclass = "Instance"
 		},
-		{Name = "PluginDebugService",Tags = {"NotCreatable","Service","NotReplicated"},MemoryCategory = "Instances",Members = {},Superclass = "Instance"},
+		{
+			Name = "PluginDebugService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "DebugPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "DiscardPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "ReloadPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "expectedRevision",Type = {Name = "string?",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Tuple",Category = "Group"},
+					Name = "SavePluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				}
+			},
+			Superclass = "Instance"
+		},
 		{
 			Name = "PluginDragEvent",
 			Tags = {"NotCreatable","NotReplicated"},
@@ -72660,6 +76153,113 @@ return {
 					Parameters = {
 						{Name = "pluginName",Type = {Name = "string",Category = "Primitive"}}
 					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "PluginService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "CreatePluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "expectedRevision",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "DeleteLocalPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Name = "GetLocalPluginRevisionAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "assetId",Type = {Name = "int64",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "InstallCloudPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {},
+					ReturnType = {Name = "Array",Category = "Group"},
+					Name = "ListBuiltInPluginsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {},
+					ReturnType = {Name = "Array",Category = "Group"},
+					Name = "ListCloudPluginsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {},
+					ReturnType = {Name = "Array",Category = "Group"},
+					Name = "ListLocalPluginsAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginId",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "UninstallCloudPluginAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				}
 			},
 			Superclass = "Instance"
@@ -73609,6 +77209,17 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Read = {"UI","Input"}},
+					ThreadSafety = "ReadSafe",
+					Default = "Default",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "CollisionGroup",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {Read = {"UI","Input"}},
 					ThreadSafety = "ReadSafe",
@@ -74115,6 +77726,71 @@ return {
 					Parameters = {
 						{Name = "instance",Type = {Name = "Instance",Category = "Class"}}
 					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "QueueMessage",
+			Tags = {"NotCreatable","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"DataStore"},Read = {"DataStore"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "Id",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Write = {"DataStore"},Read = {"DataStore"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "IsFinalDelivery",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"DataStore"},Read = {"DataStore"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "Key",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int64",Category = "Primitive"},
+					Capabilities = {Write = {"DataStore"},Read = {"DataStore"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "PublishedAt",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ReturnType = {Name = "Variant",Category = "Group"},
+					Capabilities = {"DataStore"},
+					Name = "GetValue",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
 				}
 			},
 			Superclass = "Instance"
@@ -76436,7 +80112,7 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "function",Type = {Name = "Function",Category = "DataType"}},
-						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz30",Name = "frequency"},
+						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz60",Name = "frequency"},
 						{Type = {Name = "int",Category = "Primitive"},Default = "2000",Name = "priority"}
 					}
 				},
@@ -76449,7 +80125,7 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "function",Type = {Name = "Function",Category = "DataType"}},
-						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz30",Name = "frequency"},
+						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz60",Name = "frequency"},
 						{Type = {Name = "int",Category = "Primitive"},Default = "2000",Name = "priority"}
 					}
 				},
@@ -76475,7 +80151,7 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "function",Type = {Name = "Function",Category = "DataType"}},
-						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz30",Name = "frequency"},
+						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz60",Name = "frequency"},
 						{Type = {Name = "int",Category = "Primitive"},Default = "2000",Name = "priority"}
 					}
 				},
@@ -76488,7 +80164,7 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "function",Type = {Name = "Function",Category = "DataType"}},
-						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz30",Name = "frequency"},
+						{Type = {Name = "StepFrequency",Category = "Enum"},Default = "Hz60",Name = "frequency"},
 						{Type = {Name = "int",Category = "Primitive"},Default = "2000",Name = "priority"}
 					}
 				},
@@ -76530,6 +80206,15 @@ return {
 					Parameters = {
 						{Name = "context",Type = {Name = "Instance",Category = "Class"}}
 					}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Capabilities = {"Basic"},
+					Name = "GetRobloxArchitecture",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
 				},
 				{
 					ReturnType = {Name = "string",Category = "Primitive"},
@@ -77888,6 +81573,71 @@ return {
 			Superclass = "Instance"
 		},
 		{
+			Name = "ScriptDiagnosticsService",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "GetActiveDocumentUri",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetDiagnostics",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "OpenDiagnostic",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "uri",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "diagnosticIndex",Type = {Name = "int",Category = "Primitive"}},
+						{Type = {Name = "bool",Category = "Primitive"},Default = "false",Name = "tempTab"}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "OpenDiagnosticLink",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "uri",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "diagnosticIndex",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "ActiveDocumentChanged",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "uri",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "DiagnosticsChanged",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "updates",Type = {Name = "Array",Category = "Group"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
 			Name = "ScriptDocument",
 			Tags = {"NotCreatable","NotReplicated"},
 			MemoryCategory = "Instances",
@@ -78291,6 +82041,18 @@ return {
 						{Name = "startCharacter",Type = {Name = "int",Category = "Primitive"}},
 						{Name = "endLine",Type = {Name = "int",Category = "Primitive"}},
 						{Name = "endCharacter",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Tuple",Category = "Group"},
+					MemberType = "Function",
+					Name = "OpenContentMapTextAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
 					}
 				},
 				{
@@ -79116,9 +82878,8 @@ return {
 			Members = {
 				{
 					ReturnType = {Name = "Variant",Category = "Group"},
-					Capabilities = {"PluginOrOpenCloud"},
-					Name = "DeserializeValue",
 					MemberType = "Function",
+					Name = "DeserializeValue",
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
@@ -79128,9 +82889,9 @@ return {
 				},
 				{
 					ReturnType = {Name = "buffer",Category = "DataType"},
-					Capabilities = {"PluginOrOpenCloud"},
-					Name = "SerializeValue",
 					MemberType = "Function",
+					Name = "SerializeValue",
+					Tags = {"CustomLuaState"},
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
@@ -79148,6 +82909,20 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "buffer",Type = {Name = "buffer",Category = "DataType"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Capabilities = {"PluginOrOpenCloud"},
+					Name = "ExportContentToBufferAsync",
+					Tags = {"Yields"},
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "instances",Type = {Name = "Instances",Category = "DataType"}},
+						{Name = "format",Type = {Name = "ContentExportFormat",Category = "Enum"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "params"}
 					}
 				},
 				{
@@ -79749,6 +83524,14 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "int64",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "GetVipServerNumericId",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "IsContentLoaded",
@@ -79956,6 +83739,16 @@ return {
 					Parameters = {}
 				},
 				{
+					Capabilities = {"Basic"},
+					Name = "ClientMemoryPressureChanged",
+					MemberType = "Event",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "level",Type = {Name = "MemoryPressure",Category = "Enum"}}
+					}
+				},
+				{
 					MemberType = "Event",
 					Name = "GraphicsQualityChangeRequest",
 					Security = "None",
@@ -80084,7 +83877,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "overrides",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "overrides",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "bool",Category = "Primitive"},Default = "false",Name = "applyFlagsDangerous"}
 					}
 				}
 			},
@@ -81074,6 +84868,7 @@ return {
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Social"},
 					Name = "PromptPhoneBook",
+					Tags = {"Deprecated"},
 					MemberType = "Function",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -81154,7 +84949,7 @@ return {
 					ReturnType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {"Social"},
 					Name = "CanSendCallInviteAsync",
-					Tags = {"Yields"},
+					Tags = {"Yields","Deprecated"},
 					MemberType = "Function",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -81288,6 +85083,7 @@ return {
 				{
 					Capabilities = {"Social"},
 					Name = "CallInviteStateChanged",
+					Tags = {"Deprecated"},
 					MemberType = "Event",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -81331,6 +85127,7 @@ return {
 				{
 					Capabilities = {"Social"},
 					Name = "PhoneBookPromptClosed",
+					Tags = {"Deprecated"},
 					MemberType = "Event",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -81405,7 +85202,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "feedbackType",Type = {Name = "FeedbackType",Category = "Enum"}}
+						{Name = "feedbackType",Type = {Name = "FeedbackType",Category = "Enum"}},
+						{Name = "promptOptions",Type = {Name = "Dictionary?",Category = "Group"}}
 					}
 				},
 				{
@@ -81441,6 +85239,7 @@ return {
 					ReturnType = {Name = "Instance",Category = "Class"},
 					Capabilities = {"Social"},
 					Name = "OnCallInviteInvoked",
+					Tags = {"Deprecated"},
 					MemberType = "Callback",
 					Security = "None",
 					ThreadSafety = "Unsafe",
@@ -81453,7 +85252,7 @@ return {
 			Superclass = "Instance"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -82553,7 +86352,7 @@ return {
 			Name = "TremoloSoundEffect"
 		},
 		{
-			MemoryCategory = "Internal",
+			MemoryCategory = "Instances",
 			Superclass = "Instance",
 			Members = {
 				{
@@ -82573,7 +86372,7 @@ return {
 		{
 			Name = "SoundService",
 			Tags = {"NotCreatable","Service"},
-			MemoryCategory = "Instances",
+			MemoryCategory = "Internal",
 			Members = {
 				{
 					ValueType = {Name = "bool",Category = "Primitive"},
@@ -83140,7 +86939,7 @@ return {
 			},
 			Superclass = "Instance"
 		},
-		{Name = "SoundShimService",Tags = {"NotCreatable","Service","NotReplicated"},MemoryCategory = "Instances",Members = {},Superclass = "Instance"},
+		{Name = "SoundShimService",Tags = {"NotCreatable","Service","NotReplicated"},MemoryCategory = "Internal",Members = {},Superclass = "Instance"},
 		{
 			MemoryCategory = "Instances",
 			Superclass = "Instance",
@@ -83352,7 +87151,7 @@ return {
 					Security = "None",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "data",Type = {Name = "Variant",Category = "Group"}},
+						{Name = "messageValue",Type = {Name = "Variant",Category = "Group"}},
 						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "messageKey"}
 					}
 				},
@@ -83976,6 +87775,28 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ReturnType = {Name = "LoadCharacterLayeredClothing",Category = "Enum"},
+					Capabilities = {"Players","PluginOrOpenCloud"},
+					Name = "GetLoadCharacterLayeredClothing",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"Players","PluginOrOpenCloud"},
+					Name = "SetLoadCharacterLayeredClothing",
+					MemberType = "Function",
+					ReleaseState = "Ephemeral",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "mode",Type = {Name = "LoadCharacterLayeredClothing",Category = "Enum"}}
+					}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					Capabilities = {"Players"},
 					Name = "ClearDefaults",
@@ -84591,6 +88412,16 @@ return {
 					ValueType = {Name = "bool",Category = "Primitive"},
 					MemberType = "Property",
 					Default = "__api_dump_skipped_class__",
+					Category = "Advanced",
+					Name = "Allow Local Plugins To Create Assets",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "__api_dump_skipped_class__",
 					Category = "General",
 					Name = "Always Save Script Changes",
 					Serialization = {CanSave = true,CanLoad = true},
@@ -84833,6 +88664,27 @@ return {
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
 				},
 				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "__api_dump_skipped_class__",
+					Category = "Camera",
+					Name = "CameraLogarithmicZoom",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "StudioCameraMode",Category = "Enum"},
+					MemberType = "Property",
+					Tags = {"NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_skipped_class__",
+					Category = "Camera",
+					Serialization = {CanSave = false,CanLoad = false},
+					Name = "CameraMode",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
 					ValueType = {Name = "float",Category = "Primitive"},
 					MemberType = "Property",
 					Default = "__api_dump_skipped_class__",
@@ -84898,6 +88750,16 @@ return {
 					Default = "__api_dump_skipped_class__",
 					Category = "Camera",
 					Name = "CameraTweenFocus",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
+				},
+				{
+					ValueType = {Name = "float",Category = "Primitive"},
+					MemberType = "Property",
+					Default = "__api_dump_skipped_class__",
+					Category = "Camera",
+					Name = "CameraZoomStep",
 					Serialization = {CanSave = true,CanLoad = true},
 					ThreadSafety = "ReadSafe",
 					Security = {Write = "RobloxScriptSecurity",Read = "RobloxScriptSecurity"}
@@ -87431,6 +91293,19 @@ return {
 					Parameters = {}
 				},
 				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "simulatorName",Type = {Name = "string",Category = "Primitive"}}
+					},
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					Name = "GetSimulatorStateAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "RemoveDeviceAsync",
@@ -87496,6 +91371,21 @@ return {
 					Parameters = {
 						{Name = "mode",Type = {Name = "DeviceSimulatorScalingMode",Category = "Enum"}}
 					}
+				},
+				{
+					Capabilities = {"Assistant"},
+					Tags = {"Yields"},
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "simulatorName",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "controlId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "value",Type = {Name = "Variant",Category = "Group"}}
+					},
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Name = "SetSimulatorControlAsync",
+					ReleaseState = "Ephemeral",
+					MemberType = "Function",
+					Security = "None"
 				},
 				{
 					ReturnType = {Name = "null",Category = "Primitive"},
@@ -88207,6 +92097,32 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "string?",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "PromptAccessDirectoryAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "mountDir",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "Array?",Category = "Group"},
+					MemberType = "Function",
+					Name = "PromptAccessFilesAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "reason",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "mountDir",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
 					ReturnType = {Name = "Instance",Category = "Class"},
 					MemberType = "Function",
 					Name = "PromptImportFile",
@@ -88268,6 +92184,15 @@ return {
 					Parameters = {
 						{Name = "assetId",Type = {Name = "int64",Category = "Primitive"}},
 						{Name = "assetVersionId",Type = {Name = "int64",Category = "Primitive"}}
+					}
+				},
+				{
+					MemberType = "Event",
+					Name = "AccessRevoked",
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
 					}
 				},
 				{
@@ -90939,6 +94864,18 @@ return {
 					}
 				},
 				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "RegisterRunner",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "name",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "runner",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
 					ReturnType = {Name = "TestSuite",Category = "Class"},
 					MemberType = "Function",
 					Name = "RegisterSuite",
@@ -91382,7 +95319,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "message",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "message",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -91395,7 +95333,8 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "message",Type = {Name = "string",Category = "Primitive"}},
-						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "metadata"}
+						{Type = {Name = "string",Category = "Primitive"},Default = "",Name = "metadata"},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -91407,7 +95346,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "presetId",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "presetId",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -91465,11 +95405,33 @@ return {
 					ValueType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {Read = {"Chat"}},
 					ThreadSafety = "ReadSafe",
+					Default = "false",
+					Category = "Behavior",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "DeliverMessage",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {Read = {"Chat"}},
+					ThreadSafety = "ReadSafe",
 					Default = "true",
 					Category = "Behavior",
 					Serialization = {CanSave = true,CanLoad = true},
 					MemberType = "Property",
 					Name = "Enabled",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "TextChatCommandMatchMode",Category = "Enum"},
+					Capabilities = {Read = {"Chat"}},
+					ThreadSafety = "ReadSafe",
+					Default = "StartsWith",
+					Category = "Behavior",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "MatchMode",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -93140,7 +97102,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "text",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "text",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -93153,7 +97116,8 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "text",Type = {Name = "string",Category = "Primitive"}},
-						{Name = "metadata",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "metadata",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -93165,7 +97129,8 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {
-						{Name = "presetId",Type = {Name = "string",Category = "Primitive"}}
+						{Name = "presetId",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "telemetryData"}
 					}
 				},
 				{
@@ -94829,6 +98794,19 @@ return {
 						{Name = "alpha",Type = {Name = "float",Category = "Primitive"}},
 						{Name = "easingStyle",Type = {Name = "EasingStyle",Category = "Enum"}},
 						{Name = "easingDirection",Type = {Name = "EasingDirection",Category = "Enum"}}
+					}
+				},
+				{
+					ReturnType = {Name = "float",Category = "Primitive"},
+					Capabilities = {"Basic"},
+					Name = "GetValueFromTweenInfo",
+					MemberType = "Function",
+					Security = "RobloxScriptSecurity",
+					SimulationAccess = true,
+					ThreadSafety = "Safe",
+					Parameters = {
+						{Name = "tweenInfo",Type = {Name = "TweenInfo",Category = "DataType"}},
+						{Name = "alpha",Type = {Name = "float",Category = "Primitive"}}
 					}
 				},
 				{
@@ -100572,6 +104550,18 @@ return {
 					Security = {Write = "None",Read = "None"}
 				},
 				{
+					ValueType = {Name = "string",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"Audio","UI","InternalTest"}},
+					Tags = {"Hidden"},
+					ThreadSafety = "ReadSafe",
+					Default = "Default",
+					Category = "Playback",
+					Serialization = {CanSave = true,CanLoad = true},
+					MemberType = "Property",
+					Name = "InternalVideoUsageLabel",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ValueType = {Name = "bool",Category = "Primitive"},
 					Capabilities = {Write = {"Audio","UI"},Read = {"Audio","UI"}},
 					Tags = {"ReadOnly","NotReplicated"},
@@ -100864,6 +104854,150 @@ return {
 						{Name = "timePlayedMs",Type = {Name = "Dictionary",Category = "Group"}},
 						{Name = "timeDownloadedMs",Type = {Name = "Dictionary",Category = "Group"}},
 						{Name = "timeVisibleMs",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				}
+			},
+			Superclass = "Instance"
+		},
+		{
+			Name = "VirtualFileSystem",
+			Tags = {"NotCreatable","Service","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "CreateDirectoryAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "ExistsAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetInfoAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetMountsAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "GetRealPathAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "ListAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					MemberType = "Function",
+					Name = "ListInfoAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "MountAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "realPath",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "pluginPath",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "buffer",Category = "DataType"},
+					MemberType = "Function",
+					Name = "ReadAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "RemoveAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "UnmountAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "pluginPath",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "WriteAsync",
+					Tags = {"Yields"},
+					Security = "PluginSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "path",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "contents",Type = {Name = "buffer",Category = "DataType"}},
+						{Type = {Name = "Dictionary",Category = "Group"},Default = "nil",Name = "options"}
 					}
 				}
 			},
@@ -102941,6 +107075,16 @@ return {
 					Parameters = {}
 				},
 				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "IsFullscreen",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "windowId",Type = {Name = "int",Category = "Primitive"}}
+					}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "Maximize",
@@ -103002,6 +107146,18 @@ return {
 					}
 				},
 				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "SetFullscreen",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "windowId",Type = {Name = "int",Category = "Primitive"}},
+						{Name = "enabled",Type = {Name = "bool",Category = "Primitive"}},
+						{Name = "context",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "SetTitleBarMode",
@@ -103019,6 +107175,16 @@ return {
 					Security = "RobloxScriptSecurity",
 					ThreadSafety = "Unsafe",
 					Parameters = {}
+				},
+				{
+					MemberType = "Event",
+					Name = "OnFullscreenChanged",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "windowId",Type = {Name = "int",Category = "Primitive"}},
+						{Name = "isFullscreen",Type = {Name = "bool",Category = "Primitive"}}
+					}
 				},
 				{
 					MemberType = "Event",
@@ -103154,6 +107320,59 @@ return {
 				}
 			},
 			Name = "WrapTextureTransfer"
+		},
+		{
+			Name = "LoadedFile",
+			Tags = {"NotCreatable","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "Destroy",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "GetMimeType",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "int64",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "GetSizeBytes",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "Content",Category = "DataType"},
+					MemberType = "Function",
+					Name = "CreateDataModelContentAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "buffer",Category = "DataType"},
+					MemberType = "Function",
+					Name = "ReadBytesAsync",
+					Tags = {"Yields"},
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "start",Type = {Name = "int64?",Category = "Primitive"}},
+						{Name = "length",Type = {Name = "int64?",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Object"
 		},
 		{
 			Name = "Logger",
@@ -103561,6 +107780,14 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ReturnType = {Name = "Dictionary",Category = "Group"},
+					MemberType = "Function",
+					Name = "GetEnvironment",
+					Security = "RobloxScriptSecurity",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
 					ReturnType = {Name = "Instances",Category = "DataType"},
 					MemberType = "Function",
 					Name = "GetRoots",
@@ -103890,6 +108117,46 @@ return {
 			Superclass = "Object"
 		},
 		{
+			Name = "TestDiscovery",
+			Tags = {"NotCreatable","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "DeclareTest",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "test",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "bool",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "IsOpen",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "string",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "ReportError",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "source",Type = {Name = "Instance",Category = "Class"}},
+						{Name = "message",Type = {Name = "string",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Object"
+		},
+		{
 			Name = "TestExecutionContext",
 			Tags = {"NotCreatable","NotReplicated"},
 			MemoryCategory = "Instances",
@@ -104107,10 +108374,62 @@ return {
 			Superclass = "Object"
 		},
 		{
+			Name = "TestRunRequest",
+			Tags = {"NotCreatable","NotReplicated"},
+			MemoryCategory = "Instances",
+			Members = {
+				{
+					ReturnType = {Name = "Array",Category = "Group"},
+					Capabilities = {"InternalTest"},
+					Name = "GetTests",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "ReportResult",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "testId",Type = {Name = "string",Category = "Primitive"}},
+						{Name = "result",Type = {Name = "Dictionary",Category = "Group"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					Capabilities = {"InternalTest"},
+					Name = "ReportStarted",
+					MemberType = "Function",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "testId",Type = {Name = "string",Category = "Primitive"}}
+					}
+				}
+			},
+			Superclass = "Object"
+		},
+		{
 			Name = "TestRunResult",
 			Tags = {"NotCreatable","NotReplicated"},
 			MemoryCategory = "Instances",
 			Members = {
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "Cancelled",
+					Security = {Write = "None",Read = "None"}
+				},
 				{
 					ValueType = {Name = "double",Category = "Primitive"},
 					MemberType = "Property",
@@ -104179,6 +108498,18 @@ return {
 				},
 				{
 					ValueType = {Name = "int",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "TimedOut",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
 					MemberType = "Property",
 					Tags = {"ReadOnly","NotReplicated"},
 					ThreadSafety = "ReadSafe",
@@ -104186,6 +108517,18 @@ return {
 					Category = "Data",
 					Serialization = {CanSave = true,CanLoad = false},
 					Name = "Total",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
+					ValueType = {Name = "int",Category = "Primitive"},
+					Capabilities = {Write = {"InternalTest"},Read = {"InternalTest"}},
+					Tags = {"ReadOnly","NotReplicated"},
+					ThreadSafety = "ReadSafe",
+					Default = "__api_dump_class_not_creatable__",
+					Category = "Data",
+					Serialization = {CanSave = true,CanLoad = false},
+					MemberType = "Property",
+					Name = "Unsupported",
 					Security = {Write = "None",Read = "None"}
 				},
 				{
@@ -104297,6 +108640,16 @@ return {
 			MemoryCategory = "Instances",
 			Members = {
 				{
+					ValueType = {Name = "ScreenInsets",Category = "Enum"},
+					MemberType = "Property",
+					Default = "__api_dump_failed_to_create_class__",
+					Category = "Data",
+					Name = "ScreenInsets",
+					Serialization = {CanSave = true,CanLoad = true},
+					ThreadSafety = "ReadSafe",
+					Security = {Write = "None",Read = "None"}
+				},
+				{
 					ReturnType = {Name = "null",Category = "Primitive"},
 					MemberType = "Function",
 					Name = "SendKey",
@@ -104360,6 +108713,18 @@ return {
 					ThreadSafety = "Unsafe",
 					Parameters = {
 						{Name = "text",Type = {Name = "string",Category = "Primitive"}}
+					}
+				},
+				{
+					ReturnType = {Name = "null",Category = "Primitive"},
+					MemberType = "Function",
+					Name = "SendTouch",
+					Security = "None",
+					ThreadSafety = "Unsafe",
+					Parameters = {
+						{Name = "touchId",Type = {Name = "int",Category = "Primitive"}},
+						{Name = "state",Type = {Name = "UserInputState",Category = "Enum"}},
+						{Name = "position",Type = {Name = "Vector2",Category = "DataType"}}
 					}
 				}
 			},
@@ -104573,6 +108938,10 @@ return {
 			Name = "AccessoryType"
 		},
 		{
+			Items = {{Name = "Available",Value = 0},{Name = "DeviceIneligible",Value = 1},{Name = "PlayerIneligible",Value = 2}},
+			Name = "AccountLinkAvailability"
+		},
+		{
 			Items = {{Name = "DontResume",Value = 0},{Name = "KeepStudio",Value = 1},{Name = "KeepLocal",Value = 2}},
 			Name = "ActionOnAutoResumeSync"
 		},
@@ -104774,6 +109143,7 @@ return {
 				{Name = "SpeedNode",Value = 12},
 				{Name = "SubtractNode",Value = 13},
 				{Name = "OneShotNode",Value = 14},
+				{Name = "CompositeNode",Value = 15},
 				{Name = "StateMachineNode",Value = 16}
 			},
 			Name = "AnimationNodeType"
@@ -105612,6 +109982,7 @@ return {
 				{Name = "DisconnectPrivateServerKickout",Value = 286},
 				{Name = "DisconnectModeratedGame",Value = 287},
 				{Name = "ServerShutdown",Value = 288},
+				{Name = "ServerOutOfMemory",Value = 289},
 				{Name = "ReplicatorTimeout",Value = 290},
 				{Name = "PlayerRemoved",Value = 291},
 				{Name = "DisconnectOutOfMemoryKeepPlayingLeave",Value = 292},
@@ -105688,6 +110059,18 @@ return {
 		{
 			Items = {{Name = "Connected",Value = 0},{Name = "Disconnected",Value = 1}},
 			Name = "ConnectionState"
+		},
+		{Items = {{Name = "Gltf",Value = 0},{Name = "Obj",Value = 1}},Name = "ContentExportFormat"},
+		{
+			Items = {
+				{Name = "PermissionNotGranted",Value = 0},
+				{Name = "GeometryUnavailable",Value = 1},
+				{Name = "TextureUnavailable",Value = 2},
+				{Name = "BonesCollapsed",Value = 3},
+				{Name = "SkinningUnavailable",Value = 4},
+				{Name = "InvalidSkinningData",Value = 5}
+			},
+			Name = "ContentExportIssue"
 		},
 		{
 			Items = {{Name = "None",Value = 0},{Name = "Uri",Value = 1},{Name = "Object",Value = 2},{Name = "Opaque",Value = 3}},
@@ -105934,7 +110317,8 @@ return {
 			Items = {
 				{LegacyNames = {"EXPERIENCE"},Name = "Experience",Value = 1},
 				{Name = "Group",Value = 2},
-				{LegacyNames = {"OAUTH"},Name = "OAuth",Value = 3}
+				{LegacyNames = {"OAUTH"},Name = "OAuth",Value = 3},
+				{Name = "Global",Value = 4}
 			},
 			Name = "DomainType"
 		},
@@ -106688,7 +111072,14 @@ return {
 			Name = "InitialDockState"
 		},
 		{
-			Items = {{Name = "Bool",Value = 0},{Name = "Direction1D",Value = 1},{Name = "Direction2D",Value = 2},{Name = "Direction3D",Value = 3},{Name = "ViewportPosition",Value = 4}},
+			Items = {
+				{Name = "Bool",Value = 0},
+				{Name = "Direction1D",Value = 1},
+				{Name = "Direction2D",Value = 2},
+				{Name = "Direction3D",Value = 3},
+				{Name = "ViewportPosition",Value = 4},
+				{Name = "CFrame",Value = 5}
+			},
 			Name = "InputActionType"
 		},
 		{
@@ -106730,7 +111121,7 @@ return {
 		{Items = {},Name = "IntentReplicability"},
 		{Items = {{Name = "HighQualityMesh",Value = 0}},Name = "IntermediateMeshGenerationResult"},
 		{
-			Items = {{Name = "Default",Value = 0},{Name = "WatchPage",Value = 1},{Name = "HomeCarousel",Value = 2},{Name = "FeatureTileAd",Value = 3}},
+			Items = {{Name = "Default",Value = 0},{Name = "WatchPage",Value = 1},{Name = "HomeCarousel",Value = 2},{Name = "FeatureTileAd",Value = 3},{Name = "InterstitialAd",Value = 4}},
 			Name = "InternalVideoUsage"
 		},
 		{
@@ -107034,7 +111425,16 @@ return {
 				{Name = "ButtonUp",Value = 1053},
 				{Name = "ButtonDown",Value = 1054},
 				{Name = "ButtonLeft",Value = 1055},
-				{Name = "ButtonRight",Value = 1056}
+				{Name = "ButtonRight",Value = 1056},
+				{Name = "RotationRate",Value = 1061},
+				{Name = "PitchRate",Value = 1062},
+				{Name = "YawRate",Value = 1063},
+				{Name = "RollRate",Value = 1064},
+				{Name = "LinearAcceleration",Value = 1070},
+				{Name = "Gravity",Value = 1075},
+				{Name = "PitchTilt",Value = 1080},
+				{Name = "RollTilt",Value = 1081},
+				{Name = "SpatialOrientation",Value = 1082}
 			},
 			Name = "KeyCode"
 		},
@@ -107228,11 +111628,26 @@ return {
 			Name = "MembershipType"
 		},
 		{
+			Items = {{Name = "Normal",Value = 0},{Name = "Critical",Value = 1},{Name = "Severe",Value = 2}},
+			Name = "MemoryPressure"
+		},
+		{
+			Items = {
+				{Name = "DivergedProperty",Value = 0},
+				{Name = "RemovedModifiedInstance",Value = 1},
+				{Name = "Cycle",Value = 2},
+				{Name = "DanglingParent",Value = 3},
+				{Name = "DanglingReference",Value = 4},
+				{Name = "PropertyConsistency",Value = 5}
+			},
+			Name = "MergeConflictType"
+		},
+		{
 			Items = {{Name = "None",Value = 0},{Name = "UseSource",Value = 1},{Name = "UseTarget",Value = 2},{Name = "Manual",Value = 3}},
 			Name = "MergeResolution"
 		},
 		{
-			Items = {{Name = "None",Value = 0},{Name = "Loading",Value = 1},{Name = "Merging",Value = 2}},
+			Items = {{Name = "None",Value = 0},{Name = "Loading",Value = 1},{Name = "Merging",Value = 2},{Name = "Recovering",Value = 3}},
 			Name = "MergeStatus"
 		},
 		{
@@ -107328,16 +111743,12 @@ return {
 		},
 		{
 			Items = {
-				{Name = "ChildExploitation",Value = 0},
-				{Name = "SuicideSelfInjuryAndHarmfulBehavior",Value = 1},
-				{Name = "ThreatsBullyingAndHarassment",Value = 2},
-				{Name = "TerrorismAndViolentExtremism",Value = 3},
-				{Name = "DiscriminationSlursAndHateSpeech",Value = 4},
-				{Name = "RealWorldSensitiveEvents",Value = 5},
-				{Name = "ViolentContentAndGore",Value = 6},
-				{Name = "RomanticAndSexualContent",Value = 7},
-				{Name = "IllegalAndRegulatedGoodsAndActivities",Value = 8},
 				{Name = "Profanity",Value = 9},
+				{Name = "HighSeverity",Value = 10},
+				{Name = "Bullying",Value = 11},
+				{Name = "Discrimination",Value = 12},
+				{Name = "Violence",Value = 13},
+				{Name = "RomanticOrSexual",Value = 14},
 				{Name = "Other",Value = 100}
 			},
 			Name = "ModerationResultLabel"
@@ -107362,6 +111773,29 @@ return {
 		{
 			Items = {{Name = "NoOcclusion",Value = 0},{Name = "EnemyOcclusion",Value = 1},{Name = "OccludeAll",Value = 2}},
 			Name = "NameOcclusion"
+		},
+		{
+			Items = {{Name = "All",Value = 0},{Name = "Include",Value = 1},{Name = "Agent",Value = 2}},
+			Name = "NavigationGenerationScope"
+		},
+		{
+			Items = {{Name = "Obstacle",Value = 0},{Name = "Ignored",Value = 1},{Name = "Excluded",Value = 2}},
+			Name = "NavigationModifierMode"
+		},
+		{
+			Items = {
+				{Name = "Ready",Value = 0},
+				{Name = "Waiting",Value = 1},
+				{Name = "TraversingPath",Value = 2},
+				{Name = "TraversingLink",Value = 3},
+				{Name = "Arrived",Value = 4},
+				{Name = "Failed",Value = 5}
+			},
+			Name = "NavigationPathFollowerStatus"
+		},
+		{
+			Items = {{Name = "Complete",Value = 0},{Name = "Partial",Value = 1},{Name = "InvalidStart",Value = 2},{Name = "Canceled",Value = 3}},
+			Name = "NavigationPathStatus"
 		},
 		{
 			Items = {{Name = "None",Value = 0},{Name = "NegatedUnion",Value = 1},{Name = "NegatedIntersection",Value = 2}},
@@ -107602,6 +112036,10 @@ return {
 			Items = {{Name = "Unknown",Value = 0},{Name = "Active",Value = 1},{Name = "OtherPayer",Value = 2}},
 			Name = "PlayerPlatformSpenderStatus"
 		},
+		{
+			Items = {{Name = "Loading",Value = 0},{Name = "Connected",Value = 1}},
+			Name = "PlayerPresence"
+		},
 		{Items = {{Name = "Edit",Value = 0},{Name = "Test",Value = 1}},Name = "PluginConnectionTargetType"},
 		{
 			Items = {{Name = "In",Value = 0},{Name = "Out",Value = 1},{Name = "InOut",Value = 2}},
@@ -107677,6 +112115,17 @@ return {
 		{
 			Items = {{Name = "Perspective",Value = 0},{Name = "Orthographic",Value = 1}},
 			Name = "ProjectionType"
+		},
+		{
+			Items = {
+				{Name = "ExternalFlowStarted",Value = 0},
+				{Name = "InExperienceFlowClosed",Value = 1},
+				{Name = "DeviceIneligible",Value = 2},
+				{Name = "PlayerIneligible",Value = 3},
+				{Name = "ExperienceIneligible",Value = 4},
+				{Name = "Failed",Value = 5}
+			},
+			Name = "PromptAccountLinkResult"
 		},
 		{
 			Items = {
@@ -107771,7 +112220,7 @@ return {
 		},
 		{Items = {{Name = "Default",Value = 0},{Name = "Custom",Value = 1}},Name = "ProximityPromptStyle"},
 		{
-			Items = {{Name = "TimedOption",Value = 1},{Name = "Permanent",Value = 2}},
+			Items = {{Value = 1,Name = "TimedOption",Tags = {"Deprecated"}},{Name = "Permanent",Value = 2}},
 			Name = "PurchaseOption"
 		},
 		{
@@ -108059,7 +112508,7 @@ return {
 			Name = "SafeAreaCompatibility"
 		},
 		{
-			Items = {{Name = "All",Value = 1},{Name = "Collectibles",Value = 2},{Name = "Premium",Value = 3},{Name = "TimedOptions",Value = 4}},
+			Items = {{Name = "All",Value = 1},{Name = "Collectibles",Value = 2},{Name = "Premium",Value = 3},{Value = 4,Name = "TimedOptions",Tags = {"Deprecated"}}},
 			Name = "SalesTypeFilter"
 		},
 		{
@@ -108260,6 +112709,10 @@ return {
 			Name = "SizeConstraint"
 		},
 		{
+			Items = {{Name = "Unknown",Value = 0},{Name = "PartNotAnchored",Value = 1},{Name = "HasHumanoid",Value = 2},{Name = "CsgMissingAssetId",Value = 3},{Name = "AncestorIsSlimEnabled",Value = 4}},
+			Name = "SlimEligibilityProblemType"
+		},
+		{
 			Items = {
 				{Name = "None",Value = 0},
 				{Name = "LevelOfDetail",Value = 1},
@@ -108378,6 +112831,10 @@ return {
 				{Name = "Paste",Value = 63}
 			},
 			Name = "StudioAction"
+		},
+		{
+			Items = {{Name = "Adaptive",Value = 0},{Name = "FirstPerson",Value = 1},{Name = "Orbit",Value = 2}},
+			Name = "StudioCameraMode"
 		},
 		{
 			Items = {{Name = "NotStarted",Value = 0},{Name = "Pending",Value = 1},{Name = "Ready",Value = 2},{Name = "Error",Value = 3}},
@@ -108643,6 +113100,10 @@ return {
 			Name = "SwipeDirection"
 		},
 		{
+			Items = {{Name = "Abort",Value = 0},{Name = "KeepStudio",Value = 1},{Name = "KeepDisk",Value = 2}},
+			Name = "SyncConflictResolution"
+		},
+		{
 			Items = {{Name = "error",Value = 0},{Name = "light",Value = 1},{Name = "dark",Value = 2},{Name = "systemLight",Value = 3},{Name = "systemDark",Value = 4}},
 			Name = "SystemThemeValue"
 		},
@@ -108769,7 +113230,14 @@ return {
 			Name = "TerrainSolidMergeOperation"
 		},
 		{
-			Items = {{Name = "Pass",Value = 0},{Name = "Fail",Value = 1},{Name = "TimedOut",Value = 2},{Name = "Skipped",Value = 3}},
+			Items = {
+				{Name = "Pass",Value = 0},
+				{Name = "Fail",Value = 1},
+				{Name = "TimedOut",Value = 2},
+				{Name = "Skipped",Value = 3},
+				{Name = "Cancelled",Value = 4},
+				{Name = "Unsupported",Value = 5}
+			},
 			Name = "TestCaseStatus"
 		},
 		{
@@ -108779,6 +113247,10 @@ return {
 		{
 			Items = {{Name = "AllTextChannels",Value = 0},{Name = "DefaultTextChannels",Value = 1}},
 			Name = "TextChannelDisplayMode"
+		},
+		{
+			Items = {{Name = "StartsWith",Value = 0},{Name = "Exact",Value = 1},{Name = "WholeWord",Value = 2}},
+			Name = "TextChatCommandMatchMode"
 		},
 		{
 			Items = {
@@ -108814,7 +113286,8 @@ return {
 				{Name = "Username",Value = 7},
 				{Name = "OneTimePassword",Value = 8},
 				{Name = "NewPassword",Value = 9},
-				{Name = "NewPasswordShown",Value = 10}
+				{Name = "NewPasswordShown",Value = 10},
+				{Name = "AlphanumericCode",Value = 11}
 			},
 			Name = "TextInputType"
 		},
@@ -108996,6 +113469,10 @@ return {
 		{
 			Items = {{Name = "None",Value = 0},{Name = "Grow",Value = 1},{Name = "Shrink",Value = 2},{Name = "Fill",Value = 3},{Name = "Custom",Value = 4}},
 			Name = "UIFlexMode"
+		},
+		{
+			Items = {{Name = "AllowUserChoice",Value = 0},{Name = "FocusSelection",Value = 1},{Name = "VirtualCursor",Value = 2}},
+			Name = "UIInteractionMode"
 		},
 		{
 			Items = {{Value = 0,Name = "Light",Tags = {"Deprecated"}},{Value = 1,Name = "Dark",Tags = {"Deprecated"}}},
@@ -109185,6 +113662,7 @@ return {
 			Items = {{Name = "Default",Value = 0},{Name = "Disabled",Value = 1},{Name = "Enabled",Value = 2}},
 			Name = "VirtualCursorMode"
 		},
+		{Items = {{Name = "Read",Value = 0},{Name = "ReadWrite",Value = 1}},Name = "VirtualFileAccessMode"},
 		{
 			Items = {{Name = "None",Value = 0},{Name = "Recording",Value = 1},{Name = "Playing",Value = 2}},
 			Name = "VirtualInputMode"
@@ -109274,6 +113752,10 @@ return {
 		{
 			Items = {{Name = "Turbulence",Value = 0},{Name = "Whistle",Value = 1},{Name = "Foliage",Value = 2}},
 			Name = "WindSoundProfile"
+		},
+		{
+			Items = {{Name = "OsWindowControl",Value = 0},{Name = "KeyboardShortcut",Value = 1},{Name = "InGameMenu",Value = 2},{Name = "TitleBar",Value = 3},{Name = "Programmatic",Value = 4}},
+			Name = "WindowFullscreenMethod"
 		},
 		{
 			Items = {{Name = "Normal",Value = 0},{Name = "Minimized",Value = 1},{Name = "Maximized",Value = 2}},

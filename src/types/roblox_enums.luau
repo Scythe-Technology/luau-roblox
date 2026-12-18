@@ -33,6 +33,11 @@ export type Enum_AccessoryType = Enum & {
     Eyebrow: EnumItem,
     Eyelash: EnumItem,
 }
+export type Enum_AccountLinkAvailability = Enum & {
+    Available: EnumItem,
+    DeviceIneligible: EnumItem,
+    PlayerIneligible: EnumItem,
+}
 export type Enum_ActionOnAutoResumeSync = Enum & {
     DontResume: EnumItem,
     KeepStudio: EnumItem,
@@ -258,6 +263,7 @@ export type Enum_AnimationNodeType = Enum & {
     SpeedNode: EnumItem,
     SubtractNode: EnumItem,
     OneShotNode: EnumItem,
+    CompositeNode: EnumItem,
     StateMachineNode: EnumItem,
 }
 export type Enum_AnimationNodeWaitFor = Enum & {
@@ -1127,6 +1133,7 @@ export type Enum_ConnectionError = Enum & {
     DisconnectPrivateServerKickout: EnumItem,
     DisconnectModeratedGame: EnumItem,
     ServerShutdown: EnumItem,
+    ServerOutOfMemory: EnumItem,
     ReplicatorTimeout: EnumItem,
     PlayerRemoved: EnumItem,
     DisconnectOutOfMemoryKeepPlayingLeave: EnumItem,
@@ -1201,6 +1208,18 @@ export type Enum_ConnectionError = Enum & {
 export type Enum_ConnectionState = Enum & {
     Connected: EnumItem,
     Disconnected: EnumItem,
+}
+export type Enum_ContentExportFormat = Enum & {
+    Gltf: EnumItem,
+    Obj: EnumItem,
+}
+export type Enum_ContentExportIssue = Enum & {
+    PermissionNotGranted: EnumItem,
+    GeometryUnavailable: EnumItem,
+    TextureUnavailable: EnumItem,
+    BonesCollapsed: EnumItem,
+    SkinningUnavailable: EnumItem,
+    InvalidSkinningData: EnumItem,
 }
 export type Enum_ContentSourceType = Enum & {
     None: EnumItem,
@@ -1482,6 +1501,7 @@ export type Enum_DomainType = Enum & {
     Experience: EnumItem,
     Group: EnumItem,
     OAuth: EnumItem,
+    Global: EnumItem,
 }
 export type Enum_DominantAxis = Enum & {
     Width: EnumItem,
@@ -2279,6 +2299,7 @@ export type Enum_InputActionType = Enum & {
     Direction2D: EnumItem,
     Direction3D: EnumItem,
     ViewportPosition: EnumItem,
+    CFrame: EnumItem,
 }
 export type Enum_InputBindingType = Enum & {
     Automatic: EnumItem,
@@ -2311,6 +2332,7 @@ export type Enum_InternalVideoUsage = Enum & {
     WatchPage: EnumItem,
     HomeCarousel: EnumItem,
     FeatureTileAd: EnumItem,
+    InterstitialAd: EnumItem,
 }
 export type Enum_InterpolationThrottlingMode = Enum & {
     Default: EnumItem,
@@ -2622,6 +2644,15 @@ export type Enum_KeyCode = Enum & {
     ButtonDown: EnumItem,
     ButtonLeft: EnumItem,
     ButtonRight: EnumItem,
+    RotationRate: EnumItem,
+    PitchRate: EnumItem,
+    YawRate: EnumItem,
+    RollRate: EnumItem,
+    LinearAcceleration: EnumItem,
+    Gravity: EnumItem,
+    PitchTilt: EnumItem,
+    RollTilt: EnumItem,
+    SpatialOrientation: EnumItem,
 }
 export type Enum_KeyCodeStringFormat = Enum & {
     Default: EnumItem,
@@ -2835,6 +2866,19 @@ export type Enum_MembershipType = Enum & {
     OutrageousBuildersClub: EnumItem,
     Premium: EnumItem,
 }
+export type Enum_MemoryPressure = Enum & {
+    Normal: EnumItem,
+    Critical: EnumItem,
+    Severe: EnumItem,
+}
+export type Enum_MergeConflictType = Enum & {
+    DivergedProperty: EnumItem,
+    RemovedModifiedInstance: EnumItem,
+    Cycle: EnumItem,
+    DanglingParent: EnumItem,
+    DanglingReference: EnumItem,
+    PropertyConsistency: EnumItem,
+}
 export type Enum_MergeResolution = Enum & {
     None: EnumItem,
     UseSource: EnumItem,
@@ -2845,6 +2889,7 @@ export type Enum_MergeStatus = Enum & {
     None: EnumItem,
     Loading: EnumItem,
     Merging: EnumItem,
+    Recovering: EnumItem,
 }
 export type Enum_MeshAttribute = Enum & {
     Vertex: EnumItem,
@@ -2939,16 +2984,12 @@ export type Enum_ModerationResultCategory = Enum & {
     NoViolationDetected: EnumItem,
 }
 export type Enum_ModerationResultLabel = Enum & {
-    ChildExploitation: EnumItem,
-    SuicideSelfInjuryAndHarmfulBehavior: EnumItem,
-    ThreatsBullyingAndHarassment: EnumItem,
-    TerrorismAndViolentExtremism: EnumItem,
-    DiscriminationSlursAndHateSpeech: EnumItem,
-    RealWorldSensitiveEvents: EnumItem,
-    ViolentContentAndGore: EnumItem,
-    RomanticAndSexualContent: EnumItem,
-    IllegalAndRegulatedGoodsAndActivities: EnumItem,
     Profanity: EnumItem,
+    HighSeverity: EnumItem,
+    Bullying: EnumItem,
+    Discrimination: EnumItem,
+    Violence: EnumItem,
+    RomanticOrSexual: EnumItem,
     Other: EnumItem,
 }
 export type Enum_ModerationStatus = Enum & {
@@ -2984,6 +3025,30 @@ export type Enum_NameOcclusion = Enum & {
     NoOcclusion: EnumItem,
     EnemyOcclusion: EnumItem,
     OccludeAll: EnumItem,
+}
+export type Enum_NavigationGenerationScope = Enum & {
+    All: EnumItem,
+    Include: EnumItem,
+    Agent: EnumItem,
+}
+export type Enum_NavigationModifierMode = Enum & {
+    Obstacle: EnumItem,
+    Ignored: EnumItem,
+    Excluded: EnumItem,
+}
+export type Enum_NavigationPathFollowerStatus = Enum & {
+    Ready: EnumItem,
+    Waiting: EnumItem,
+    TraversingPath: EnumItem,
+    TraversingLink: EnumItem,
+    Arrived: EnumItem,
+    Failed: EnumItem,
+}
+export type Enum_NavigationPathStatus = Enum & {
+    Complete: EnumItem,
+    Partial: EnumItem,
+    InvalidStart: EnumItem,
+    Canceled: EnumItem,
 }
 export type Enum_NegateOperationHiddenHistory = Enum & {
     None: EnumItem,
@@ -3273,6 +3338,10 @@ export type Enum_PlayerPlatformSpenderStatus = Enum & {
     Active: EnumItem,
     OtherPayer: EnumItem,
 }
+export type Enum_PlayerPresence = Enum & {
+    Loading: EnumItem,
+    Connected: EnumItem,
+}
 export type Enum_PluginConnectionTargetType = Enum & {
     Edit: EnumItem,
     Test: EnumItem,
@@ -3360,6 +3429,14 @@ export type Enum_ProductPurchaseDecision = Enum & {
 export type Enum_ProjectionType = Enum & {
     Perspective: EnumItem,
     Orthographic: EnumItem,
+}
+export type Enum_PromptAccountLinkResult = Enum & {
+    ExternalFlowStarted: EnumItem,
+    InExperienceFlowClosed: EnumItem,
+    DeviceIneligible: EnumItem,
+    PlayerIneligible: EnumItem,
+    ExperienceIneligible: EnumItem,
+    Failed: EnumItem,
 }
 export type Enum_PromptCreateAssetResult = Enum & {
     Success: EnumItem,
@@ -3986,6 +4063,13 @@ export type Enum_SizeConstraint = Enum & {
     RelativeXX: EnumItem,
     RelativeYY: EnumItem,
 }
+export type Enum_SlimEligibilityProblemType = Enum & {
+    Unknown: EnumItem,
+    PartNotAnchored: EnumItem,
+    HasHumanoid: EnumItem,
+    CsgMissingAssetId: EnumItem,
+    AncestorIsSlimEnabled: EnumItem,
+}
 export type Enum_SlimTintMode = Enum & {
     None: EnumItem,
     LevelOfDetail: EnumItem,
@@ -4097,6 +4181,11 @@ export type Enum_StudioAction = Enum & {
     Copy: EnumItem,
     Cut: EnumItem,
     Paste: EnumItem,
+}
+export type Enum_StudioCameraMode = Enum & {
+    Adaptive: EnumItem,
+    FirstPerson: EnumItem,
+    Orbit: EnumItem,
 }
 export type Enum_StudioCaptureBufferStatus = Enum & {
     NotStarted: EnumItem,
@@ -4380,6 +4469,11 @@ export type Enum_SwipeDirection = Enum & {
     Down: EnumItem,
     None: EnumItem,
 }
+export type Enum_SyncConflictResolution = Enum & {
+    Abort: EnumItem,
+    KeepStudio: EnumItem,
+    KeepDisk: EnumItem,
+}
 export type Enum_SystemThemeValue = Enum & {
     error: EnumItem,
     light: EnumItem,
@@ -4505,6 +4599,8 @@ export type Enum_TestCaseStatus = Enum & {
     Fail: EnumItem,
     TimedOut: EnumItem,
     Skipped: EnumItem,
+    Cancelled: EnumItem,
+    Unsupported: EnumItem,
 }
 export type Enum_TestRunStatus = Enum & {
     Pass: EnumItem,
@@ -4515,6 +4611,11 @@ export type Enum_TestRunStatus = Enum & {
 export type Enum_TextChannelDisplayMode = Enum & {
     AllTextChannels: EnumItem,
     DefaultTextChannels: EnumItem,
+}
+export type Enum_TextChatCommandMatchMode = Enum & {
+    StartsWith: EnumItem,
+    Exact: EnumItem,
+    WholeWord: EnumItem,
 }
 export type Enum_TextChatMessageStatus = Enum & {
     Unknown: EnumItem,
@@ -4548,6 +4649,7 @@ export type Enum_TextInputType = Enum & {
     OneTimePassword: EnumItem,
     NewPassword: EnumItem,
     NewPasswordShown: EnumItem,
+    AlphanumericCode: EnumItem,
 }
 export type Enum_TextTruncate = Enum & {
     None: EnumItem,
@@ -4758,6 +4860,11 @@ export type Enum_UIFlexMode = Enum & {
     Shrink: EnumItem,
     Fill: EnumItem,
     Custom: EnumItem,
+}
+export type Enum_UIInteractionMode = Enum & {
+    AllowUserChoice: EnumItem,
+    FocusSelection: EnumItem,
+    VirtualCursor: EnumItem,
 }
 export type Enum_UITheme = Enum & {
     Light: EnumItem,
@@ -4986,6 +5093,10 @@ export type Enum_VirtualCursorMode = Enum & {
     Disabled: EnumItem,
     Enabled: EnumItem,
 }
+export type Enum_VirtualFileAccessMode = Enum & {
+    Read: EnumItem,
+    ReadWrite: EnumItem,
+}
 export type Enum_VirtualInputMode = Enum & {
     None: EnumItem,
     Recording: EnumItem,
@@ -5086,6 +5197,13 @@ export type Enum_WindSoundProfile = Enum & {
     Whistle: EnumItem,
     Foliage: EnumItem,
 }
+export type Enum_WindowFullscreenMethod = Enum & {
+    OsWindowControl: EnumItem,
+    KeyboardShortcut: EnumItem,
+    InGameMenu: EnumItem,
+    TitleBar: EnumItem,
+    Programmatic: EnumItem,
+}
 export type Enum_WindowState = Enum & {
     Normal: EnumItem,
     Minimized: EnumItem,
@@ -5133,6 +5251,7 @@ export type Enum_ZIndexBehavior = Enum & {
 export type Enums = {
     AccessModifierType: Enum_AccessModifierType,
     AccessoryType: Enum_AccessoryType,
+    AccountLinkAvailability: Enum_AccountLinkAvailability,
     ActionOnAutoResumeSync: Enum_ActionOnAutoResumeSync,
     ActionOnStopSync: Enum_ActionOnStopSync,
     ActionType: Enum_ActionType,
@@ -5287,6 +5406,8 @@ export type Enums = {
     ConfigSnapshotErrorState: Enum_ConfigSnapshotErrorState,
     ConnectionError: Enum_ConnectionError,
     ConnectionState: Enum_ConnectionState,
+    ContentExportFormat: Enum_ContentExportFormat,
+    ContentExportIssue: Enum_ContentExportIssue,
     ContentSourceType: Enum_ContentSourceType,
     ContextActionPriority: Enum_ContextActionPriority,
     ContextActionResult: Enum_ContextActionResult,
@@ -5477,6 +5598,8 @@ export type Enums = {
     Material: Enum_Material,
     MaterialPattern: Enum_MaterialPattern,
     MembershipType: Enum_MembershipType,
+    MemoryPressure: Enum_MemoryPressure,
+    MergeConflictType: Enum_MergeConflictType,
     MergeResolution: Enum_MergeResolution,
     MergeStatus: Enum_MergeStatus,
     MeshAttribute: Enum_MeshAttribute,
@@ -5497,6 +5620,10 @@ export type Enums = {
     MoveState: Enum_MoveState,
     MuteState: Enum_MuteState,
     NameOcclusion: Enum_NameOcclusion,
+    NavigationGenerationScope: Enum_NavigationGenerationScope,
+    NavigationModifierMode: Enum_NavigationModifierMode,
+    NavigationPathFollowerStatus: Enum_NavigationPathFollowerStatus,
+    NavigationPathStatus: Enum_NavigationPathStatus,
     NegateOperationHiddenHistory: Enum_NegateOperationHiddenHistory,
     NetworkOwnership: Enum_NetworkOwnership,
     NetworkStatus: Enum_NetworkStatus,
@@ -5545,6 +5672,7 @@ export type Enums = {
     PlayerExitReason: Enum_PlayerExitReason,
     PlayerPlatformActivationStatus: Enum_PlayerPlatformActivationStatus,
     PlayerPlatformSpenderStatus: Enum_PlayerPlatformSpenderStatus,
+    PlayerPresence: Enum_PlayerPresence,
     PluginConnectionTargetType: Enum_PluginConnectionTargetType,
     PoseEasingDirection: Enum_PoseEasingDirection,
     PoseEasingStyle: Enum_PoseEasingStyle,
@@ -5561,6 +5689,7 @@ export type Enums = {
     ProductPurchaseChannel: Enum_ProductPurchaseChannel,
     ProductPurchaseDecision: Enum_ProductPurchaseDecision,
     ProjectionType: Enum_ProjectionType,
+    PromptAccountLinkResult: Enum_PromptAccountLinkResult,
     PromptCreateAssetResult: Enum_PromptCreateAssetResult,
     PromptCreateAvatarResult: Enum_PromptCreateAvatarResult,
     PromptCreateOutfitResult: Enum_PromptCreateOutfitResult,
@@ -5646,6 +5775,7 @@ export type Enums = {
     SignalBehavior: Enum_SignalBehavior,
     SimulationMode: Enum_SimulationMode,
     SizeConstraint: Enum_SizeConstraint,
+    SlimEligibilityProblemType: Enum_SlimEligibilityProblemType,
     SlimTintMode: Enum_SlimTintMode,
     SlimTranscoderStatus: Enum_SlimTranscoderStatus,
     SlimViewContext: Enum_SlimViewContext,
@@ -5664,6 +5794,7 @@ export type Enums = {
     StreamingPauseMode: Enum_StreamingPauseMode,
     StrokeSizingMode: Enum_StrokeSizingMode,
     StudioAction: Enum_StudioAction,
+    StudioCameraMode: Enum_StudioCameraMode,
     StudioCaptureBufferStatus: Enum_StudioCaptureBufferStatus,
     StudioCaptureScreenshotFormat: Enum_StudioCaptureScreenshotFormat,
     StudioCloseMode: Enum_StudioCloseMode,
@@ -5683,6 +5814,7 @@ export type Enums = {
     SurfaceGuiSizingMode: Enum_SurfaceGuiSizingMode,
     SurfaceType: Enum_SurfaceType,
     SwipeDirection: Enum_SwipeDirection,
+    SyncConflictResolution: Enum_SyncConflictResolution,
     SystemThemeValue: Enum_SystemThemeValue,
     TableMajorAxis: Enum_TableMajorAxis,
     TeamCreateErrorState: Enum_TeamCreateErrorState,
@@ -5700,6 +5832,7 @@ export type Enums = {
     TestCaseStatus: Enum_TestCaseStatus,
     TestRunStatus: Enum_TestRunStatus,
     TextChannelDisplayMode: Enum_TextChannelDisplayMode,
+    TextChatCommandMatchMode: Enum_TextChatCommandMatchMode,
     TextChatMessageStatus: Enum_TextChatMessageStatus,
     TextDirection: Enum_TextDirection,
     TextFilterContext: Enum_TextFilterContext,
@@ -5740,6 +5873,7 @@ export type Enums = {
     UIDragSpeedAxisMapping: Enum_UIDragSpeedAxisMapping,
     UIFlexAlignment: Enum_UIFlexAlignment,
     UIFlexMode: Enum_UIFlexMode,
+    UIInteractionMode: Enum_UIInteractionMode,
     UITheme: Enum_UITheme,
     UiMessageType: Enum_UiMessageType,
     UpdateState: Enum_UpdateState,
@@ -5774,6 +5908,7 @@ export type Enums = {
     VideoSampleSize: Enum_VideoSampleSize,
     ViewMode: Enum_ViewMode,
     VirtualCursorMode: Enum_VirtualCursorMode,
+    VirtualFileAccessMode: Enum_VirtualFileAccessMode,
     VirtualInputMode: Enum_VirtualInputMode,
     VoiceChatDistanceAttenuationType: Enum_VoiceChatDistanceAttenuationType,
     VoiceChatState: Enum_VoiceChatState,
@@ -5790,6 +5925,7 @@ export type Enums = {
     WhenUserFirstPlayed: Enum_WhenUserFirstPlayed,
     WhisperChatPrivacyMode: Enum_WhisperChatPrivacyMode,
     WindSoundProfile: Enum_WindSoundProfile,
+    WindowFullscreenMethod: Enum_WindowFullscreenMethod,
     WindowState: Enum_WindowState,
     WrapLayerAutoSkin: Enum_WrapLayerAutoSkin,
     WrapLayerDebugMode: Enum_WrapLayerDebugMode,
