@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: Scythe-Technology/setup-zune@v1
+        with:
+          version: latest
+
+      - name: Install packages
+        run: zune package install --yes
+
+      - name: Run tests
+        run: zune test test --all
